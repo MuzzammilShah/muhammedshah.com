@@ -17,7 +17,7 @@
   font-weight: 500;
 }
 
-body.dark-theme .project p code {
+html.dark-theme .project p code {
   background-color: #2a2a2a;
   color: #e0e0e0;
 }
@@ -29,12 +29,12 @@ body.dark-theme .project p code {
   margin: 3px 0 8px 0;
 }
 
-body.dark-theme .button {
+html.dark-theme .button {
   background-color: #f5f5f5;
   color: #333;
 }
 
-body.dark-theme .button:hover {
+html.dark-theme .button:hover {
   background-color: #333;
   color: #f5f5f5;
 }
@@ -47,7 +47,7 @@ body.dark-theme .button:hover {
   color: #333;
 }
 
-body.dark-theme .project p.skill-tag {
+html.dark-theme .project p.skill-tag {
   color: #f2f2f2;
 }
 
@@ -76,7 +76,7 @@ body.dark-theme .project p.skill-tag {
   white-space: nowrap;
 }
 
-body.dark-theme .status-indicator {
+html.dark-theme .status-indicator {
   background-color: #222222;
 }
 
@@ -130,7 +130,7 @@ body.dark-theme .status-indicator {
   color: #16a34a;
 }
 
-body.dark-theme .status-indicator[data-status="maintained"] .status-text {
+html.dark-theme .status-indicator[data-status="maintained"] .status-text {
   color: #4ade80;
 }
 
@@ -147,7 +147,7 @@ body.dark-theme .status-indicator[data-status="maintained"] .status-text {
   color: #ca8a04;
 }
 
-body.dark-theme .status-indicator[data-status="not-maintained"] .status-text {
+html.dark-theme .status-indicator[data-status="not-maintained"] .status-text {
   color: #facc15;
 }
 
@@ -164,20 +164,20 @@ body.dark-theme .status-indicator[data-status="not-maintained"] .status-text {
   color: #6b7280;
 }
 
-body.dark-theme .status-indicator[data-status="archived"] .pulse-dot {
+html.dark-theme .status-indicator[data-status="archived"] .pulse-dot {
   background-color: #d1d5db;
 }
 
-body.dark-theme .status-indicator[data-status="archived"] .pulse-ring {
+html.dark-theme .status-indicator[data-status="archived"] .pulse-ring {
   background-color: #d1d5db;
 }
 
-body.dark-theme .status-indicator[data-status="archived"] .status-text {
+html.dark-theme .status-indicator[data-status="archived"] .status-text {
   color: #e5e7eb;
 }
 
 /* Search popup heading */
-body.dark-theme .search-container ul li.suggestion-header {
+html.dark-theme .search-container ul li.suggestion-header {
   color: #888;
 }
 
@@ -209,7 +209,7 @@ body.dark-theme .search-container ul li.suggestion-header {
 
   /* Status badge: only the pulsing dot */
   .status-indicator,
-  body.dark-theme .status-indicator {
+  html.dark-theme .status-indicator {
     background-color: transparent;
     padding: 0;
     gap: 0;

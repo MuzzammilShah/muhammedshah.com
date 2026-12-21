@@ -20,7 +20,7 @@
   visibility: visible;
 }
 
-body.dark-theme .sidebar {
+html.dark-theme .sidebar {
   box-shadow: 2px 0 5px rgba(242, 242, 242, 0.1);
 }
 
@@ -44,7 +44,7 @@ body.dark-theme .sidebar {
   color: #000000;
 }
 
-body.dark-theme .sidebar ul li a:hover {
+html.dark-theme .sidebar ul li a:hover {
   color: #ffffff;
 }
 

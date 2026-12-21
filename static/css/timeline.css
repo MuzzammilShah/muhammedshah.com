@@ -69,15 +69,15 @@
   color: #4a6a9c;
 }
 
-body.dark-theme .company-location {
+html.dark-theme .company-location {
   color: #ddd;
 }
 
-body.dark-theme .work-type-office {
+html.dark-theme .work-type-office {
   color: #7abf93;
 }
 
-body.dark-theme .work-type-remote {
+html.dark-theme .work-type-remote {
   color: #7aabd6;
 }
 
@@ -99,11 +99,11 @@ body.dark-theme .work-type-remote {
   color: #666;
 }
 
-body.dark-theme .duration-text {
+html.dark-theme .duration-text {
   color: #777;
 }
 
-body.dark-theme .active-position .duration-text {
+html.dark-theme .active-position .duration-text {
   color: #999;
 }
 

@@ -48,7 +48,7 @@
 }
 
 /* Search popup heading */
-body.dark-theme .search-container ul li.suggestion-header {
+html.dark-theme .search-container ul li.suggestion-header {
   color: #888;
 }
 
@@ -91,11 +91,11 @@ body.dark-theme .search-container ul li.suggestion-header {
     line-height: 1.5;
   }
 
-  body.dark-theme .timeline-subitem a {
+  html.dark-theme .timeline-subitem a {
     color: #d0d0d0;
   }
 
-  body.dark-theme .timeline-subitem a:hover {
+  html.dark-theme .timeline-subitem a:hover {
     color: #e0e0e0;
   }
 

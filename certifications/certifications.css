@@ -18,7 +18,7 @@
     margin-bottom: 2px;
   }
 
-  body.dark-theme .certification p {
+  html.dark-theme .certification p {
     color: #b0b0b0;
   }
 }

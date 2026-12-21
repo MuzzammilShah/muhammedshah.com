@@ -80,7 +80,7 @@
   margin-bottom: 3px;
 }
 
-body.dark-theme .work-project ul ul li {
+html.dark-theme .work-project ul ul li {
   color: #b0b0b0;
 }
 
@@ -123,11 +123,11 @@ body.dark-theme .work-project ul ul li {
     margin-bottom: 2px;
   }
 
-  body.dark-theme .work-project ul ul li {
+  html.dark-theme .work-project ul ul li {
     color: #a0a0a0;
   }
 
-  body.dark-theme .work-project ul li strong {
+  html.dark-theme .work-project ul li strong {
     color: #b0b0b0;
   }
 }

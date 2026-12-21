@@ -171,51 +171,51 @@
 }
 
 /* Dark theme */
-body.dark-theme .year-filter-btn {
+html.dark-theme .year-filter-btn {
   border-color: #555;
   color: #e0e0e0;
 }
 
-body.dark-theme .year-filter-btn:hover {
+html.dark-theme .year-filter-btn:hover {
   border-color: #777;
 }
 
-body.dark-theme .year-filter-btn.active {
+html.dark-theme .year-filter-btn.active {
   border-color: #999;
 }
 
-body.dark-theme .year-filter-btn.has-selection {
+html.dark-theme .year-filter-btn.has-selection {
   background-color: rgba(59, 130, 246, 0.2);
   color: #60a5fa;
 }
 
-body.dark-theme .year-filter-btn.has-selection:hover {
+html.dark-theme .year-filter-btn.has-selection:hover {
   background-color: rgba(59, 130, 246, 0.25);
 }
 
-body.dark-theme .year-filter-dropdown {
+html.dark-theme .year-filter-dropdown {
   background: #1a1a1a;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4), 0 0 1px rgba(255, 255, 255, 0.1);
 }
 
-body.dark-theme .year-option {
+html.dark-theme .year-option {
   color: #e0e0e0;
 }
 
-body.dark-theme .year-option:hover {
+html.dark-theme .year-option:hover {
   background-color: #2a2a2a;
 }
 
-body.dark-theme .year-option.selected {
+html.dark-theme .year-option.selected {
   background-color: rgba(59, 130, 246, 0.2);
   color: #60a5fa;
 }
 
-body.dark-theme .year-option.selected:hover {
+html.dark-theme .year-option.selected:hover {
   background-color: rgba(59, 130, 246, 0.25);
 }
 
-body.dark-theme .year-remove {
+html.dark-theme .year-remove {
   color: #60a5fa;
 }
 

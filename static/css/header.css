@@ -53,10 +53,21 @@ site-search {
   background-color: rgba(0, 0, 0, 0.1);
 }
 
-body.dark-theme .header-bar .menu-icon:hover,
-body.dark-theme .header-bar .theme-toggle:hover,
-body.dark-theme .header-bar .search-icon:hover {
+html.dark-theme .header-bar .menu-icon:hover,
+html.dark-theme .header-bar .theme-toggle:hover,
+html.dark-theme .header-bar .search-icon:hover {
   background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* The toggle shows a sun in light mode and a moon in dark mode */
+.sun-icon,
+html.dark-theme .moon-icon {
+  display: block;
+}
+
+.moon-icon,
+html.dark-theme .sun-icon {
+  display: none;
 }
 
 /* Touch screens: no hover background, it would stick after a tap */

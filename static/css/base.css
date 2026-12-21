@@ -11,7 +11,7 @@
   --color-hover: #333;
 }
 
-body.dark-theme {
+html.dark-theme {
   --color-bg: #121212;
   --color-text: #e0e0e0;
   --color-paragraph: #a0a0a0;
@@ -60,7 +60,7 @@ p {
   color: var(--color-paragraph);
 }
 
-body.dark-theme p strong {
+html.dark-theme p strong {
   color: #d0d0d0;
 }
 
@@ -119,7 +119,7 @@ footer {
   transition: background-color 0.5s ease;
 }
 
-body.dark-theme .highlighted-section {
+html.dark-theme .highlighted-section {
   background-color: #33333380;
 }
 
@@ -179,7 +179,7 @@ button:active, a:active, div:active, svg:active {
     line-height: 1.3;
   }
 
-  body.dark-theme h3 {
+  html.dark-theme h3 {
     color: #d0d0d0;
   }
 

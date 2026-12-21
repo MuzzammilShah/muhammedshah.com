@@ -51,11 +51,11 @@
   color: #333;
 }
 
-body.dark-theme .read-more-button {
+html.dark-theme .read-more-button {
   color: #999;
 }
 
-body.dark-theme .read-more-button:hover {
+html.dark-theme .read-more-button:hover {
   color: #ccc;
 }
 
@@ -93,7 +93,7 @@ body.dark-theme .read-more-button:hover {
 }
 
 /* Search popup heading */
-body.dark-theme .search-container ul li.suggestion-header {
+html.dark-theme .search-container ul li.suggestion-header {
   color: #888;
 }
 

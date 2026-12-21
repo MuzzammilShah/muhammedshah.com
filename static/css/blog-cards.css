@@ -65,24 +65,24 @@
   text-decoration: underline;
 }
 
-body.dark-theme .blog-post-card {
+html.dark-theme .blog-post-card {
   background-color: #1a1a1a;
   border-color: #444;
 }
 
-body.dark-theme .blog-post-card:hover {
+html.dark-theme .blog-post-card:hover {
   border-color: #ddd;
 }
 
-body.dark-theme .blog-post-image {
+html.dark-theme .blog-post-image {
   background-color: #2a2a2a;
 }
 
-body.dark-theme .blog-post-meta {
+html.dark-theme .blog-post-meta {
   color: #999;
 }
 
-body.dark-theme .blog-post-title {
+html.dark-theme .blog-post-title {
   color: #e0e0e0;
 }
 

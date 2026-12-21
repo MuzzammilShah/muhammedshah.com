@@ -13,7 +13,7 @@
   flex-shrink: 0;
 }
 
-body.dark-theme .logo-container {
+html.dark-theme .logo-container {
   border-color: #fff;
 }
 
