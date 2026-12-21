@@ -589,7 +589,7 @@ html.dark-theme .tab-button.active {
   align-items: center;
   opacity: 1;
   transition: opacity 0.5s ease-in-out;
-  z-index: 1001; /* above the header */
+  z-index: 1002; /* above the header and menu button */
 }
 
 #typewriter-container {

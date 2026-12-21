@@ -19,7 +19,7 @@
   align-items: flex-start;
   justify-content: center;
   backdrop-filter: blur(5px);
-  z-index: 1000;
+  z-index: 1002; /* above the menu button */
   padding-top: 100px;
 }
 

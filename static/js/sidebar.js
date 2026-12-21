@@ -2,8 +2,7 @@
    To add, remove or reorder menu items, edit menuItems below. The current page
    is highlighted automatically.
 
-   Opening and closing needs no code here: the sidebar is a "popover" (see layout.js), so the
-   browser handles its buttons, the Escape key and clicks outside it. */
+   The sidebar is a "popover", so the browser closes it on Escape or a click outside. */
 
 export const sidebarConfig = {
   menuItems: [
@@ -31,16 +30,20 @@ const items = sidebarConfig.menuItems
   .join('');
 
 // theme.js sets the image to match the theme
-const sidebar = document.getElementById('sidebar');
-sidebar.insertAdjacentHTML('beforeend', `
+document.querySelector('.sidebar-panel').innerHTML = `
   <ul>${items}</ul>
   <div class="sidebar-footer">
     <div class="footer-image">
       <img alt="${sidebarConfig.footerImage.alt}" id="footer-image">
     </div>
-  </div>`);
+  </div>`;
 
-// Start keyboard users inside the sidebar. (The "autofocus" attribute is unreliable here in Safari.)
+// The button is inside the popover, so do not link the two with the "popovertarget" attribute:
+// in Chrome the Tab key would then never leave the button.
+const sidebar = document.getElementById('sidebar');
+const menuButton = sidebar.querySelector('.menu-icon');
+
+menuButton.addEventListener('click', () => sidebar.togglePopover());
 sidebar.addEventListener('toggle', (event) => {
-  if (event.newState === 'open') sidebar.querySelector('.menu-icon').focus({ preventScroll: true });
+  menuButton.setAttribute('aria-expanded', event.newState === 'open');
 });

@@ -74,19 +74,6 @@ const SEARCH_ICON = `
         </svg>
       </button>`;
 
-// The menu button and the sidebar's close button share one look and one position, so opening
-// the sidebar seems to leave the button in place. The browser does the opening and closing.
-const menuButton = (label, action) => `
-    <button type="button" class="menu-icon" aria-label="${label}" popovertarget="sidebar" ${action}>
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="menu-icon-svg">
-        <rect x="3" y="4" width="18" height="16" rx="4" stroke="currentColor" stroke-width="2"/>
-        <line x1="10" y1="4" x2="10" y2="20" stroke="currentColor" stroke-width="2"/>
-        <line x1="5" y1="8" x2="8" y2="8" stroke="currentColor" stroke-width="2"/>
-        <line x1="5" y1="12" x2="8" y2="12" stroke="currentColor" stroke-width="2"/>
-        <line x1="5" y1="16" x2="8" y2="16" stroke="currentColor" stroke-width="2"/>
-      </svg>
-    </button>`;
-
 const THEME_TOGGLE = `
       <div class="theme-toggle">
         <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -105,15 +92,29 @@ const THEME_TOGGLE = `
         </svg>
       </div>`;
 
+// The sidebar is a popover (see sidebar.js). Its button lives inside it but always stays visible
+// in the header's corner, and the panel slides out from under it.
+const SIDEBAR = `
+  <nav class="sidebar" id="sidebar" aria-label="Main menu" popover>
+    <button type="button" class="menu-icon" aria-label="Menu" aria-expanded="false">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="menu-icon-svg">
+        <rect x="3" y="4" width="18" height="16" rx="4" stroke="currentColor" stroke-width="2"/>
+        <line x1="10" y1="4" x2="10" y2="20" stroke="currentColor" stroke-width="2"/>
+        <line x1="5" y1="8" x2="8" y2="8" stroke="currentColor" stroke-width="2"/>
+        <line x1="5" y1="12" x2="8" y2="12" stroke="currentColor" stroke-width="2"/>
+        <line x1="5" y1="16" x2="8" y2="16" stroke="currentColor" stroke-width="2"/>
+      </svg>
+    </button>
+    <div class="sidebar-panel"></div>
+  </nav>`;
+
 customElements.define('site-header', class extends HTMLElement {
   connectedCallback() {
-    this.innerHTML = `
-  <div class="header-bar">${menuButton('Open menu', '')}
+    this.innerHTML = `${SIDEBAR}
+  <div class="header-bar">
     <div class="right-icons">${this.hasAttribute('chat-ai') ? CHAT_AI_BUTTON : ''}${this.hasAttribute('no-search') ? '' : SEARCH_ICON}${THEME_TOGGLE}
     </div>
-  </div>
-  <nav class="sidebar" id="sidebar" aria-label="Main menu" popover>${menuButton('Close menu', 'popovertargetaction="hide"')}
-  </nav>`;
+  </div>`;
   }
 });
 
