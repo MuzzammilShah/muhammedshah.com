@@ -30,6 +30,7 @@ static/js/layout.js        Header bar and search popup markup, and the saved the
 static/js/main.js          Every page links this one file, which imports one module per feature
 static/js/vendor/          Code by others: MiniSearch, which does the matching in search
 static/images/             Images
+CLAUDE.md                  Rules and known pitfalls, for AI agents working on the site
 ```
 
 **Where to change things**
