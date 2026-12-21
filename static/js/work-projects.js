@@ -7,14 +7,23 @@ const buttonLabel = (text, arrowClass) =>
 const READ_MORE = buttonLabel('Read more', 'arrow');
 const READ_LESS = buttonLabel('Read less', 'arrow up');
 
-/** Opens the project inside a section. Does nothing if there is none to open. */
-export function expandProject(section) {
+/** Opens the project inside a section. Does nothing if there is none to open.
+    "instantly" skips the animation, for arriving at a project from somewhere else. */
+export function expandProject(section, { instantly = false } = {}) {
   const content = section.querySelector('.project-expandable-content');
   const button = section.querySelector('.read-more-button');
   if (!content || !button) return;
 
   button.innerHTML = READ_LESS;
-  setTimeout(() => content.classList.add('expanded'), 50); // lets the arrow start turning first
+
+  if (instantly) {
+    content.style.transition = 'none';
+    content.classList.add('expanded');
+    content.getBoundingClientRect(); // makes the browser apply it before transitions return
+    content.style.transition = '';
+  } else {
+    setTimeout(() => content.classList.add('expanded'), 50); // lets the arrow start turning first
+  }
 }
 
 function collapseProject(project, content, button) {

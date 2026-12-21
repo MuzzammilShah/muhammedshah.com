@@ -1,7 +1,7 @@
 /* Homepage. Shared styles are in /static/css/
 
    Contents: headings and spacing, intro, About Me, stats bar, blog carousel,
-   work experience, skills, loading screen, search popup, mobile */
+   work experience, skills, loading screen, mobile */
 
 /* ---------- Headings and spacing ---------- */
 
@@ -609,18 +609,6 @@ html.dark-theme .tab-button.active {
   50% { opacity: 0.2; }
 }
 
-/* ---------- Search popup ---------- */
-
-.search-container {
-  padding: 15px 20px;
-}
-
-@media (min-width: 769px) and (min-height: 800px) {
-  .search-container ul {
-    max-height: 500px;
-  }
-}
-
 /* ---------- Mobile ---------- */
 
 @media (max-width: 768px) {
@@ -779,10 +767,5 @@ html.dark-theme .tab-button.active {
 
   #typewriter-container {
     font-size: 18px;
-  }
-
-  /* Search popup */
-  .search-container {
-    padding: 15px;
   }
 }

@@ -10,6 +10,10 @@ const FADE_MS = 500; // same as the transition in index.css
 
 const loadingScreen = document.getElementById('loading-screen');
 
+/** Resolves once nothing covers the page. On pages without a loading screen, straight away */
+let markVisible;
+export const pageVisible = new Promise((resolve) => { markVisible = resolve; });
+
 function type(index = 0) {
   if (index < TEXT.length) {
     document.getElementById('typewriter').textContent += TEXT[index];
@@ -23,8 +27,10 @@ function hideLoadingScreen() {
   loadingScreen.style.opacity = '0';
   setTimeout(() => {
     loadingScreen.style.display = 'none';
+    markVisible();
     startStatsBar();
   }, FADE_MS);
 }
 
 if (loadingScreen) window.addEventListener('load', () => type());
+else markVisible();

@@ -1,55 +1,103 @@
-/* Jumping to a section, from a search result or a link such as /work-projects/#work-projects-9 */
+/* Arriving at a section, from a search result or a link such as /work-projects/#work-projects-9.
+   Makes sure the section can be seen, scrolls to it and tints the words that were searched for. */
 
+import { pageVisible } from './loading-screen.js';
+import { findWords } from './search-index.js';
+import { revealInTab } from './skills-tabs.js';
 import { expandProject } from './work-projects.js';
 import { revealEntry } from './year-filter.js';
 
-const HIGHLIGHT_KEY = 'highlightSectionId'; // carries the target over to the next page
+const SEARCHED_WORDS_KEY = 'searchedWords'; // carries the words over to the next page
 
-function highlightSection(section) {
-  document.querySelectorAll('.highlighted-section').forEach((el) => el.classList.remove('highlighted-section'));
-  section.classList.add('highlighted-section');
-  setTimeout(() => section.classList.remove('highlighted-section'), 2000);
+/* ---------- Tint ---------- */
+
+function createRange(node, start, end) {
+  const range = new Range();
+  range.setStart(node, start);
+  range.setEnd(node, end);
+  return range;
 }
 
-function scrollToSection(section) {
-  section.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  highlightSection(section);
+/** The searched words inside a section. Without any, its title */
+function findMatches(section, words) {
+  const ranges = [];
+  const textNodes = document.createTreeWalker(section, NodeFilter.SHOW_TEXT);
+
+  while (textNodes.nextNode()) {
+    const node = textNodes.currentNode;
+    if (node.parentElement.closest('button')) continue;
+    findWords(node.data, words).forEach(({ start, end }) => ranges.push(createRange(node, start, end)));
+  }
+
+  const title = section.querySelector('h3, .skill-label');
+  if (!ranges.length && title) ranges.push(createRange(title, 0, title.childNodes.length));
+  return ranges;
 }
 
-export function navigateToSection(url, id) {
-  if (window.location.pathname !== url) {
-    sessionStorage.setItem(HIGHLIGHT_KEY, id);
-    window.location.href = `${url}#${id}`;
+function tint(section, ranges) {
+  if (!window.CSS?.highlights) return; // older browsers
+
+  document.querySelector('.has-search-match')?.classList.remove('has-search-match');
+  CSS.highlights.set('search-match', new Highlight(...ranges));
+  section.getBoundingClientRect(); // lets the animation start again on the same section
+  section.classList.add('has-search-match');
+}
+
+document.addEventListener('animationend', (event) => {
+  if (event.animationName === 'matchTint') event.target.classList.remove('has-search-match');
+});
+
+/* ---------- Arriving ---------- */
+
+async function arriveAt(section, words = [], behavior = 'instant') {
+  revealEntry(section);
+  revealInTab(section);
+  expandProject(section, { instantly: true });
+
+  // Go to the top of the section, or to the first match if that is too far down to be seen
+  const matches = findMatches(section, words);
+  const sectionTop = section.getBoundingClientRect().top;
+  const matchTop = matches[0]?.getBoundingClientRect().top ?? sectionTop;
+
+  if (matchTop - sectionTop > window.innerHeight * 0.6) {
+    window.scrollTo({ top: window.scrollY + matchTop - window.innerHeight * 0.3, behavior });
+  } else {
+    section.scrollIntoView({ behavior, block: 'start' });
+  }
+
+  await pageVisible;
+  tint(section, matches);
+}
+
+/** Goes to an address such as /work-projects/#work-projects-9 and tints these words there */
+export function navigateToSection(address, words) {
+  const { pathname, hash } = new URL(address, window.location.href);
+
+  if (window.location.pathname !== pathname) {
+    sessionStorage.setItem(SEARCHED_WORDS_KEY, JSON.stringify(words));
+    window.location.href = address;
     return;
   }
 
-  const section = document.getElementById(id);
-  if (!section) return;
-  revealEntry(section);
-  expandProject(section);
-  scrollToSection(section);
+  const section = document.getElementById(hash.substring(1));
+  const isCalm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (section) arriveAt(section, words, isCalm ? 'instant' : 'smooth');
 }
 
 const sectionInUrl = () => document.getElementById(window.location.hash.substring(1));
 
 window.addEventListener('load', () => {
-  const idFromSearch = sessionStorage.getItem(HIGHLIGHT_KEY);
-  sessionStorage.removeItem(HIGHLIGHT_KEY);
+  const words = JSON.parse(sessionStorage.getItem(SEARCHED_WORDS_KEY) ?? '[]');
+  sessionStorage.removeItem(SEARCHED_WORDS_KEY);
 
-  if (idFromSearch) {
-    const section = document.getElementById(idFromSearch);
-    if (section) scrollToSection(section);
-  } else {
-    const section = sectionInUrl(); // the browser has already scrolled to it
-    if (section) highlightSection(section);
-  }
+  const section = sectionInUrl();
+  if (!section) return;
+
+  // Safari jumps to the section by itself just after "load", so go after that
+  requestAnimationFrame(() => setTimeout(() => arriveAt(section, words)));
 });
 
 window.addEventListener('hashchange', () => {
   const section = sectionInUrl();
-  if (section) highlightSection(section);
+  if (section) arriveAt(section);
 });
-
-// Open the linked work project, once the page has settled
-const linkedSection = sectionInUrl();
-if (linkedSection) setTimeout(() => expandProject(linkedSection), 600);

@@ -5,7 +5,6 @@
 
         <site-header></site-header>   the header bar and the sidebar (sidebar.js fills it)
             chat-ai     attribute: show the Chat AI button
-            no-search   attribute: hide the search icon
         <site-search></site-search>   the search popup
 
    What happens on click lives in the modules loaded by main.js. */
@@ -47,7 +46,7 @@ const CHAT_AI_BUTTON = `
       </button>`;
 
 const SEARCH_ICON = `
-      <button type="button" class="search-icon" aria-label="Search">
+      <button type="button" class="search-icon" aria-label="Search" title="Search (Cmd/Ctrl + K)">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
           <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" fill="none"/>
           <line x1="16" y1="16" x2="22" y2="22" stroke="currentColor" stroke-width="2"/>
@@ -94,7 +93,7 @@ customElements.define('site-header', class extends HTMLElement {
   connectedCallback() {
     this.innerHTML = `${SIDEBAR}
   <div class="header-bar">
-    <div class="right-icons">${this.hasAttribute('chat-ai') ? CHAT_AI_BUTTON : ''}${this.hasAttribute('no-search') ? '' : SEARCH_ICON}${THEME_TOGGLE}
+    <div class="right-icons">${this.hasAttribute('chat-ai') ? CHAT_AI_BUTTON : ''}${SEARCH_ICON}${THEME_TOGGLE}
     </div>
   </div>`;
   }
@@ -103,7 +102,7 @@ customElements.define('site-header', class extends HTMLElement {
 customElements.define('site-search', class extends HTMLElement {
   connectedCallback() {
     this.innerHTML = `
-  <div id="search-modal" class="search-modal">
+  <dialog id="search-modal" class="search-modal" aria-label="Search">
     <div class="search-container">
       <div class="search-input-wrapper">
         <div class="search-icon-left">
@@ -116,18 +115,28 @@ customElements.define('site-search', class extends HTMLElement {
           type="text"
           id="search-input"
           placeholder="Search for projects, skills, or topics"
+          aria-label="Search"
+          role="combobox"
+          aria-expanded="true"
+          aria-autocomplete="list"
+          aria-controls="search-results"
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+          enterkeyhint="go"
           autofocus
         />
-        <button class="search-clear-button" id="search-clear-button">Clear</button>
-        <div class="search-close-button">
+        <button type="button" class="search-clear-button" id="search-clear-button" hidden>Clear</button>
+        <button type="button" class="search-close-button" aria-label="Close search">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
             <line x1="6" y1="6" x2="18" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
             <line x1="18" y1="6" x2="6" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
           </svg>
-        </div>
+        </button>
       </div>
-      <ul id="search-results"></ul>
+      <p id="search-status" class="search-status" role="status"></p>
+      <div id="search-results" class="search-results" role="listbox" aria-label="Results"></div>
     </div>
-  </div>`;
+  </dialog>`;
   }
 });
