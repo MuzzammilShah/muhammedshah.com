@@ -113,7 +113,7 @@ function closeSearch() {
   modal.style.display = 'none';
 }
 
-if (modal) {
+if (modal) { // My Space has no search popup
   document.querySelector('.search-icon').addEventListener('click', openSearch);
   document.querySelector('.search-close-button').addEventListener('click', closeSearch);
   clearButton.addEventListener('click', resetSearch);
@@ -136,8 +136,8 @@ if (modal) {
       navigateToSection(item.dataset.url, item.dataset.section);
     }
   });
-}
 
-document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape') closeSearch();
-});
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeSearch();
+  });
+}
