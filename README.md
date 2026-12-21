@@ -14,3 +14,35 @@
 <div align="center">
 <img src="static/images/design-prototypes-1.png" alt="Prototype Mockups" width="100%">
 </div>
+
+&nbsp;
+
+## How the site is organised
+
+Plain HTML, CSS and JavaScript. There is no framework and no build step. Merging to `main` publishes the site.
+
+```
+index.html, index.css      Homepage, and styles only the homepage uses
+work-projects/ (etc.)      One folder per page: its HTML and the styles only it uses
+404.html, 404.css          Shown for any address that does not exist
+static/css/main.css        Shared styles. Every page links this one file, which imports the rest
+static/js/layout.js        Header bar and search popup markup, and the saved theme
+static/js/main.js          Every page links this one file, which imports one module per feature
+static/images/             Images
+```
+
+**Where to change things**
+
+| To change | Edit |
+| --- | --- |
+| Menu items in the sidebar | `menuItems` in `static/js/sidebar.js` |
+| Header icons or the Chat AI button | `static/js/layout.js` |
+| Light and dark colours | the top of `static/css/base.css` |
+| Pages covered by search, or its suggestions | the top of `static/js/search.js` |
+| How one page looks | the CSS file in that page's folder |
+
+**Adding an entry** (project, certification, and so on): copy an existing `<section class="searchable-section">` block on that page and give it a new, unique `id`. Search, the year filter and the homepage totals pick it up by themselves. On the project pages, keep the "Timeline:" line, because the year filter reads it.
+
+**Adding a page**: copy an existing page's folder, change its content, then add it to `menuItems` in `static/js/sidebar.js` and to `pagesToIndex` in `static/js/search.js`.
+
+**Previewing locally**: run `python3 -m http.server 8000` in this folder and open <http://localhost:8000>. Opening the HTML files directly does not work.

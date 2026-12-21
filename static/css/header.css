@@ -1,0 +1,80 @@
+/* Fixed header bar: menu, search and theme icons. The markup is in static/js/layout.js */
+
+/* The custom tags only hold markup, they take no part in the layout */
+site-header,
+site-search {
+  display: contents;
+}
+
+.header-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--color-bg) !important; /* stays solid while pressed */
+  padding: 10px 20px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+}
+
+.right-icons {
+  display: flex;
+  align-items: center;
+}
+
+.header-bar .menu-icon,
+.header-bar .theme-toggle,
+.header-bar .search-icon {
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  transition: background-color 0.1s ease-in;
+}
+
+.header-bar .menu-icon svg,
+.header-bar .theme-toggle svg,
+.header-bar .search-icon svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+}
+
+.header-bar .menu-icon:hover,
+.header-bar .theme-toggle:hover,
+.header-bar .search-icon:hover {
+  background-color: rgba(0, 0, 0, 0.1);
+}
+
+html.dark-theme .header-bar .menu-icon:hover,
+html.dark-theme .header-bar .theme-toggle:hover,
+html.dark-theme .header-bar .search-icon:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* The toggle shows a sun in light mode and a moon in dark mode */
+.sun-icon,
+html.dark-theme .moon-icon {
+  display: block;
+}
+
+.moon-icon,
+html.dark-theme .sun-icon {
+  display: none;
+}
+
+/* Touch screens: no hover background, it would stick after a tap */
+@media (hover: none) and (pointer: coarse) {
+  .header-bar .menu-icon:hover,
+  .header-bar .theme-toggle:hover,
+  .header-bar .search-icon:hover {
+    background-color: transparent !important;
+  }
+}

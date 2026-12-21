@@ -1,0 +1,69 @@
+/* Framed company and course logos */
+
+.logo-container {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 15px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #333;
+  flex-shrink: 0;
+}
+
+html.dark-theme .logo-container {
+  border-color: #fff;
+}
+
+.logo-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.certification .logo-container {
+  height: 100%;
+}
+
+.timeline-item .logo-container {
+  width: 56px;
+  height: 56px;
+  margin-top: 2px;
+}
+
+/* Company logo beside its name */
+.title-with-logo {
+  display: flex;
+  align-items: center;
+  margin-top: 40px;
+  margin-bottom: 40px;
+}
+
+.timeline-item .title-with-logo h3 {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .logo-container {
+    width: 36px;
+    height: 36px;
+    margin-right: 12px;
+  }
+
+  .timeline-item .logo-container {
+    width: 44px;
+    height: 44px;
+  }
+
+  .certification .logo-container {
+    height: auto;
+    min-height: 36px;
+    align-self: flex-start;
+    margin-top: 4px;
+  }
+}
