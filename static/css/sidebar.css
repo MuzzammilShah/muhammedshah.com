@@ -22,7 +22,7 @@
 
 html.dark-theme .sidebar {
   --sidebar-dim: rgba(0, 0, 0, 0.5);
-  --sidebar-shadow: 2px 0 5px rgba(242, 242, 242, 0.1); /* a light edge, dark ones hardly show */
+  --sidebar-shadow: 2px 0 5px rgba(242, 242, 242, 0.2); /* a light edge, dark ones hardly show */
 }
 
 /* Dims the page behind the panel. A click on it closes the sidebar */
