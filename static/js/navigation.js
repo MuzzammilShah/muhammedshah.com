@@ -2,6 +2,7 @@
 
 import { closeSidebar } from './sidebar.js';
 import { expandProject } from './work-projects.js';
+import { revealEntry } from './year-filter.js';
 
 const HIGHLIGHT_KEY = 'highlightSectionId'; // carries the target over to the next page
 
@@ -29,6 +30,7 @@ export function navigateToSection(url, id) {
 
     const section = document.getElementById(id);
     if (!section) return;
+    revealEntry(section);
     expandProject(section);
     scrollToSection(section);
   }, 400);

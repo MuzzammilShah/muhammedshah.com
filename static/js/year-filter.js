@@ -1,27 +1,19 @@
 /* Year filter on certifications, work projects and personal projects.
-   Any page with <div id="year-filter-container"></div> gets one. */
+   Any page with <div id="year-filter-container"></div> gets one. Each category on the page is
+   an <h4> heading followed by its list of entries. */
 
-const YEAR_PATTERN = /\b(20\d{2})\b/g;
+const isProjectPage = /\/(personal|work)-projects\//.test(window.location.pathname);
+let clearFilter = () => {};
 
 const container = document.getElementById('year-filter-container');
 if (container) initYearFilter(container);
 
-function findYears(text) {
-  return text.match(YEAR_PATTERN) || [];
-}
-
-/** Years to offer, newest first. Projects only count the years in their "Timeline:" line. */
-function getAvailableYears() {
-  const isProjectPage = /\/(personal|work)-projects\//.test(window.location.pathname);
-
-  const texts = [...document.querySelectorAll('.searchable-section')].flatMap((section) => {
-    if (!isProjectPage) return section.textContent;
-    return [...section.querySelectorAll('p')]
-      .filter((p) => p.querySelector('strong')?.textContent.includes('Timeline:'))
-      .map((p) => p.textContent);
-  });
-
-  return newestFirst(new Set(texts.flatMap(findYears)));
+/** Years an entry belongs to. Projects only count the years in their "Timeline:" line. */
+function getYears(entry) {
+  const source = isProjectPage
+    ? [...entry.querySelectorAll('p')].find((p) => p.querySelector('strong')?.textContent.includes('Timeline:'))
+    : entry;
+  return source?.textContent.match(/\b20\d{2}\b/g) || [];
 }
 
 function newestFirst(years) {
@@ -29,7 +21,7 @@ function newestFirst(years) {
 }
 
 function initYearFilter(container) {
-  const years = getAvailableYears();
+  const years = newestFirst(new Set([...document.querySelectorAll('.searchable-section')].flatMap(getYears)));
   if (!years.length) return;
 
   const selectedYears = new Set();
@@ -73,49 +65,67 @@ function initYearFilter(container) {
   document.addEventListener('touchstart', closeOnOutsideEvent, { passive: true });
   document.addEventListener('scroll', () => setOpen(false), { passive: true });
 
+  function update() {
+    dropdown.querySelectorAll('.year-option').forEach((option) => {
+      option.classList.toggle('selected', selectedYears.has(option.dataset.year));
+    });
+    buttonText.textContent = newestFirst(selectedYears).join(', ') || 'Year';
+    button.classList.toggle('has-selection', selectedYears.size > 0);
+    applyFilter(selectedYears);
+  }
+
   dropdown.querySelectorAll('.year-option').forEach((option) => {
     option.addEventListener('click', () => {
       const { year } = option.dataset;
       if (selectedYears.has(year)) selectedYears.delete(year);
       else selectedYears.add(year);
-
-      option.classList.toggle('selected', selectedYears.has(year));
-      buttonText.textContent = newestFirst(selectedYears).join(', ') || 'Year';
-      button.classList.toggle('has-selection', selectedYears.size > 0);
-      applyFilter(selectedYears);
+      update();
     });
   });
+
+  clearFilter = () => {
+    selectedYears.clear();
+    update();
+  };
+}
+
+/** Clears the filter if it is hiding this entry, so that search can jump to it */
+export function revealEntry(entry) {
+  if (entry.closest('.year-filter-hidden')) clearFilter();
 }
 
 /* ---------- Showing and hiding entries ---------- */
 
 function applyFilter(selectedYears) {
   const isFiltering = selectedYears.size > 0;
+  let hasAnyMatch = false;
 
   document.querySelectorAll('.certifications, .work-projects, .projects').forEach((category) => {
-    let hasVisibleEntry = false;
+    let hasMatch = false;
 
-    category.querySelectorAll('.searchable-section').forEach((section) => {
-      const isVisible = !isFiltering || findYears(section.textContent).some((year) => selectedYears.has(year));
-      section.classList.toggle('year-filter-visible', isVisible);
-      section.classList.toggle('year-filter-hidden', !isVisible);
-      if (isVisible) hasVisibleEntry = true;
+    category.querySelectorAll('.searchable-section').forEach((entry) => {
+      const isMatch = !isFiltering || getYears(entry).some((year) => selectedYears.has(year));
+      entry.classList.toggle('year-filter-visible', isMatch);
+      entry.classList.toggle('year-filter-hidden', !isMatch);
+      if (isMatch) hasMatch = true;
     });
 
-    showEmptyMessage(category, isFiltering && !hasVisibleEntry, selectedYears);
+    // Hide the whole category, heading included, when it has nothing for these years
+    category.hidden = !hasMatch;
+    category.previousElementSibling.hidden = !hasMatch;
+    if (hasMatch) hasAnyMatch = true;
   });
+
+  showEmptyMessage(!hasAnyMatch, selectedYears);
 }
 
-function showEmptyMessage(category, isEmpty, selectedYears) {
-  let message = category.querySelector('.year-filter-empty-message');
+/** Only a safety net: every year in the dropdown comes from an entry on the page */
+function showEmptyMessage(isEmpty, selectedYears) {
+  document.querySelector('.year-filter-empty-message')?.remove();
+  if (!isEmpty) return;
 
-  if (isEmpty) {
-    if (!message) {
-      message = document.createElement('div');
-      message.className = 'year-filter-empty-message';
-      category.appendChild(message);
-    }
-    message.textContent = `Oops nothing here for ${newestFirst(selectedYears).join(', ')}!`;
-  }
-  message?.classList.toggle('visible', isEmpty);
+  const message = document.createElement('p');
+  message.className = 'year-filter-empty-message';
+  message.textContent = `Nothing to show for ${newestFirst(selectedYears).join(', ')}.`;
+  container.after(message);
 }

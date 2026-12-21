@@ -154,20 +154,9 @@
 
 .year-filter-empty-message {
   text-align: center;
-  padding: 0;
-  color: #888;
+  padding: 30px 20px;
   font-size: 14px;
   font-style: italic;
-  opacity: 0;
-  max-height: 0;
-  overflow: hidden;
-  transition: opacity 0.3s ease, max-height 0.3s ease, padding 0.3s ease;
-}
-
-.year-filter-empty-message.visible {
-  opacity: 1;
-  max-height: 100px;
-  padding: 30px 20px;
 }
 
 /* Dark theme */
