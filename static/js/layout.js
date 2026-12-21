@@ -15,7 +15,7 @@ if (localStorage.getItem('theme') === 'dark') {
 }
 
 const CHAT_AI_BUTTON = `
-      <button class="chat-ai-btn">
+      <button type="button" class="chat-ai-btn" aria-label="Chat AI">
         <svg viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="chatAiSparkleGradient" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -43,27 +43,7 @@ const CHAT_AI_BUTTON = `
                 fill="url(#chatAiSparkleGradient)"/>
         </svg>
         <span>Chat AI</span>
-        <svg class="chat-ai-border-sweep" aria-hidden="true" preserveAspectRatio="none">
-          <defs>
-            <linearGradient id="chatAiTrackGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" style="stop-color: var(--chat-ai-track-c1, #90caf9)"/>
-              <stop offset="50%" style="stop-color: var(--chat-ai-track-c2, #42a5f5)"/>
-              <stop offset="100%" style="stop-color: var(--chat-ai-track-c3, #1565c0)"/>
-            </linearGradient>
-            <linearGradient id="chatAiSweepGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" style="stop-color: var(--chat-ai-dash-c1, #0d47a1); stop-opacity: 0"/>
-              <stop offset="12%" style="stop-color: var(--chat-ai-dash-c1, #0d47a1); stop-opacity: 1"/>
-              <stop offset="38%" style="stop-color: var(--chat-ai-dash-c2, #1e88e5); stop-opacity: 1"/>
-              <stop offset="62%" style="stop-color: var(--chat-ai-dash-c3, #29b6f6); stop-opacity: 1"/>
-              <stop offset="88%" style="stop-color: var(--chat-ai-dash-c4, #80deea); stop-opacity: 1"/>
-              <stop offset="100%" style="stop-color: var(--chat-ai-dash-c4, #80deea); stop-opacity: 0"/>
-            </linearGradient>
-          </defs>
-          <rect class="chat-ai-border-track" x="2" y="2" width="calc(100% - 4px)" height="calc(100% - 4px)" rx="20" ry="20"
-                fill="none" stroke="url(#chatAiTrackGradient)" stroke-width="4"/>
-          <rect class="chat-ai-border-dash" x="2" y="2" width="calc(100% - 4px)" height="calc(100% - 4px)" rx="20" ry="20"
-                pathLength="100" fill="none" stroke="url(#chatAiSweepGradient)" stroke-width="4"/>
-        </svg>
+        <span class="chat-ai-light"></span>
       </button>`;
 
 const SEARCH_ICON = `
@@ -75,7 +55,7 @@ const SEARCH_ICON = `
       </button>`;
 
 const THEME_TOGGLE = `
-      <div class="theme-toggle">
+      <button type="button" class="theme-toggle" aria-label="Dark theme">
         <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="12" cy="12" r="5"></circle>
           <line x1="12" y1="1" x2="12" y2="3"></line>
@@ -90,7 +70,7 @@ const THEME_TOGGLE = `
         <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
         </svg>
-      </div>`;
+      </button>`;
 
 // The sidebar is a popover (see sidebar.js). Its button lives inside it but always stays visible
 // in the header's corner, and the panel slides out from under it.

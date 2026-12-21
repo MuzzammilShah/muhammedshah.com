@@ -5,7 +5,7 @@
   align-items: center;
   padding: 8px 16px;
   margin-right: 12px;
-  border-radius: 20px;
+  border-radius: 999px; /* fully round ends at any size */
   cursor: pointer;
   font-size: 14px;
   line-height: 1;
@@ -58,7 +58,7 @@ html.dark-theme .header-bar .chat-ai-btn:hover {
   left: 50%;
   width: 100%;
   height: 100%;
-  border-radius: 20px;
+  border-radius: inherit;
   background: linear-gradient(to right,
                 rgba(13, 71, 161) 0%,
                 rgb(17, 107, 186) 50%,
@@ -96,74 +96,60 @@ html.dark-theme .header-bar .chat-ai-btn::after {
                 rgba(100, 181, 246, 0.8) 100%);
 }
 
-/* ---------- Light that travels around the border every 10s (desktop) ---------- */
+/* ---------- Light that travels behind the button every 10s (desktop) ----------
+   A round light moves along the button's outline. The button covers its middle, so only the
+   part that spills over the edge shows, as if a torch were moving around inside. Sizes are in
+   em, so the light grows with the button's text. */
 
-.header-bar .chat-ai-btn svg.chat-ai-border-sweep {
+.header-bar .chat-ai-light {
+  --light-tail: #0d47a1;
+  --light-middle: #1e88e5;
+  --light-head: #64b5f6;
+
   position: absolute;
-  inset: -4px;
-  width: calc(100% + 8px);
-  height: calc(100% + 8px);
-  margin-right: 0;
+  inset: -0.3em; /* how far the light spills out */
+  border-radius: inherit;
+  overflow: hidden;
+  filter: blur(0.2em);
   pointer-events: none;
-  z-index: 0;
-  overflow: visible;
-  fill: none;
-  stroke: none;
-  --chat-ai-track-c1: #90caf9;
-  --chat-ai-track-c2: #42a5f5;
-  --chat-ai-track-c3: #1565c0;
-  --chat-ai-dash-c1: #08306b;
-  --chat-ai-dash-c2: #0d47a1;
-  --chat-ai-dash-c3: #1565c0;
-  --chat-ai-dash-c4: #1e88e5;
+  z-index: -1;
+  transition: opacity 0.4s ease;
 }
 
-html.dark-theme .header-bar .chat-ai-btn svg.chat-ai-border-sweep {
-  --chat-ai-track-c1: #0d47a1;
-  --chat-ai-track-c2: #1565c0;
-  --chat-ai-track-c3: #29b6f6;
-  --chat-ai-dash-c1: #0d47a1;
-  --chat-ai-dash-c2: #1e88e5;
-  --chat-ai-dash-c3: #29b6f6;
-  --chat-ai-dash-c4: #80deea;
+html.dark-theme .header-bar .chat-ai-light {
+  --light-middle: #29b6f6;
+  --light-head: #80deea;
 }
 
-/* The ring, visible only while the light is moving */
-.header-bar .chat-ai-btn .chat-ai-border-track {
+.header-bar .chat-ai-light::before {
+  content: '';
+  position: absolute;
+  width: 6em;
+  height: 6em;
+  background: linear-gradient(to right, var(--light-tail) 10%, var(--light-middle) 50%, var(--light-head) 85%);
+  mask-image: radial-gradient(closest-side, #000 45%, transparent);
+  offset-path: inset(0 round 999px);
   opacity: 0;
-  animation: chatAiBorderTrack 10s linear infinite;
+  animation: chatAiLight 10s linear infinite;
 }
 
-@keyframes chatAiBorderTrack {
-  0%   { opacity: 0; }
-  17%  { opacity: 1; }
-  51%  { opacity: 1; }
-  68%  { opacity: 0; }
-  100% { opacity: 0; }
-}
-
-/* The light: a dash 25 units long on a path of 100, making two laps */
-.header-bar .chat-ai-btn .chat-ai-border-dash {
-  stroke-dasharray: 25 75;
-  stroke-dashoffset: 25;
-  opacity: 0;
-  animation: chatAiBorderSweep 10s linear infinite;
-}
-
-@keyframes chatAiBorderSweep {
-  0%   { opacity: 0; stroke-dashoffset: 25; }
-  17%  { opacity: 1; stroke-dashoffset: -26; }   /* fade in: half a lap */
-  51%  { opacity: 1; stroke-dashoffset: -126; }  /* one full lap */
-  68%  { opacity: 0; stroke-dashoffset: -175; }  /* fade out: half a lap */
-  100% { opacity: 0; stroke-dashoffset: -175; }
+/* Two laps, then a pause */
+@keyframes chatAiLight {
+  0%        { opacity: 0; offset-distance: 0%; }
+  17%       { opacity: 1; offset-distance: 50%; }  /* fade in: half a lap */
+  51%       { opacity: 1; offset-distance: 150%; } /* one full lap */
+  68%, 100% { opacity: 0; offset-distance: 200%; } /* fade out: half a lap */
 }
 
 /* Hidden while hovered, the hover glow takes over */
-.header-bar .chat-ai-btn:hover .chat-ai-border-dash,
-.header-bar .chat-ai-btn:hover .chat-ai-border-track {
-  animation-play-state: paused;
-  opacity: 0 !important;
-  transition: opacity 0.15s ease;
+.header-bar .chat-ai-btn:hover .chat-ai-light {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header-bar .chat-ai-light {
+    display: none;
+  }
 }
 
 /* Blue fill over the sparkle icon, used on mobile only */
@@ -189,11 +175,11 @@ html.dark-theme .header-bar .chat-ai-btn svg.chat-ai-border-sweep {
   }
 
   .header-bar .chat-ai-btn::before,
-  .header-bar .chat-ai-btn::after,
-  .header-bar .chat-ai-btn .chat-ai-border-sweep {
+  .header-bar .chat-ai-btn::after {
     display: none;
   }
 
+  /* The text and the travelling light */
   .header-bar .chat-ai-btn span {
     display: none !important;
   }

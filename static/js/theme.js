@@ -4,17 +4,19 @@
 import { sidebarConfig } from './sidebar.js';
 
 const root = document.documentElement;
+const toggle = document.querySelector('.theme-toggle');
 
 function applyTheme(isDark) {
   const { light, dark } = sidebarConfig.footerImage;
 
   root.classList.toggle('dark-theme', isDark);
   document.getElementById('footer-image').src = isDark ? dark : light;
+  toggle.setAttribute('aria-pressed', isDark);
 }
 
 applyTheme(root.classList.contains('dark-theme'));
 
-document.querySelector('.theme-toggle').addEventListener('click', () => {
+toggle.addEventListener('click', () => {
   const isDark = !root.classList.contains('dark-theme');
   applyTheme(isDark);
   localStorage.setItem('theme', isDark ? 'dark' : 'light');

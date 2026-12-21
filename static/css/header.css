@@ -43,7 +43,9 @@ site-search {
 
 /* Keyboard focus only, a click or tap does not show it */
 .menu-icon:focus-visible,
+.header-bar .chat-ai-btn:focus-visible,
 .header-bar .search-icon:focus-visible,
+.header-bar .theme-toggle:focus-visible,
 .sidebar a:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 2px;
