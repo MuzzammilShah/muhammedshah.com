@@ -1,4 +1,7 @@
-/* Homepage loading screen: types out the site name, then fades away */
+/* Homepage loading screen: types out the site name, then fades away
+   and starts the stats bar */
+
+import { startStatsBar } from './stats-bar.js';
 
 const TEXT = 'muhammedshah.com';
 const TYPING_MS = 60; // per letter
@@ -20,9 +23,7 @@ function hideLoadingScreen() {
   loadingScreen.style.opacity = '0';
   setTimeout(() => {
     loadingScreen.style.display = 'none';
-    const mainContent = document.getElementById('main-content');
-    mainContent.style.display = 'block';
-    window.dispatchEvent(new CustomEvent('statsbar:ready'));
+    startStatsBar();
   }, FADE_MS);
 }
 

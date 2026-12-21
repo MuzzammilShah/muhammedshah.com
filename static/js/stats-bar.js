@@ -46,12 +46,8 @@ function countUp(el) {
   requestAnimationFrame(step);
 }
 
-let started = false;
-
-async function startStatsBar() {
-  if (started || !document.getElementById('stats-bar')) return;
-  started = true;
-
+/** Called by loading-screen.js once the page is visible */
+export async function startStatsBar() {
   const [workProjects, personalProjects, certifications] = await Promise.all([
     countOnPage('/work-projects/', '.work-project'),
     countOnPage('/personal-projects/', '.project'),
@@ -65,7 +61,3 @@ async function startStatsBar() {
 
   document.querySelectorAll('.stat-number[data-target]').forEach(countUp);
 }
-
-// Start when the loading screen is gone, or after 2.8 seconds at the latest
-window.addEventListener('statsbar:ready', startStatsBar);
-setTimeout(startStatsBar, 2800);

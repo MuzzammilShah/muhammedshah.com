@@ -12,7 +12,6 @@ import './about-swiper.js';
 import './blog-carousel.js';
 import './skills-tabs.js';
 import './durations.js';
-import './stats-bar.js';
 import './loading-screen.js';
 import './footer.js';
 
