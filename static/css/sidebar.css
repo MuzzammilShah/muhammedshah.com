@@ -25,20 +25,29 @@ html.dark-theme .sidebar {
   --sidebar-shadow: 2px 0 5px rgba(242, 242, 242, 0.2); /* a light edge, dark ones hardly show */
 }
 
-/* Dims the page behind the panel. A click on it closes the sidebar */
-.sidebar::before {
-  content: '';
+/* Dims the page behind the panel. A click on it closes the sidebar.
+   When closed it has to be "hidden", not just see-through: iPhones give the area around the
+   clock the colour of the bar at the top of the page, and any layer over the header, even an
+   invisible one, stops them from finding it. */
+.sidebar-dimmer,
+.sidebar-dimmer:active {
   position: fixed;
   inset: 0;
   background-color: var(--sidebar-dim);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity var(--slide);
 }
 
-.sidebar:popover-open::before {
+.sidebar-dimmer {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--slide), visibility var(--slide-time);
+}
+
+.sidebar:popover-open .sidebar-dimmer {
+  visibility: visible;
   opacity: 1;
   pointer-events: auto;
+  transition: opacity var(--slide), visibility 0s;
 }
 
 /* ---------- Button: one for both opening and closing, it stays still above the panel ---------- */

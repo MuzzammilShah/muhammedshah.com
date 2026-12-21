@@ -44,9 +44,7 @@ const sidebar = document.getElementById('sidebar');
 const menuButton = sidebar.querySelector('.menu-icon');
 
 menuButton.addEventListener('click', () => sidebar.togglePopover());
-sidebar.addEventListener('click', (event) => {
-  if (event.target === sidebar) sidebar.hidePopover(); // the dimmed page around the panel
-});
+sidebar.querySelector('.sidebar-dimmer').addEventListener('click', () => sidebar.hidePopover());
 sidebar.addEventListener('toggle', (event) => {
   menuButton.setAttribute('aria-expanded', event.newState === 'open');
 });

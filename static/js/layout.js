@@ -75,6 +75,7 @@ const THEME_TOGGLE = `
 // in the header's corner, and the panel slides out from under it.
 const SIDEBAR = `
   <nav class="sidebar" id="sidebar" aria-label="Main menu" popover>
+    <div class="sidebar-dimmer"></div>
     <button type="button" class="menu-icon" aria-label="Menu" aria-expanded="false">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="menu-icon-svg">
         <rect x="3" y="4" width="18" height="16" rx="4" stroke="currentColor" stroke-width="2"/>
