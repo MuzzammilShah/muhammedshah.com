@@ -5,9 +5,8 @@
 .sidebar {
   --slide-time: 0.6s;
   --slide: var(--slide-time) cubic-bezier(0.45, 0, 0.2, 1); /* everything moves together */
-  --sidebar-bg: var(--color-bg);
   --sidebar-dim: rgba(0, 0, 0, 0.18);
-  --sidebar-shadow: rgba(0, 0, 0, 0.18);
+  --sidebar-shadow: 0 0 24px rgba(0, 0, 0, 0.18);
 
   position: fixed;
   inset: 0 auto auto 0;
@@ -22,9 +21,8 @@
 }
 
 html.dark-theme .sidebar {
-  --sidebar-bg: #1c1c1c; /* a step lighter than the page, shadows hardly show in the dark */
   --sidebar-dim: rgba(0, 0, 0, 0.5);
-  --sidebar-shadow: rgba(0, 0, 0, 0.5);
+  --sidebar-shadow: 2px 0 5px rgba(242, 242, 242, 0.1); /* a light edge, dark ones hardly show */
 }
 
 /* Dims the page behind the panel. A click on it closes the sidebar */
@@ -74,9 +72,9 @@ html.dark-theme .sidebar {
   inset: 0 auto 0 0;
   width: 220px;
   overflow-y: auto;
-  background-color: var(--sidebar-bg) !important; /* stays solid while pressed */
-  box-shadow: 0 0 24px var(--sidebar-shadow);
-  border-top: 60px solid var(--sidebar-bg); /* keeps scrolled items clear of the button */
+  background-color: var(--color-bg) !important; /* the logo image has this same colour behind it */
+  box-shadow: var(--sidebar-shadow);
+  border-top: 60px solid var(--color-bg); /* keeps scrolled items clear of the button */
   padding: 20px;
   display: flex;
   flex-direction: column;
