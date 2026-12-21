@@ -24,6 +24,7 @@ Plain HTML, CSS and JavaScript. There is no framework and no build step. Merging
 ```
 index.html, index.css      Homepage, and styles only the homepage uses
 work-projects/ (etc.)      One folder per page: its HTML and the styles only it uses
+404.html, 404.css          Shown for any address that does not exist
 static/css/main.css        Shared styles. Every page links this one file, which imports the rest
 static/js/layout.js        Header bar and search popup markup, and the saved theme
 static/js/main.js          Every page links this one file, which imports one module per feature

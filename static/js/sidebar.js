@@ -23,9 +23,7 @@ const sidebar = document.getElementById('sidebar');
 const menuIcon = document.querySelector('.menu-icon');
 
 function isActivePage(itemPath) {
-  const currentPath = window.location.pathname;
-  if (itemPath === '/') return currentPath === '/' || currentPath === '/index.html';
-  return currentPath.startsWith(itemPath);
+  return window.location.pathname.replace(/index\.html$/, '') === itemPath;
 }
 
 function renderSidebar() {
