@@ -1,4 +1,10 @@
-/* Fixed header bar: menu, search and theme icons */
+/* Fixed header bar: menu, search and theme icons. The markup is in static/js/layout.js */
+
+/* The custom tags only hold markup, they take no part in the layout */
+site-header,
+site-search {
+  display: contents;
+}
 
 .header-bar {
   display: flex;
