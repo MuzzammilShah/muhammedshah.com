@@ -1,143 +1,89 @@
-/* General reset */
-    * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
-  
-      /* Basic styling */
-      body {
-        font-family: 'Poppins', sans-serif;
-        line-height: 1.6;
-        color: #333;
-        background-color: #ffffff;
-        padding: 20px;
-      }
-  
-      .container {
-        max-width: 800px;
-        margin: auto;
-      }
+/* Homepage. Shared styles are in /static/css/
 
-      .external-icon {
-        width: 1.1em;       
-        height: 1.1em;   
-        margin-right: 0.25em; 
-        /* vertical-align: middle; */
-        position: relative; 
-        top: 0.2em; 
-      }
-  
+   Contents: headings and spacing, intro, About Me, stats bar, blog carousel,
+   work experience, skills, loading screen, search popup, mobile */
 
-/* Heading(Header) styling */
-/* ===================== */
+/* ---------- Headings and spacing ---------- */
 
-      header {
-        text-align: center;
-        padding: 30px 0 30px 0;
-      }
-  
-      header h1 {
-        font-size: 2.2rem;
-        font-weight: 600;
-      }
-  
-      header p {
-        font-size: 1rem;
-        font-weight: 200;
-        padding-bottom: 20px;
-      }
-  
-      
-      .social-links {
-        margin-top: 10px;
-        display: flex;
-        justify-content: center;
-        gap: 15px;
-      }
-  
-      .social-links a {
-        text-decoration: none;
-        width: 40px;
-        height: 40px;
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        border: 2px solid #333;
-        background-color: #ffffff;
-        color: #fff;
-        transition: background-color 0.3s, border-color 0.3s;
-      }
-  
-      .social-links a:hover {
-        background-color: #ffffff;
-        color: #fff;
-        border-color: #ffffff;
-      }
-  
-      
-      .social-links a .icon {
-        font-size: 20px;
-        color: inherit;
-      }
-
-      body.dark-theme .social-links a {
-        border-color: #ffffff;
-        background-color: #ffffff;
-      }
-
-      body.dark-theme .social-links a:hover {
-        border-color: #333;
-      }
-
-
-/* Centered layout for heading, subtitle, and social links */
-/* header {
-  display: flex;
-  justify-content: center; 
-  padding: 50px 0;
+h2 {
+  font-size: 1.5rem;
+  margin-top: 40px;
+  border-bottom: 2px solid var(--color-border);
+  padding-bottom: 5px;
+  text-align: start;
+  position: relative;
 }
 
-.header-content {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 20px;
+h2 .read-more {
+  font-size: 0.8rem;
+  color: var(--color-muted);
+  font-weight: bolder;
+  text-decoration: none;
+  position: absolute;
+  right: 0;
+  bottom: 10px;
+  transition: font-weight 0.3s, color 0.3s;
 }
 
-.photo img {
-  width: 200px;
-  height: 200px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 3px solid #333;
+h2 .read-more:hover {
+  color: var(--color-hover);
 }
 
-body.dark-theme .photo img {
-  border: 3px solid #ddd;
+.aboutme {
+  margin: 20px 0 70px 0;
 }
 
-.info h1 {
+.project,
+.education-item,
+.work-project {
+  margin-bottom: 20px;
+}
+
+.certification h3 {
+  margin-bottom: 1px;
+}
+
+footer {
+  margin-top: 20px;
+  font-size: 0.7rem;
+  padding-top: 5px;
+}
+
+/* No fade on the header icons here */
+.header-bar .menu-icon,
+.header-bar .theme-toggle,
+.header-bar .search-icon {
+  transition: none;
+}
+
+/* ---------- Intro: name, title and social links ---------- */
+
+header {
+  text-align: center;
+  padding: 30px 0;
+}
+
+header h1 {
   font-size: 2.2rem;
   font-weight: 600;
-  margin: 0;
-  text-align: center;
 }
 
-.info p {
+header p {
   font-size: 1rem;
-  margin: 0 0 20px; 
-  text-align: center;
+  font-weight: 200;
+  padding-bottom: 20px;
 }
 
 .social-links {
+  margin-top: 10px;
   display: flex;
-  gap: 15px;
   justify-content: center;
+  gap: 15px;
 }
 
-.social-links a {
+/* Round icon links, also used for "Sites I've worked on" */
+.social-links a,
+.aboutme-sites-links a {
   text-decoration: none;
   width: 40px;
   height: 40px;
@@ -150,76 +96,37 @@ body.dark-theme .photo img {
   transition: background-color 0.3s, border-color 0.3s;
 }
 
-.social-links a:hover {
-  background-color: #ffffff;
-  color: #fff;
+.social-links a:hover,
+.aboutme-sites-links a:hover {
   border-color: #ffffff;
 }
 
-.social-links a .icon {
-  font-size: 20px;
-  color: inherit;
-} */
-
-
-/* Responsive Layout - Ensure Consistent Center Alignment */
-@media (max-width: 768px) {
-
-  /* .header-content {
-    flex-direction: column; 
-    text-align: center;
-  } */
-
-  header {
-    padding: 50px 0; /* Adjust padding for smaller screens */
-  }
-
-  /* .photo img {
-    width: 180px;
-    height: 180px;
-  } */
-
-  /* .info h1 {
-    font-size: 1.8rem; 
-  }
-
-  .info p {
-    font-size: 0.9rem; 
-  } */
-
-  header h1 {
-    font-size: 2rem;
-    /* display: block;
-    white-space: normal; */
-  }
-
-  .header p {
-    font-size: 1rem; /* Adjust font size for subtitle */
-  }
-
-  .social-links a {
-    width: 36px; /* Smaller icons */
-    height: 36px;
-  }
+body.dark-theme .social-links a,
+body.dark-theme .aboutme-sites-links a {
+  border-color: #ffffff;
+  background-color: #ffffff;
 }
 
+body.dark-theme .social-links a:hover,
+body.dark-theme .aboutme-sites-links a:hover {
+  border-color: #333;
+}
 
-/* ===================== */
+/* ---------- About Me: two slides ---------- */
 
+.aboutme p {
+  font-size: 0.9rem;
+}
 
-/* ===================== */
-
-/* About Me Section */
 .aboutme p a {
   text-decoration: underline;
   color: inherit;
 }
-  
+
 .aboutme p a:hover {
   text-decoration: none;
 }
 
-/* About Me Swipeable Component */
 .aboutme-swiper {
   position: relative;
   overflow: hidden;
@@ -245,11 +152,8 @@ body.dark-theme .photo img {
   pointer-events: auto;
 }
 
-/* Swipe hint text */
 .swipe-hint {
   margin-top: 20px;
-  font-size: 0.85rem;
-  color: #666;
   cursor: pointer;
 }
 
@@ -261,16 +165,12 @@ body.dark-theme .swipe-hint {
   color: #888;
 }
 
-/* About Me Details - Slide 2 */
+/* Slide 2 */
 .aboutme-details {
   display: grid;
   grid-template-columns: auto 1fr;
   gap: 30px;
   align-items: start;
-}
-
-.aboutme-details .swipe-hint-back {
-  grid-column: 1 / -1;
 }
 
 .aboutme-details-left {
@@ -279,6 +179,10 @@ body.dark-theme .swipe-hint {
   align-items: center;
   gap: 10px;
   min-width: 140px;
+}
+
+.aboutme-details-right {
+  padding-top: 5px;
 }
 
 .aboutme-photo {
@@ -299,6 +203,13 @@ body.dark-theme .aboutme-photo {
   border-color: #ddd;
 }
 
+.aboutme-locations {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
 .aboutme-location {
   display: inline-flex;
   align-items: center;
@@ -310,30 +221,12 @@ body.dark-theme .aboutme-photo {
   color: #1a1a1a;
 }
 
-.aboutme-location .location-icon {
-  flex-shrink: 0;
-  padding-bottom: 1.8px;
-}
-
 body.dark-theme .aboutme-location {
   color: #ddd;
 }
 
-.aboutme-locations {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-}
-
-.location-flag {
-  margin-left: 2px;
-}
-
-.location-flag img {
-  height: 1em;
-  width: auto;
-  vertical-align: middle;
+.aboutme-location .location-icon {
+  flex-shrink: 0;
   padding-bottom: 1.8px;
 }
 
@@ -347,14 +240,8 @@ body.dark-theme .aboutme-location {
 }
 
 .aboutme-sites-heading {
-  font-size: 0.8rem;
   font-weight: 500;
-  color: #333;
   text-align: center;
-}
-
-body.dark-theme .aboutme-sites-heading {
-  color: #a0a0a0;
 }
 
 .aboutme-sites-links {
@@ -365,55 +252,10 @@ body.dark-theme .aboutme-sites-heading {
   width: 100%;
 }
 
-.aboutme-sites-links a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  border: 2px solid #333;
-  text-decoration: none;
-  background-color: #ffffff;
-  transition: background-color 0.3s, color 0.3s, border-color 0.3s;
-}
-
 .aboutme-sites-links img {
   width: 18px;
   height: 18px;
   object-fit: contain;
-}
-
-.aboutme-sites-links a:hover {
-  border-color: #ffffff;
-}
-
-body.dark-theme .aboutme-sites-links a {
-  border-color: #ffffff;
-  background-color: #ffffff;
-  color: #333;
-}
-
-body.dark-theme .aboutme-sites-links a:hover {
-  border-color: #333;
-}
-
-.aboutme-details-right {
-  padding-top: 5px;
-}
-
-.aboutme-details-right p {
-  font-size: 0.9rem;
-  color: #333;
-  line-height: 1.6;
-}
-
-body.dark-theme .aboutme-details-right p {
-  color: #a0a0a0;
-}
-
-body.dark-theme .aboutme-details-right p strong {
-  color: #d0d0d0;
 }
 
 .aboutme-link-button {
@@ -431,11 +273,7 @@ body.dark-theme .aboutme-details-right p strong {
   margin: 5px 0 8px 0;
 }
 
-.aboutme-link-button:hover {
-  background-color: #f5f5f5;
-  color: #333;
-}
-
+.aboutme-link-button:hover,
 body.dark-theme .aboutme-link-button {
   background-color: #f5f5f5;
   color: #333;
@@ -446,484 +284,108 @@ body.dark-theme .aboutme-link-button:hover {
   color: #f5f5f5;
 }
 
-/* Mobile responsive for About Me Details */
-@media (max-width: 768px) {
-  .aboutme-details {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
+/* ---------- Stats bar ---------- */
 
-  .aboutme-details-left {
-    align-items: center;
-  }
-
-  .aboutme-location {
-    justify-content: center;
-    font-size: 0.55rem;
-    padding: 2px 5px;
-  }
-
-  .aboutme-sites {
-    align-items: center;
-    text-align: center;
-  }
-
-  .aboutme-sites-links {
-    justify-content: center;
-  }
-
-  .aboutme-photo {
-    width: 150px;
-    height: 150px;
-  }
-
-  .swipe-hint {
-    font-size: 0.8rem;
-  }
-}
-
-/* Section titles */
-
-      h2 {
-        font-size: 1.5rem;
-        margin-top: 40px;
-        color: #333;
-        border-bottom: 2px solid #ddd;
-        padding-bottom: 5px;
-        position: relative;
-      }
-  
-      h2 .read-more {
-        font-size: 0.8rem;
-        font-weight: 400;
-        color: #999; 
-        font-weight: bolder;
-        text-decoration: none;
-        position: absolute;
-        right: 0;
-        bottom: 10px;
-        transition: font-weight 0.3s, color 0.3s;
-      }
-  
-      h2 .read-more:hover {
-        color: #333;
-        font-weight: bolder;
-      }
-
-      body.dark-theme h2 .read-more {
-        color: #999; 
-        font-weight: bolder;
-      }
-
-      body.dark-theme h2 .read-more:hover {
-        color: #ddd; 
-        font-weight: bolder;
-      }
-  
-      /* Timeline styling */
-      .timeline {
-        margin: 20px 0 70px 0;
-        border-left: 2px solid #ddd;
-      }
-  
-      .timeline-item {
-        margin: 20px 0;
-        padding-left: 20px;
-        position: relative;
-      }
-  
-      .timeline-item::before {
-        content: '';
-        width: 10px;
-        height: 10px;
-        background-color: #ddd;
-        border-radius: 50%;
-        position: absolute;
-        left: -6px;
-        top: 15px;
-      }
-  
-      .timeline-item h3 {
-        font-size: 1.2rem;
-        margin-bottom: 15px;
-      }
-  
-      /* Legacy style - keeping for compatibility */
-  .timeline-item .company-logo {
-        height: 40px;
-        width: 40px;
-        object-fit: contain;
-        vertical-align: middle;
-        margin-right: 10px;
-      }
-  
-      .timeline-item p {
-        font-size: 0.9rem;
-        color: #333;
-      }
-  
-      /* Nested Timeline for role progression */
-      .timeline-subitem {
-        margin-top: 10px;
-        padding-left: 70px;
-        position: relative;
-      }
-  
-      .timeline-subitem h3{
-        font-size: 1rem;
-        margin-bottom: 2px;
-      }
-  
-      .timeline-subitem p:has(em) {
-        margin-bottom: 10px;
-        font-weight: bold;
-      }
-  
-      .timeline-subitem p {
-        margin-bottom: 20px;
-        color: #333;
-      }
-  
-/* Projects and other sections */
-      .projects, .certifications, .education, .work-projects, .skills, .aboutme {
-        margin: 20px 0 70px 0;
-      }
-  
-      .project, .certification, .education-item, .work-project {
-        margin-bottom: 20px;
-      }
-  
-      .project h3, .education-item h3, .work-project h3, .aboutme h3 {
-        font-size: 1.1rem;
-        margin-bottom: 5px;
-      }
-  
-      .certification h3{
-        font-size: 1rem;
-        margin-bottom: 1px;
-      }
-  
-      .certification h3 a {
-        text-decoration: none;
-        color: inherit;
-      }
-  
-      .certification h3 a:hover {
-        text-decoration: underline;
-      }
-  
-      .project h3 a {
-        text-decoration: none;
-        color: inherit;
-      }
-  
-      .project h3 a:hover {
-        text-decoration: underline;
-      }
-  
-      .project p, .certification p, .education-item p, .work-project p, .aboutme p {
-        font-size: 0.9rem;
-        color: #333;
-      }
-
-      .work-project h3 a {
-        text-decoration: none;
-        color: inherit;
-      }
-  
-      .work-project h3 a:hover {
-        text-decoration: underline;
-      }
-  
-/* Footer */
-      footer {
-        text-align: center;
-        margin-top: 20px;
-        font-size: 0.7rem;
-        color: #999;
-        border-top: 2px solid #ddd;
-        padding-top: 5px;
-      }
-
-
-/* Search Modal */
-.search-modal {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  background: rgba(255, 255, 255, 0.8);
-  display: none;
-  align-items: flex-start;
-  justify-content: center;
-  backdrop-filter: blur(5px);
-  z-index: 1000;
-  padding-top: 100px; /* Added padding from the top to position lower than header */
-}
-
-.search-container {
-  background: #fff;
-  padding: 15px 20px;
-  border-radius: 6px; /* Reduced curve edges */
-  width: 90%;
-  max-width: 600px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-  position: relative;
-}
-
-.search-input-wrapper {
-  position: relative;
+.stats-bar {
   display: flex;
-  align-items: center;
-  margin-bottom: 10px;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: 1.5rem 0;
 }
 
-.search-icon-left {
-  position: absolute;
-  left: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 20px;
-  height: 20px;
-  color: #888;
+.stat-item {
+  flex: 1;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
+  text-align: center;
+  padding: 0 0.75rem;
+  border-right: 1px solid #e0e0e0;
 }
 
-.search-close-button {
-  position: absolute;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 20px;
-  height: 20px;
-  cursor: pointer;
-  color: #888;
+.stat-item:last-child {
+  border-right: none;
+}
+
+.stat-number {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.stat-label-group {
   display: flex;
-  align-items: center;
-  justify-content: center;
+  flex-direction: column;
+  gap: 0.1rem;
+  margin-top: 0.35rem;
 }
 
-.search-close-button:hover {
+.stat-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
   color: #333;
 }
 
-.search-clear-button {
-  position: absolute;
-  right: 30px;
-  top: 50%;
-  transform: translateY(-50%);
-  padding: 4px 10px;
-  font-size: 12px;
-  border: 1px solid #ddd;
-  border-radius: 12px;
-  background: none;
+.stat-sub {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 400;
   color: #888;
-  cursor: pointer;
-  display: none;
-  font-weight: 500;
 }
 
-.search-clear-button:hover {
-  color: #333;
-  border-color: #aaa;
+/* Dark theme */
+.dark-theme .stat-number {
+  color: #f0f0f0;
 }
 
-.search-container input {
-  width: 100%;
-  padding: 12px 0 12px 30px; /* Add padding left for search icon */
-  border: none;
-  border-bottom: 1px solid #ddd;
-  border-radius: 0;
-  font-size: 16px;
-  outline: none;
-  padding-right: 30px; /* Add padding right for close button */
-}
-
-.search-container ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  max-height: 400px; /* Increased from 300px to show more results */
-  overflow-y: auto;
-}
-
-.search-container ul li {
-  padding: 8px 12px;
-  cursor: pointer;
-  border-bottom: 1px solid #eee;
-}
-
-.search-container ul li:last-child {
-  border-bottom: none;
-}
-
-.search-container ul li:hover {
-  background: #f0f0f0;
-}
-
-.search-container ul li.suggestion-header {
-  font-weight: 500;
-  color: #888;
-  cursor: default;
-  font-size: 0.9rem;
-  padding-bottom: 4px;
-}
-
-.search-container ul li.suggestion-header:hover {
-  background: none;
-}
-
-.search-container ul li.search-suggestion {
-  padding: 10px 12px;
-  transition: background-color 0.2s;
-}
-
-.search-container ul li strong {
-  display: block;
-  margin-bottom: 4px;
-  color: #333;
-}
-
-.search-container ul li em {
-  font-style: normal;
-  color: #555;
-}
-
-.search-container ul li .highlight {
-  background-color: yellow;
-}
-
-/* Highlight target section after navigation */
-.highlighted-section {
-  background-color: #f0f0f0;
-  transition: background-color 0.5s ease;
-}
-
-body.dark-theme .highlighted-section {
-  background-color: #33333380;
-}
-
-/* Dark Theme Adjustments */
-body.dark-theme .search-modal {
-  background: rgba(0, 0, 0, 0.8);
-}
-
-body.dark-theme .search-container {
-  background: #121212;
-  color: #fff;
-  box-shadow: 0 4px 10px rgba(242, 242, 242, 0.1);
-}
-
-body.dark-theme .search-container input {
-  background: #121212;
-  color: #fff;
-  border: none;
-  border-bottom: 1px solid #555;
-}
-
-body.dark-theme .search-container ul li.suggestion-header:hover {
-  background: none;
-}
-
-body.dark-theme .search-icon-left,
-body.dark-theme .search-close-button {
-  color: #aaa;
-}
-
-body.dark-theme .search-close-button:hover {
-  color: #fff;
-}
-
-body.dark-theme .search-clear-button {
-  color: #aaa;
-  border-color: #555;
-}
-
-body.dark-theme .search-clear-button:hover {
-  color: #fff;
-  border-color: #777;
-}
-
-body.dark-theme .search-container ul li {
-  border-bottom: 1px solid #555;
-}
-
-body.dark-theme .search-container ul li strong {
-  color: #fff;
-}
-
-body.dark-theme .search-container ul li em {
+.dark-theme .stat-title {
   color: #ddd;
 }
 
-body.dark-theme .search-container ul li .highlight {
-  background-color: yellow;
-  color: #333;
-}
-
-body.dark-theme .search-container ul li:hover {
-  background: #333;
-}
-
-body.dark-theme .search-container ul li.suggestion-header {
+.dark-theme .stat-sub {
   color: #aaa;
 }
 
-/* Adjust the scroll position to account for the fixed header */
-.searchable-section {
-  scroll-margin-top: 80px; /* Adjust this value to the height of your fixed header */
+.dark-theme .stat-item {
+  border-right-color: #444;
 }
 
-/* Increase search results height for larger screens */
-@media (min-height: 800px) {
-  .search-container ul {
-    max-height: 500px; /* Even more results on taller screens */
+/* Phones: 2x2 grid */
+@media (max-width: 600px) {
+  .stats-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem 0;
+  }
+
+  .stat-item {
+    border-right: none;
+    padding: 0;
+  }
+
+  .stat-item:nth-child(1),
+  .stat-item:nth-child(3) {
+    border-right: 1px solid #e0e0e0;
+  }
+
+  .dark-theme .stat-item:nth-child(1),
+  .dark-theme .stat-item:nth-child(3) {
+    border-right-color: #444;
+  }
+
+  .stat-number {
+    font-size: 1.7rem;
   }
 }
 
+/* ---------- Blog carousel ---------- */
 
-/* General list styling */
-.work-project ul {
-  list-style-type: disc; /* Standard bullet points */
-  margin-left: 20px; /* Align with paragraph text */
-  padding-left: 0;
-}
-
-.work-project ul li {
-  font-size: 0.9rem; /* Match paragraph font size */
-  color: #333; /* Match paragraph text color */
-  line-height: 1.6; /* Consistent line height */
-  margin-bottom: 5px; /* Add space between list items */
-}
-
-/* Nested list styling */
-.work-project ul ul {
-  list-style-type: circle; /* Different bullet style for sub-lists */
-  margin-left: 20px; /* Additional indentation for sub-points */
-}
-
-.work-project ul ul li {
-  margin-bottom: 3px; /* Less spacing for sub-list items */
-}
-
-/* Dark theme list styling */
-body.dark-theme .work-project ul li {
-  color: #a0a0a0; /* Match paragraph text in dark mode */
-}
-
-body.dark-theme .work-project ul ul li {
-  color: #b0b0b0; /* Slightly lighter color for sub-list items */
-}
-/* ===================== */
-
-
-/* ============BLOG POSTS SECTION=========== */
-/* ========================================== */
-
-/* Blog Posts Section */
 #blog-posts {
   margin-bottom: 70px;
 }
@@ -938,44 +400,22 @@ body.dark-theme .work-project ul ul li {
   gap: 20px;
   overflow-x: auto;
   scroll-behavior: smooth;
-  scrollbar-width: none; /* Firefox */
-  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none;
   padding: 10px 0;
 }
 
 .blog-posts-container::-webkit-scrollbar {
-  display: none; /* Chrome, Safari, Opera */
+  display: none;
 }
 
-/* Blog Post Card */
 .blog-post-card {
   min-width: 280px;
   max-width: 280px;
-  background-color: #ffffff;
-  border: 2px solid #ddd;
-  border-radius: 12px;
-  overflow: hidden;
-  transition: border-color 0.3s ease, transform 0.2s ease;
-  cursor: pointer;
   flex-shrink: 0;
 }
 
-.blog-post-card:hover {
-  border-color: #333;
-  transform: translateY(-2px);
-}
-
 .blog-post-image {
-  width: 100%;
   height: 160px;
-  overflow: hidden;
-  background-color: #f5f5f5;
-}
-
-.blog-post-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
 }
 
 .blog-post-content {
@@ -983,52 +423,17 @@ body.dark-theme .work-project ul ul li {
 }
 
 .blog-post-meta {
-  display: flex;
-  gap: 12px;
   margin-bottom: 10px;
-  font-size: 0.75rem;
-  color: #666;
-}
-
-.blog-date,
-.blog-read-time {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  line-height: 1;
-  padding: 2px 0;
-}
-
-.blog-icon {
-  display: block;
-  flex-shrink: 0;
-  width: 14px;
-  height: 14px;
-  color: #666;
 }
 
 .blog-post-title {
   font-size: 1rem;
-  font-weight: 600;
   line-height: 1.4;
-  color: #333;
-  margin: 0;
 }
 
-.blog-post-title a {
-  text-decoration: none;
-  color: inherit;
-  transition: text-decoration 0.2s ease;
-}
-
-.blog-post-title a:hover {
-  text-decoration: underline;
-}
-
-/* Navigation Arrows */
 .blog-nav-arrow {
   position: absolute;
-  top: 95px; /* Fixed position: centers on blog cards (10px padding + 160px image + 16px padding + approx middle of text = ~95px) */
+  top: 95px; /* lines up with the middle of the cards */
   transform: translateY(-50%);
   width: 40px;
   height: 40px;
@@ -1049,72 +454,7 @@ body.dark-theme .work-project ul ul li {
 }
 
 .blog-nav-arrow svg {
-  color: #333;
-}
-
-.blog-nav-left {
-  left: -50px;
-}
-
-.blog-nav-left.hidden {
-  display: none; /* Hidden initially */
-}
-
-.blog-nav-right {
-  right: -50px;
-}
-
-.blog-nav-arrow.hidden {
-  display: none;
-}
-
-/* View More Container */
-.blog-view-more-container {
-  display: none; /* Hidden initially */
-  text-align: center;
-  margin-top: 20px;
-}
-
-.blog-view-more {
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: #666;
-  text-decoration: none;
-  transition: color 0.3s ease;
-}
-
-.blog-view-more:hover {
-  color: #333;
-}
-
-/* Dark Theme Adjustments */
-body.dark-theme .blog-post-card {
-  background-color: #1a1a1a;
-  border-color: #444;
-}
-
-body.dark-theme .blog-post-card:hover {
-  border-color: #ddd;
-}
-
-body.dark-theme .blog-post-image {
-  background-color: #2a2a2a;
-}
-
-body.dark-theme .blog-post-title {
-  color: #e0e0e0;
-}
-
-body.dark-theme .blog-post-title a {
-  color: #e0e0e0;
-}
-
-body.dark-theme .blog-post-meta {
-  color: #999;
-}
-
-body.dark-theme .blog-icon {
-  color: #999;
+  color: var(--color-text);
 }
 
 body.dark-theme .blog-nav-arrow {
@@ -1127,173 +467,46 @@ body.dark-theme .blog-nav-arrow:hover {
   border-color: #ddd;
 }
 
-body.dark-theme .blog-nav-arrow svg {
-  color: #e0e0e0;
+.blog-nav-left {
+  left: -50px;
 }
 
-body.dark-theme .blog-view-more {
-  color: #999;
+.blog-nav-right {
+  right: -50px;
 }
 
-body.dark-theme .blog-view-more:hover {
-  color: #ddd;
+.blog-nav-arrow.hidden {
+  display: none;
 }
 
-/* Mobile Responsiveness */
-@media (max-width: 768px) {
-  .blog-posts-container {
-    gap: 16px;
-  }
+/* ---------- Work experience ---------- */
 
-  .blog-post-card {
-    min-width: 240px;
-    max-width: 240px;
-  }
-
-  .blog-post-image {
-    height: 140px;
-  }
-
-  .blog-post-content {
-    padding: 12px;
-  }
-
-  .blog-post-title {
-    font-size: 0.9rem;
-  }
-
-  .blog-post-meta {
-    font-size: 0.7rem;
-  }
-
-  .blog-icon {
-    width: 12px;
-    height: 12px;
-  }
-
-  /* Move arrows inside the container on mobile */
-  .blog-nav-left {
-    left: 10px;
-  }
-
-  .blog-nav-right {
-    right: 10px;
-  }
-
-  .blog-nav-arrow {
-    width: 36px;
-    height: 36px;
-    opacity: 0.9;
-  }
-
-  .blog-nav-arrow svg {
-    width: 20px;
-    height: 20px;
-  }
+.timeline {
+  margin: 20px 0 70px 0;
 }
 
-/* ========================================== */
-/* =======END OF BLOG POSTS SECTION======== */
-
-
-/* ============DARK THEME SECTION=========== */
-/* ========================================== */
-
-      body.dark-theme {
-        background-color: #121212;
-        color: #e0e0e0;
-      }
-
-      body.dark-theme p strong{
-        color: #d0d0d0; 
-      }
-  
-      body.dark-theme p {
-        color: #a0a0a0; 
-      }
-  
-      /* Dark theme - Section headers */
-      body.dark-theme h2 {
-        color: #e0e0e0; 
-        border-bottom: 2px solid #666; 
-      }
-  
-      /* Dark theme - Timeline line */
-      body.dark-theme .timeline {
-        border-left: 2px solid #666; 
-      }
-  
-      body.dark-theme .timeline-item::before {
-        background-color: #666; 
-      }
-  
-      /* Dark theme - Footer border */
-      body.dark-theme footer {
-        border-top: 2px solid #666; 
-      }
-
-/* ========================================== */
-/* =======END OF DARK THEME SECTION======= */
-
-
-/* TO REMOVE THE BLUE BG EFFECT ON PHONES */
-/* ===================================== */
-/* Remove focus and active outline or background effect */
-button, a, div, svg {
-  -webkit-tap-highlight-color: transparent; /* Removes highlight color on touch */
+/* Dot on the timeline beside each company */
+.timeline-item::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  background-color: var(--color-border);
+  border-radius: 50%;
+  position: absolute;
+  left: -6px;
+  top: 15px;
 }
 
-button:focus, a:focus, div:focus, svg:focus {
-  outline: none; /* Removes outline for focus */
+.timeline-item h3 {
+  font-size: 1.2rem;
 }
 
-button:active, a:active, div:active, svg:active {
-  background-color: transparent; /* Ensures no background color on active */
-  outline: none; /* Removes outline for active state */
-}
-
-/* Fix for search modal transparency issue in light theme */
-.search-modal:active, .search-container:active {
-  background-color: initial; /* Override transparent background for search modal elements */
-}
-
-.search-modal:active {
-  background: rgba(255, 255, 255, 0.8); /* Restore light theme search modal background */
-}
-
-.search-container:active {
-  background: #fff; /* Restore light theme search container background */
-}
-/* ===================================== */
-
-
-.skills-section h3 {
+.timeline-subitem h3 {
   font-size: 1rem;
-  margin-top: 12px;
+  margin-bottom: 2px;
 }
 
-.button {
-  display: inline-flex;
-  align-items: center;
-  text-decoration: none;
-  padding: 2px 8px;
-  border-radius: 15px;
-  background-color: #f2f2f2;
-  color: #000000;
-  font-size: 13px;
-  font-weight: 500;
-  /* transition: background-color 0.3s, transform 0.2s; */
-  /* box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); */
-  margin-top: 5px;
-}
-
-body.dark-theme .button {
-  background-color: #222222;
-  color: #f2f2f2
-}
-
-
-/* NEW SKILLS SECTION CODE */
+/* ---------- Skills ---------- */
 
 .skills-tabs {
   display: flex;
@@ -1349,7 +562,7 @@ body.dark-theme .tab-button.active {
 }
 
 .skill-label {
-  flex: 0 0 240px; /* fixed width column for labels */
+  flex: 0 0 240px;
   font-weight: 600;
   margin-top: 6px;
 }
@@ -1361,218 +574,191 @@ body.dark-theme .tab-button.active {
   gap: 8px;
 }
 
-.skill-items .button {
-  /* background-color: #f3f3f3;
-  padding: 6px 12px;
-  border-radius: 999px;
-  font-size: 0.9rem;
-  white-space: nowrap; */
-  display: inline-flex;
+/* ---------- Loading screen ---------- */
+
+#loading-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh; /* iOS Safari: allows for the browser bars */
+  background-color: var(--color-bg);
+  display: flex;
+  justify-content: center;
   align-items: center;
-  text-decoration: none;
-  padding: 2px 8px;
-  border-radius: 15px;
-  background-color: #f2f2f2;
-  color: #000000;
-  font-size: 13px;
-  font-weight: 500;
-  /* transition: background-color 0.3s, transform 0.2s; */
-  /* box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); */
-  margin-top: 5px;
+  opacity: 1;
+  transition: opacity 0.5s ease-in-out;
+  z-index: 1001; /* above the header */
 }
 
-/* END NEW SKILLS SECTION CODE */
+#typewriter-container {
+  font-size: 24px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+}
 
-/* Responsive Layout for Mobile Screens */
-@media (max-width: 768px) {
-  /* Mobile Search Modal styling */
-  .search-modal {
-    padding-top: 0;
-    align-items: flex-start;
-  }
-  
-  .search-container {
-    width: 100%;
-    max-width: none;
-    border-radius: 0;
-    padding: 15px;
-  }
-  
-  /* Adjust results height on mobile but ensure we show a good amount */
+#cursor {
+  margin-left: 2px;
+  animation: smoothFade 0.8s ease-in-out infinite;
+}
+
+@keyframes smoothFade {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.2; }
+}
+
+/* ---------- Search popup ---------- */
+
+.search-container {
+  padding: 15px 20px;
+}
+
+@media (min-width: 769px) and (min-height: 800px) {
   .search-container ul {
-    max-height: 60vh; /* Use viewport height for better responsiveness on mobile */
+    max-height: 500px;
   }
-  
-  /* Mobile adjustments for logo containers */
-  .title-with-logo {
-    align-items: center;
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 768px) {
+  h2 {
+    font-size: 1.3rem;
+    margin-top: 30px;
+    padding-bottom: 4px;
   }
 
-  /* Ensure logos maintain proper size and alignment on mobile */
-  .certification .title-with-logo {
-    align-items: center;
+  h2 .read-more {
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.3;
   }
 
-  .timeline-subitem {
-        padding-left: 55px;
-      }
+  h3,
+  .timeline-item h3,
+  .timeline-subitem h3,
+  .certification h3 {
+    font-size: 1rem;
+    line-height: 1.3;
+    margin-bottom: 4px;
+  }
 
-  /* Header (h1) */
+  p,
+  .aboutme p {
+    font-size: 0.85rem;
+    line-height: 1.5;
+  }
+
+  .timeline-subitem p:has(em) {
+    font-size: 0.8rem;
+  }
+
+  /* Intro */
+  header {
+    padding: 50px 0;
+  }
+
   header h1 {
-    font-size: 1.8rem; /* Slightly smaller but prominent */
-    font-weight: 600;
-    line-height: 1.3; /* Improved readability */
+    font-size: 1.8rem;
+    line-height: 1.3;
   }
 
-  /* Header paragraph (subtitle) */
   header p {
-    font-size: 0.9rem; /* Readable size */
-    font-weight: 300; /* Lighter for contrast */
+    font-size: 0.9rem;
+    font-weight: 300;
     line-height: 1.4;
     padding-top: 5px;
-    padding-bottom: 15px; /* Adjusted padding */
+    padding-bottom: 15px;
   }
 
-  /* Bold text in header paragraph */
-  header p strong {
-    font-weight: 600; /* Maintain bold styling */
-  }
-
-  /* Section titles (h2) */
-  h2 {
-    font-size: 1.3rem; /* Reduced for mobile */
-    font-weight: 600;
-    margin-top: 30px; /* Adjusted spacing */
-    padding-bottom: 4px;
-    line-height: 1.3;
-  }
-
-  /* Bold text in h2 (e.g., read-more links) */
-  h2 .read-more {
-    font-size: 0.75rem; /* Slightly smaller for mobile */
-    font-weight: 700; /* Bolder as in original */
-    line-height: 1.3;
-  }
-
-  /* Subheaders (h3) in timeline, projects, certifications, etc. */
-  h3, .timeline-item h3, .timeline-subitem h3, .project h3, .certification h3, .education-item h3, .work-project h3, .aboutme h3, .skills-section h3 {
-    font-size: 1rem; /* Consistent and readable */
-    font-weight: 700;
-    line-height: 1.3;
-    margin-bottom: 4px;
-  }
-
-  /* Bold text in h3 */
-  h3 strong, .timeline-item h3 strong, .timeline-subitem h3 strong, .project h3 strong, .certification h3 strong, .education-item h3 strong, .work-project h3 strong, .aboutme h3 strong, .skills-section h3 strong {
-    font-weight: 700; /* Maintain bold styling */
-  }
-
-  /* Paragraphs in all sections */
-  p, .timeline-item p, .timeline-subitem p, .project p, .certification p, .education-item p, .work-project p, .aboutme p {
-    font-size: 0.85rem; /* Readable size for mobile */
-    font-weight: 400;
-    line-height: 1.5; /* Improved readability */
-    color: #333; /* Maintain contrast */
-  }
-
-  /* Bold text in paragraphs */
-  p strong, .timeline-item p strong, .timeline-subitem p strong, .project p strong, .certification p strong, .education-item p strong, .work-project p strong, .aboutme p strong {
-    font-weight: 700; /* Maintain bold styling */
-  }
-
-  /* Specific bold styling for timeline-subitem p:has(em) */
-  .timeline-subitem p:has(em) {
-    font-size: 0.8rem; /* Consistent with other paragraphs */
-    font-weight: 700; /* Bold as specified in original CSS */
-    line-height: 1.5;
-    margin-bottom: 8px; /* Slightly reduced for mobile */
-  }
-
-  /* List items in work projects */
-  .work-project ul li {
-    font-size: 0.85rem; /* Match paragraph size */
-    font-weight: 400;
-    line-height: 1.5;
-    margin-bottom: 4px;
-  }
-
-  /* Nested list items */
-  .work-project ul ul li {
-    font-size: 0.85rem; /* Consistent with parent list */
-    font-weight: 400;
-    line-height: 1.5;
-    margin-bottom: 2px;
-  }
-
-  /* Bold text in list items */
-  .work-project ul li strong, .work-project ul ul li strong {
-    font-weight: 700; /* Maintain bold styling */
-  }
-
-  /* Dark theme adjustments for mobile */
-  body.dark-theme p {
-    color: #a0a0a0; /* Lighter for readability */
-  }
-
-  body.dark-theme p strong {
-    color: #d0d0d0; /* Bold text in dark theme */
-    font-weight: 700;
-  }
-
-  body.dark-theme h2 {
-    color: #e0e0e0;
-  }
-
-  body.dark-theme h2 .read-more {
-    color: #999;
-    font-weight: 700;
-  }
-
-  body.dark-theme h2 .read-more:hover {
-    color: #ddd;
-    font-weight: 700;
-  }
-
-  body.dark-theme h3 {
-    color: #d0d0d0;
-  }
-
-  body.dark-theme h3 strong {
-    color: #e0e0e0;
-    font-weight: 700;
-  }
-
-  body.dark-theme .work-project ul li {
-    color: #a0a0a0; /* Adjusted for readability */
-  }
-
-  body.dark-theme .work-project ul ul li {
-    color: #a0a0a0; /* Slightly lighter for sub-lists */
-  }
-
-  body.dark-theme .work-project ul li strong, body.dark-theme .work-project ul ul li strong {
-    color: #b0b0b0;
-    font-weight: 700;
-  }
-
-  /* Adjust container padding for mobile */
-  .container {
-    padding: 0 15px; /* Tighter padding */
-  }
-
-  /* Social links adjustment */
   .social-links a {
-    width: 32px; /* Smaller for mobile */
+    width: 32px;
     height: 32px;
   }
 
-  .social-links a .icon {
-    font-size: 16px; /* Smaller icon size */
+  /* About Me */
+  .aboutme-details {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .aboutme-photo {
+    width: 150px;
+    height: 150px;
+  }
+
+  .aboutme-location {
+    justify-content: center;
+    font-size: 0.55rem;
+    padding: 2px 5px;
+  }
+
+  .aboutme-sites {
+    text-align: center;
+  }
+
+  .aboutme-sites-heading {
+    font-weight: 400;
+  }
+
+  .swipe-hint strong {
+    font-weight: 700;
+  }
+
+  /* Blog carousel: smaller cards, arrows inside the edges */
+  .blog-posts-container {
+    gap: 16px;
+  }
+
+  .blog-post-card {
+    min-width: 240px;
+    max-width: 240px;
+  }
+
+  .blog-post-image {
+    height: 140px;
+  }
+
+  .blog-post-content {
+    padding: 12px;
+  }
+
+  .blog-post-title {
+    font-size: 0.9rem;
+  }
+
+  .blog-nav-arrow {
+    width: 36px;
+    height: 36px;
+    opacity: 0.9;
+  }
+
+  .blog-nav-arrow svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .blog-nav-left {
+    left: 10px;
+  }
+
+  .blog-nav-right {
+    right: 10px;
+  }
+
+  /* Skills */
+  .tab-button {
+    padding: 8px 10px;
+  }
+
+  .tab-button span {
+    font-size: 1em;
   }
 
   .skill-row {
     flex-direction: column;
-    align-items: flex-start;
   }
 
   .skill-label {
@@ -1586,431 +772,17 @@ body.dark-theme .tab-button.active {
     width: 100%;
   }
 
-  .skills-tabs {
-    margin-top: 15px;
-    margin-bottom: 5px;
-  }
-
-  .tab-button {
-    padding: 8px 10px;
-  }
-
-  .tab-button span {
-    font-size: 1em;
-  }
-}
-
-
-
-/* LOADING PAGE EFFECT */
-#loading-screen {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  height: 100dvh; /* fixes iOS Safari — accounts for browser chrome */
-  background-color: #fff; /* Change to match your site's theme */
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  opacity: 1;
-  transition: opacity 0.5s ease-in-out;
-  z-index: 1001; /* Ensures it overlays other content */
-}
-
-body.dark-theme #loading-screen {
-  background-color: #121212; /* Match dark theme background */
-}
-
-#typewriter-container {
-  font-size: 24px;
-  font-family: 'Poppins', sans-serif; /* Gives a typewriter feel */
-  font-weight: 500;
-  display: flex;
-  align-items: center;
-}
-
-body.dark-theme #typewriter-container {
-  color: #e0e0e0; /* Match dark theme text color */
-}
-
-#cursor {
-  margin-left: 2px;
-  animation: smoothFade 0.8s ease-in-out infinite;
-}
-
-@keyframes smoothFade {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.2; }
-}
-
-#main-content {
-  opacity: 0;
-  transition: opacity 1s ease-in;
-}
-
-/* Responsive styles for screens up to 768px */
-@media screen and (max-width: 768px) {
-  #typewriter-container {
-    font-size: 18px; /* Smaller font size for better fit on mobile */
-  }
-
+  /* Loading screen */
   #loading-screen {
-    padding: 20px; /* Add padding to prevent text from touching edges */
+    padding: 20px;
   }
 
-  #cursor {
-    font-size: 18px; /* Match the typewriter text size */
-  }
-}
-
-/* Header bar styling */
-/* ===================== */
-main {
-  margin-top: 60px;
-}
-
-.header-bar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background-color: #ffffff !important;
-  padding: 10px 20px;
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  z-index: 1000;
-}
-
-/* Right-side container for buttons and icons */
-.right-icons {
-  display: flex;
-  align-items: center;
-}
-
-/* Common styles for menu, search, and theme icons */
-.header-bar .menu-icon,
-.header-bar .theme-toggle,
-.header-bar .search-icon {
-  font-size: 20px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 8px;
-  /* transition: background-color 0.1s ease-in; */
-}
-
-/* Light Theme Hover Effect */
-.header-bar .menu-icon:hover,
-.header-bar .theme-toggle:hover,
-.header-bar .search-icon:hover {
-  background-color: rgba(0, 0, 0, 0.1);
-}
-
-/* SVG Icon Styling */
-.header-bar .menu-icon svg,
-.header-bar .theme-toggle svg,
-.header-bar .search-icon svg {
-  width: 24px;
-  height: 24px;
-  fill: none;
-  stroke: currentColor;
-}
-
-/* Chat AI Button Styling */
-.header-bar .chat-ai-btn {
-  display: flex;
-  align-items: center;
-  padding: 8px 16px;
-  margin-right: 12px;
-  border-radius: 20px;
-  cursor: pointer;
-  font-size: 14px;
-  line-height: 1;
-  font-weight: 500;
-  border: none;
-  font-family: 'Poppins', sans-serif;
-  background-color: #202020;
-  color: #fff;
-  transition: all 0.2s ease;
-  position: relative;
-  overflow: visible;
-}
-
-.header-bar .chat-ai-btn::before {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 100%;
-  height: 100%;
-  border-radius: 20px;
-  background: linear-gradient(to right, 
-                rgba(13, 71, 161) 0%, 
-                rgb(17, 107, 186) 50%, 
-                rgb(29, 128, 208) 100%);
-  opacity: 0;
-  transform: translate(-50%, -50%) scale(1, 1);
-  /* box-shadow: 0 0 8px 2px rgba(33, 150, 243); */
-  z-index: -1;
-  transition: opacity 0.4s ease, transform 0.4s ease, box-shadow 0.4s ease;
-  pointer-events: none;
-}
-
-.header-bar .chat-ai-btn::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 100%;
-  height: 100%;
-  border-radius: 20px;
-  background: linear-gradient(to right, 
-                rgba(13, 71, 161) 0%, 
-                rgb(17, 107, 186) 50%, 
-                rgb(29, 128, 208) 100%);
-  opacity: 0;
-  transform: translate(-50%, -50%) scale(1, 1);
-  filter: blur(12px);
-  z-index: -2;
-  transition: opacity 0.4s ease, transform 0.4s ease;
-  pointer-events: none;
-}
-
-.header-bar .chat-ai-btn:hover::before {
-  opacity: 1;
-  transform: translate(-50%, -50%) scale(1, 1);
-  /* box-shadow: 0 0 12px 4px rgb(30, 136, 222); */
-}
-
-.header-bar .chat-ai-btn:hover::after {
-  opacity: 1;
-  transform: translate(-50%, -50%) scale(1.1, 1);
-}
-
-.header-bar .chat-ai-btn svg {
-  width: 16px;
-  height: 16px;
-  margin-right: 2px;
-  fill: none;
-  stroke: currentColor;
-}
-
-.header-bar .chat-ai-btn:hover {
-  background-color: #000;
-}
-
-/* Hover: fill the text with a solid blue, timed with the existing border glow */
-.header-bar .chat-ai-btn span {
-  transition: color 0.4s ease;
-}
-
-.header-bar .chat-ai-btn:hover span {
-  color: #64b5f6;
-}
-
-body.dark-theme .header-bar .chat-ai-btn:hover span {
-  color: #64b5f6;
-}
-
-/* Mobile-only sparkle fill overlay; hidden on desktop where the icon uses currentColor */
-.header-bar .chat-ai-btn .chat-ai-sparkle-fill {
-  opacity: 0;
-}
-
-/* Periodic Gradient Border Sweep (desktop only, suppressed on hover) */
-.header-bar .chat-ai-btn svg.chat-ai-border-sweep {
-  position: absolute;
-  inset: -4px;
-  width: calc(100% + 8px);
-  height: calc(100% + 8px);
-  margin-right: 0;
-  pointer-events: none;
-  z-index: 0;
-  overflow: visible;
-  fill: none;
-  stroke: none;
-  /* Light theme (default): lighter blue track gradient, darker-to-light blue gradient dash */
-  --chat-ai-track-c1: #90caf9;
-  --chat-ai-track-c2: #42a5f5;
-  --chat-ai-track-c3: #1565c0;
-  --chat-ai-dash-c1: #08306b;
-  --chat-ai-dash-c2: #0d47a1;
-  --chat-ai-dash-c3: #1565c0;
-  --chat-ai-dash-c4: #1e88e5;
-}
-
-/* Dark theme: darker blue track gradient, bright-to-light blue/cyan gradient dash */
-body.dark-theme .header-bar .chat-ai-btn svg.chat-ai-border-sweep {
-  --chat-ai-track-c1: #0d47a1;
-  --chat-ai-track-c2: #1565c0;
-  --chat-ai-track-c3: #29b6f6;
-  --chat-ai-dash-c1: #0d47a1;
-  --chat-ai-dash-c2: #1e88e5;
-  --chat-ai-dash-c3: #29b6f6;
-  --chat-ai-dash-c4: #80deea;
-}
-
-/* Static "track" ring — visible only while the dash is traveling around it */
-.header-bar .chat-ai-btn .chat-ai-border-track {
-  opacity: 0;
-  animation: chatAiBorderTrack 10s linear infinite;
-}
-
-@keyframes chatAiBorderTrack {
-  0%   { opacity: 0; }
-  17%  { opacity: 1; }
-  51%  { opacity: 1; }
-  68%  { opacity: 0; }
-  100% { opacity: 0; }
-}
-
-/* Bright "train" dash that travels around the track */
-.header-bar .chat-ai-btn .chat-ai-border-dash {
-  stroke-dasharray: 25 75; /* 25-unit visible dash out of pathLength=100 */
-  stroke-dashoffset: 25;   /* start fully hidden before the entry point */
-  opacity: 0;
-  animation: chatAiBorderSweep 10s linear infinite;
-}
-
-@keyframes chatAiBorderSweep {
-  0%   { opacity: 0; stroke-dashoffset: 25; }
-  17%  { opacity: 1; stroke-dashoffset: -26; }   /* fade-in: half lap, still moving */
-  51%  { opacity: 1; stroke-dashoffset: -126; }  /* full opacity: one additional full lap (100 units) */
-  68%  { opacity: 0; stroke-dashoffset: -175; }  /* fade-out: half lap, still moving (2 full laps total) */
-  100% { opacity: 0; stroke-dashoffset: -175; }
-}
-
-/* Suppress the periodic sweep entirely while hovered; hover glow takes over */
-.header-bar .chat-ai-btn:hover .chat-ai-border-dash,
-.header-bar .chat-ai-btn:hover .chat-ai-border-track {
-  animation-play-state: paused;
-  opacity: 0 !important;
-  transition: opacity 0.15s ease;
-}
-
-/* Dark Theme Styling */
-body.dark-theme .header-bar {
-  background-color: #121212 !important;
-}
-
-body.dark-theme .header-bar .menu-icon,
-body.dark-theme .header-bar .theme-toggle,
-body.dark-theme .header-bar .search-icon {
-  color: #e0e0e0;
-}
-
-body.dark-theme .header-bar .chat-ai-btn {
-  background-color: #eaeaea;
-  color: #000;
-}
-
-body.dark-theme .header-bar .chat-ai-btn::before,
-body.dark-theme .header-bar .chat-ai-btn::after {
-  background: linear-gradient(to right, 
-                rgba(13, 71, 161, 0.9) 0%, 
-                rgba(30, 136, 229, 0.85) 50%, 
-                rgba(100, 181, 246, 0.8) 100%);
-}
-
-body.dark-theme .header-bar .chat-ai-btn:hover {
-  background-color: #fff;
-}
-
-body.dark-theme .header-bar .chat-ai-btn svg {
-  color: #000;
-}
-
-/* Dark Theme Hover Effect */
-body.dark-theme .header-bar .menu-icon:hover,
-body.dark-theme .header-bar .theme-toggle:hover,
-body.dark-theme .header-bar .search-icon:hover {
-  background-color: rgba(255, 255, 255, 0.1);
-}
-
-/* Media Query for mobile devices */
-/* 1) MOBILE: strip away all bg/shape and hide text; force SVG to use currentColor */
-@media (max-width: 768px) {
-  .header-bar .chat-ai-btn {
-    background: none !important;
-    border-radius: 0 !important;
-    padding: 0 !important;
-    margin-right: 4px;
-    width: auto;
-    height: auto;
-
-    /* Make the button’s “text color” be black by default on light theme */
-    color: #000;
+  #typewriter-container {
+    font-size: 18px;
   }
 
-  .header-bar .chat-ai-btn::before,
-  .header-bar .chat-ai-btn::after {
-    display: none; /* Hide glow effect on mobile */
-  }
-
-  .header-bar .chat-ai-btn .chat-ai-border-sweep {
-    display: none; /* Border sweep is desktop-only; button is icon-only on mobile */
-  }
-
-  .header-bar .chat-ai-btn span {
-    display: none !important;
-  }
-
-  .header-bar .chat-ai-btn svg {
-    width: 24px;
-    height: 24px;
-    fill: currentColor;  /* uses the parent’s color (#000 or #fff depending on theme) */
-    stroke: none;         /* remove any stroke so it’s a solid shape */
-    margin: 0;
-  }
-
-  body.dark-theme .header-bar .chat-ai-btn {
-    /* on desktop/mobile in dark mode, this sets currentColor to white */
-    color: #fff;
-  }
-
-  body.dark-theme .header-bar .chat-ai-btn svg {
-    /* on desktop/mobile in dark mode, this sets currentColor to white */
-    color: #fff;
-  }
-
-  /* Periodic sparkle fill: fades in the three-blue gradient over the base icon, then fades back out */
-  .header-bar .chat-ai-btn .chat-ai-sparkle-fill {
-    fill: url(#chatAiSparkleGradient) !important;
-    opacity: 0;
-    animation: chatAiSparkleFill 10s linear infinite;
-  }
-
-  @keyframes chatAiSparkleFill {
-    0%   { opacity: 0; }
-    17%  { opacity: 1; }
-    34%  { opacity: 0; }
-    51%  { opacity: 1; }
-    68%  { opacity: 0; }
-    100% { opacity: 0; }
+  /* Search popup */
+  .search-container {
+    padding: 15px;
   }
 }
-
-
-/* Media Query for Hover States */
-@media (hover: hover) and (pointer: fine) {
-  .header-bar .menu-icon:hover,
-  .header-bar .theme-toggle:hover,
-  .header-bar .search-icon:hover {
-    background-color: rgba(0, 0, 0, 0.1);
-  }
-}
-
-@media (hover: none) and (pointer: coarse) {
-  .header-bar .menu-icon:hover,
-  .header-bar .theme-toggle:hover,
-  .header-bar .search-icon:hover {
-    background-color: transparent !important;
-  }
-}
-/* ===================== */

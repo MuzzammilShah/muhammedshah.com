@@ -1,0 +1,196 @@
+/* Base: colours, reset, page layout, headings, footer */
+
+/* ---------- Colours ---------- */
+
+:root {
+  --color-bg: #ffffff;
+  --color-text: #333;
+  --color-paragraph: #333;
+  --color-muted: #999;
+  --color-border: #ddd;
+  --color-hover: #333;
+}
+
+body.dark-theme {
+  --color-bg: #121212;
+  --color-text: #e0e0e0;
+  --color-paragraph: #a0a0a0;
+  --color-border: #666;
+  --color-hover: #ddd;
+}
+
+/* ---------- Reset and layout ---------- */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  line-height: 1.6;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  padding: 20px;
+}
+
+.container {
+  max-width: 800px;
+  margin: auto;
+}
+
+/* ---------- Text ---------- */
+
+h2 {
+  font-size: 1.6rem;
+  margin-top: 60px;
+  padding-bottom: 10px;
+  text-align: center;
+}
+
+h4 {
+  font-size: 1.3rem;
+  margin-top: 60px;
+  border-bottom: 2px solid var(--color-border);
+  padding-bottom: 5px;
+}
+
+p {
+  color: var(--color-paragraph);
+}
+
+body.dark-theme p strong {
+  color: #d0d0d0;
+}
+
+/* ---------- Small inline images ---------- */
+
+.external-icon {
+  width: 1.1em;
+  height: 1.1em;
+  margin-right: 0.25em;
+  position: relative;
+  top: 0.2em;
+}
+
+.location-flag {
+  margin-left: 2px;
+}
+
+.location-flag img {
+  height: 1em;
+  width: auto;
+  vertical-align: middle;
+  padding-bottom: 1.8px;
+}
+
+/* ---------- Footer ---------- */
+
+footer {
+  text-align: center;
+  margin-top: 40px;
+  font-size: 0.8rem;
+  color: var(--color-muted);
+  border-top: 2px solid var(--color-border);
+  padding-top: 5px;
+}
+
+.nav-button {
+  text-decoration: none;
+  color: var(--color-muted);
+  font-weight: bold;
+  font-size: 0.8rem;
+  transition: font-weight 0.3s, color 0.3s;
+}
+
+.nav-button:hover {
+  color: var(--color-hover);
+}
+
+/* ---------- Sections that search can jump to ---------- */
+
+.searchable-section {
+  scroll-margin-top: 80px; /* clears the fixed header */
+}
+
+.highlighted-section {
+  background-color: #f0f0f0;
+  transition: background-color 0.5s ease;
+}
+
+body.dark-theme .highlighted-section {
+  background-color: #33333380;
+}
+
+/* ---------- Page fade-in ---------- */
+
+.fade-up {
+  opacity: 0;
+  animation: fadeUpPage 1.2s ease-out forwards;
+}
+
+@keyframes fadeUpPage {
+  0% {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- No blue tap highlight on phones ----------
+   These also clear the background of a pressed div or button, so components that
+   need to keep theirs while pressed set it again in their own :active rule. */
+
+button, a, div, svg {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus, a:focus, div:focus, svg:focus {
+  outline: none;
+}
+
+button:active, a:active, div:active, svg:active {
+  background-color: transparent;
+  outline: none;
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 15px;
+  }
+
+  h2 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    padding-bottom: 8px;
+    line-height: 1.3;
+  }
+
+  h4 {
+    font-size: 1.1rem;
+    margin-top: 40px;
+    padding-bottom: 4px;
+    line-height: 1.3;
+  }
+
+  body.dark-theme h3 {
+    color: #d0d0d0;
+  }
+
+  footer {
+    font-size: 0.75rem;
+    margin-top: 30px;
+    padding-top: 4px;
+  }
+
+  .nav-button {
+    font-size: 0.75rem;
+    line-height: 1.4;
+  }
+}

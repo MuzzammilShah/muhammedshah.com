@@ -1,0 +1,78 @@
+/* Slide-in sidebar. The menu items are listed in static/js/sidebar.js */
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 220px;
+  background-color: var(--color-bg) !important; /* stays solid while pressed */
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+  transform: translateX(-250px);
+  transition: transform 0.5s cubic-bezier(0.4, 0.0, 0.2, 1);
+  visibility: hidden;
+  z-index: 1001; /* above the header */
+  padding: 40px 20px 20px 20px;
+}
+
+.sidebar.open {
+  transform: translateX(0);
+  visibility: visible;
+}
+
+body.dark-theme .sidebar {
+  box-shadow: 2px 0 5px rgba(242, 242, 242, 0.1);
+}
+
+.sidebar ul {
+  list-style: none;
+  margin-top: 40px;
+}
+
+.sidebar ul li {
+  margin-bottom: 15px;
+}
+
+.sidebar ul li a {
+  text-decoration: none;
+  color: var(--color-text);
+  font-size: 18px;
+  transition: color 0.3s, background-color 0.3s;
+}
+
+.sidebar ul li a:hover {
+  color: #000000;
+}
+
+body.dark-theme .sidebar ul li a:hover {
+  color: #ffffff;
+}
+
+.sidebar a.active {
+  font-weight: bolder;
+}
+
+/* Logo at the bottom */
+.sidebar-footer {
+  position: absolute;
+  bottom: 20px;
+  left: 0;
+  width: 100%;
+  padding: 10px 20px 0 20px;
+  text-align: left;
+}
+
+.sidebar-footer::before {
+  content: '';
+  display: block;
+  width: calc(100% - 1px);
+  height: 0.8px;
+  background-color: #333;
+  margin: 0 auto;
+}
+
+.sidebar-footer .footer-image img {
+  padding-top: 10px;
+  max-width: 50%;
+  height: 50px;
+}

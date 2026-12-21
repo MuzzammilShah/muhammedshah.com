@@ -1,0 +1,222 @@
+/* Chat AI button in the header (homepage only) */
+
+.header-bar .chat-ai-btn {
+  display: flex;
+  align-items: center;
+  padding: 8px 16px;
+  margin-right: 12px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  font-weight: 500;
+  border: none;
+  font-family: 'Poppins', sans-serif;
+  background-color: #202020;
+  color: #fff;
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: visible;
+}
+
+.header-bar .chat-ai-btn:hover {
+  background-color: #000;
+}
+
+.header-bar .chat-ai-btn svg {
+  width: 16px;
+  height: 16px;
+  margin-right: 2px;
+  fill: none;
+  stroke: currentColor;
+}
+
+.header-bar .chat-ai-btn span {
+  transition: color 0.4s ease;
+}
+
+.header-bar .chat-ai-btn:hover span {
+  color: #64b5f6;
+}
+
+body.dark-theme .header-bar .chat-ai-btn {
+  background-color: #eaeaea;
+  color: #000;
+}
+
+body.dark-theme .header-bar .chat-ai-btn:hover {
+  background-color: #fff;
+}
+
+/* ---------- Hover glow: ::before is the edge, ::after the blurred halo ---------- */
+
+.header-bar .chat-ai-btn::before,
+.header-bar .chat-ai-btn::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  background: linear-gradient(to right,
+                rgba(13, 71, 161) 0%,
+                rgb(17, 107, 186) 50%,
+                rgb(29, 128, 208) 100%);
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(1, 1);
+  pointer-events: none;
+}
+
+.header-bar .chat-ai-btn::before {
+  z-index: -1;
+  transition: opacity 0.4s ease, transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.header-bar .chat-ai-btn::after {
+  filter: blur(12px);
+  z-index: -2;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.header-bar .chat-ai-btn:hover::before {
+  opacity: 1;
+}
+
+.header-bar .chat-ai-btn:hover::after {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1.1, 1);
+}
+
+body.dark-theme .header-bar .chat-ai-btn::before,
+body.dark-theme .header-bar .chat-ai-btn::after {
+  background: linear-gradient(to right,
+                rgba(13, 71, 161, 0.9) 0%,
+                rgba(30, 136, 229, 0.85) 50%,
+                rgba(100, 181, 246, 0.8) 100%);
+}
+
+/* ---------- Light that travels around the border every 10s (desktop) ---------- */
+
+.header-bar .chat-ai-btn svg.chat-ai-border-sweep {
+  position: absolute;
+  inset: -4px;
+  width: calc(100% + 8px);
+  height: calc(100% + 8px);
+  margin-right: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: visible;
+  fill: none;
+  stroke: none;
+  --chat-ai-track-c1: #90caf9;
+  --chat-ai-track-c2: #42a5f5;
+  --chat-ai-track-c3: #1565c0;
+  --chat-ai-dash-c1: #08306b;
+  --chat-ai-dash-c2: #0d47a1;
+  --chat-ai-dash-c3: #1565c0;
+  --chat-ai-dash-c4: #1e88e5;
+}
+
+body.dark-theme .header-bar .chat-ai-btn svg.chat-ai-border-sweep {
+  --chat-ai-track-c1: #0d47a1;
+  --chat-ai-track-c2: #1565c0;
+  --chat-ai-track-c3: #29b6f6;
+  --chat-ai-dash-c1: #0d47a1;
+  --chat-ai-dash-c2: #1e88e5;
+  --chat-ai-dash-c3: #29b6f6;
+  --chat-ai-dash-c4: #80deea;
+}
+
+/* The ring, visible only while the light is moving */
+.header-bar .chat-ai-btn .chat-ai-border-track {
+  opacity: 0;
+  animation: chatAiBorderTrack 10s linear infinite;
+}
+
+@keyframes chatAiBorderTrack {
+  0%   { opacity: 0; }
+  17%  { opacity: 1; }
+  51%  { opacity: 1; }
+  68%  { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+/* The light: a dash 25 units long on a path of 100, making two laps */
+.header-bar .chat-ai-btn .chat-ai-border-dash {
+  stroke-dasharray: 25 75;
+  stroke-dashoffset: 25;
+  opacity: 0;
+  animation: chatAiBorderSweep 10s linear infinite;
+}
+
+@keyframes chatAiBorderSweep {
+  0%   { opacity: 0; stroke-dashoffset: 25; }
+  17%  { opacity: 1; stroke-dashoffset: -26; }   /* fade in: half a lap */
+  51%  { opacity: 1; stroke-dashoffset: -126; }  /* one full lap */
+  68%  { opacity: 0; stroke-dashoffset: -175; }  /* fade out: half a lap */
+  100% { opacity: 0; stroke-dashoffset: -175; }
+}
+
+/* Hidden while hovered, the hover glow takes over */
+.header-bar .chat-ai-btn:hover .chat-ai-border-dash,
+.header-bar .chat-ai-btn:hover .chat-ai-border-track {
+  animation-play-state: paused;
+  opacity: 0 !important;
+  transition: opacity 0.15s ease;
+}
+
+/* Blue fill over the sparkle icon, used on mobile only */
+.header-bar .chat-ai-btn .chat-ai-sparkle-fill {
+  opacity: 0;
+}
+
+/* ---------- Mobile: icon only, with a periodic blue sparkle ---------- */
+
+@media (max-width: 768px) {
+  .header-bar .chat-ai-btn {
+    background: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    margin-right: 4px;
+    width: auto;
+    height: auto;
+    color: #000;
+  }
+
+  body.dark-theme .header-bar .chat-ai-btn {
+    color: #fff;
+  }
+
+  .header-bar .chat-ai-btn::before,
+  .header-bar .chat-ai-btn::after,
+  .header-bar .chat-ai-btn .chat-ai-border-sweep {
+    display: none;
+  }
+
+  .header-bar .chat-ai-btn span {
+    display: none !important;
+  }
+
+  .header-bar .chat-ai-btn svg {
+    width: 24px;
+    height: 24px;
+    fill: currentColor;
+    stroke: none;
+    margin: 0;
+  }
+
+  .header-bar .chat-ai-btn .chat-ai-sparkle-fill {
+    fill: url(#chatAiSparkleGradient) !important;
+    animation: chatAiSparkleFill 10s linear infinite;
+  }
+
+  @keyframes chatAiSparkleFill {
+    0%   { opacity: 0; }
+    17%  { opacity: 1; }
+    34%  { opacity: 0; }
+    51%  { opacity: 1; }
+    68%  { opacity: 0; }
+    100% { opacity: 0; }
+  }
+}

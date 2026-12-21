@@ -1,0 +1,133 @@
+/* Entries: projects, work projects, certifications and education.
+   Used on the homepage and on each section's own page. The homepage stats bar counts
+   .project, .work-project and .certification, so keep those class names. */
+
+.projects,
+.certifications,
+.education,
+.work-projects {
+  margin: 20px 0 70px 0;
+}
+
+.project,
+.certification,
+.education-item,
+.work-project {
+  margin-bottom: 15px;
+}
+
+.project h3,
+.education-item h3,
+.work-project h3 {
+  font-size: 1.1rem;
+  margin-bottom: 5px;
+}
+
+.certification h3 {
+  font-size: 1rem;
+}
+
+.project h3 a,
+.certification h3 a,
+.work-project h3 a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.project h3 a:hover,
+.certification h3 a:hover,
+.work-project h3 a:hover {
+  text-decoration: underline;
+}
+
+.project p,
+.certification p,
+.education-item p,
+.work-project p {
+  font-size: 0.9rem;
+}
+
+/* Certifications: logo beside the text */
+.certification {
+  display: flex;
+  align-items: center;
+}
+
+.certification-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex: 1;
+}
+
+/* Bullet points inside work projects */
+.work-project ul {
+  list-style-type: disc;
+  margin-left: 20px;
+}
+
+.work-project ul ul {
+  list-style-type: circle;
+}
+
+.work-project ul li {
+  font-size: 0.9rem;
+  color: var(--color-paragraph);
+  margin-bottom: 5px;
+}
+
+.work-project ul ul li {
+  margin-bottom: 3px;
+}
+
+body.dark-theme .work-project ul ul li {
+  color: #b0b0b0;
+}
+
+@media (max-width: 768px) {
+  .project h3,
+  .education-item h3,
+  .work-project h3 {
+    font-size: 1rem;
+    line-height: 1.3;
+    margin-bottom: 4px;
+  }
+
+  .certification h3 {
+    line-height: 1.3;
+  }
+
+  .project p,
+  .certification p,
+  .education-item p,
+  .work-project p {
+    font-size: 0.85rem;
+    line-height: 1.5;
+  }
+
+  .certification {
+    align-items: flex-start;
+  }
+
+  .certification-text {
+    justify-content: flex-start;
+  }
+
+  .work-project ul li {
+    font-size: 0.85rem;
+    line-height: 1.5;
+    margin-bottom: 4px;
+  }
+
+  .work-project ul ul li {
+    margin-bottom: 2px;
+  }
+
+  body.dark-theme .work-project ul ul li {
+    color: #a0a0a0;
+  }
+
+  body.dark-theme .work-project ul li strong {
+    color: #b0b0b0;
+  }
+}
