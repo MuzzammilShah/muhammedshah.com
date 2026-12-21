@@ -125,7 +125,6 @@ customElements.define('site-search', class extends HTMLElement {
           autocapitalize="off"
           spellcheck="false"
           enterkeyhint="go"
-          autofocus
         />
         <button type="button" class="search-clear-button" id="search-clear-button" hidden>Clear</button>
         <button type="button" class="search-close-button" aria-label="Close search">

@@ -132,7 +132,7 @@ async function update() {
   const query = input.value.trim();
   clearButton.hidden = !query;
   if (!query) {
-    show('Frequently searched:', defaultSuggestions.map(createSuggestion));
+    show('Try searching for', defaultSuggestions.map(createSuggestion));
     return;
   }
 
@@ -151,14 +151,36 @@ async function update() {
 
 function searchFor(text) {
   input.value = text;
-  input.focus();
+  input.focus({ preventScroll: true });
   update();
 }
+
+/* ---------- Phones ----------
+   The keyboard covers part of the window, and Safari may also push the visible part down. The
+   popup follows the visible part (see search.css), or its top could end up out of sight. */
+
+const visibleArea = window.visualViewport;
+
+function followVisibleArea() {
+  if (!modal.open) return;
+  modal.style.setProperty('--visible-top', `${visibleArea.offsetTop}px`);
+  modal.style.setProperty('--visible-height', `${visibleArea.height}px`);
+}
+
+visibleArea.addEventListener('resize', followVisibleArea);
+visibleArea.addEventListener('scroll', followVisibleArea);
+
+// A finger may scroll the results, and nothing else
+modal.addEventListener('touchmove', (event) => {
+  const isScrollingList = list.contains(event.target) && list.scrollHeight > list.clientHeight;
+  if (!isScrollingList && event.touches.length === 1) event.preventDefault();
+}, { passive: false });
 
 /* ---------- Opening, closing and choosing ---------- */
 
 function openSearch() {
   modal.showModal();
+  followVisibleArea();
   searchFor('');
   loadSearch().catch(() => {}); // get ready while the visitor types. update() reports errors
 }
