@@ -1,14 +1,15 @@
-/* Search popup. The dialog covers the whole window and dims it, .search-container is the box */
+/* Search popup. The dialog covers the whole window and blurs it, .search-container is the box */
 
 .search-modal {
-  --search-overlay: rgba(255, 255, 255, 0.8);
-  --search-shadow: rgba(0, 0, 0, 0.1);
+  --search-overlay: rgba(255, 255, 255, 0.55);
+  --search-border: rgba(0, 0, 0, 0.08);
+  --search-shadow: 0 24px 64px rgba(0, 0, 0, 0.2), 0 4px 16px rgba(0, 0, 0, 0.08);
   --search-icon: #888;
   --search-strong: #333;
   --search-line: #ddd;
   --search-line-hover: #aaa;
-  --search-row-line: #eee;
   --search-row-hover: #f0f0f0;
+  --search-gap: 100px; /* above the box */
 
   position: fixed;
   inset: 0;
@@ -19,43 +20,60 @@
   border: none;
   color: inherit;
   background: var(--search-overlay);
-  backdrop-filter: blur(5px);
-  padding-top: 100px;
-}
+  backdrop-filter: blur(12px);
+  z-index: 1002; /* above the header and menu button while it fades out */
 
-.search-modal[open] {
+  /* The part of the window that can be seen: on phones the keyboard covers some of it and can
+     push it down. static/js/search.js keeps these two up to date */
+  padding-top: calc(var(--visible-top, 0px) + var(--search-gap));
+  --search-max-height: calc(var(--visible-height, 100vh) - 2 * var(--search-gap));
+
+  /* Closed. "visibility" rather than "display" so that it can fade out */
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  animation: searchFadeIn 0.2s ease-out;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.2s ease, visibility 0.2s;
+}
+
+.search-modal[open] {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 0.2s ease, visibility 0s;
 }
 
 .search-modal::backdrop {
   display: none;
 }
 
-@keyframes searchFadeIn {
-  from { opacity: 0; }
-}
-
 html.dark-theme .search-modal {
-  --search-overlay: rgba(0, 0, 0, 0.8);
-  --search-shadow: rgba(242, 242, 242, 0.1);
+  --search-overlay: rgba(0, 0, 0, 0.55);
+  --search-border: rgba(255, 255, 255, 0.12);
+  --search-shadow: 0 24px 64px rgba(0, 0, 0, 0.7), 0 0 24px rgba(242, 242, 242, 0.06);
   --search-icon: #aaa;
   --search-strong: #fff;
-  --search-line: #555;
+  --search-line: #444;
   --search-line-hover: #777;
-  --search-row-line: #333;
   --search-row-hover: #262626;
 }
 
 .search-container {
-  padding: 20px;
-  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
   width: 90%;
   max-width: 600px;
-  box-shadow: 0 4px 10px var(--search-shadow);
-  position: relative;
+  max-height: min(600px, var(--search-max-height));
+  overflow: hidden;
+  border: 1px solid var(--search-border);
+  border-radius: 16px;
+  box-shadow: var(--search-shadow);
+  transform: translateY(-8px) scale(0.98);
+  transition: transform 0.2s ease;
+}
+
+.search-modal[open] .search-container {
+  transform: none;
 }
 
 .search-container,
@@ -72,58 +90,45 @@ html.dark-theme .search-container {
 .search-input-wrapper {
   position: relative;
   display: flex;
+  flex-shrink: 0;
   align-items: center;
-  margin-bottom: 10px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--search-line);
 }
 
 .search-container input {
-  width: 100%;
-  padding: 12px 90px 12px 30px; /* clear of the icon and the buttons */
+  flex: 1;
+  min-width: 0;
+  padding: 16px 12px;
   border: none;
-  border-bottom: 1px solid var(--search-line);
-  border-radius: 0;
+  background: none;
+  color: inherit;
+  font-family: inherit;
   font-size: 16px; /* anything smaller makes iPhones zoom in */
   outline: none;
 }
 
-html.dark-theme .search-container input {
-  background: #121212;
-  color: #fff;
-}
-
 .search-icon-left,
 .search-close-button {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 20px;
-  height: 20px;
-  color: var(--search-icon);
   display: flex;
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
-}
-
-.search-icon-left {
-  left: 0;
+  color: var(--search-icon);
 }
 
 .search-close-button {
-  right: 0;
+  width: 32px;
+  height: 32px;
+  margin-right: -8px; /* lines the cross up with the edge of the rows below */
   border: none;
+  border-radius: 8px;
   background: none;
   cursor: pointer;
 }
 
-.search-close-button:hover {
-  color: var(--search-strong);
-}
-
 .search-clear-button {
-  position: absolute;
-  right: 30px;
-  top: 50%;
-  transform: translateY(-50%);
+  margin-right: 6px;
   padding: 4px 10px;
   font-size: 12px;
   border: 1px solid var(--search-line);
@@ -133,6 +138,10 @@ html.dark-theme .search-container input {
   cursor: pointer;
   font-family: inherit;
   font-weight: 500;
+}
+
+.search-close-button:hover {
+  color: var(--search-strong);
 }
 
 .search-clear-button:hover {
@@ -149,16 +158,18 @@ html.dark-theme .search-container input {
 /* ---------- Suggestions and results ---------- */
 
 .search-status {
-  padding: 8px 12px 4px;
-  font-size: 0.9rem;
+  flex-shrink: 0;
+  padding: 12px 20px 4px;
+  font-size: 0.8rem;
   font-weight: 500;
   color: var(--search-icon);
 }
 
 .search-results {
-  max-height: 400px;
+  min-height: 0; /* lets it shrink and scroll inside the box */
+  padding: 4px 8px 8px;
   overflow-y: auto;
-  overscroll-behavior: contain; /* the page behind stays still */
+  overscroll-behavior: contain;
 }
 
 .search-option,
@@ -167,7 +178,7 @@ html.dark-theme .search-container input {
   width: 100%;
   padding: 10px 12px;
   border: none;
-  border-bottom: 1px solid var(--search-row-line);
+  border-radius: 10px;
   background: none;
   color: inherit;
   font: inherit;
@@ -176,8 +187,8 @@ html.dark-theme .search-container input {
   cursor: pointer;
 }
 
-.search-option:last-child {
-  border-bottom: none;
+.search-option + .search-option:not(.search-suggestion) {
+  margin-top: 2px;
 }
 
 .search-option[aria-selected="true"] {
@@ -206,27 +217,43 @@ html.dark-theme .search-container input {
   border-radius: 2px;
 }
 
-@media (min-height: 800px) {
-  .search-results {
-    max-height: 500px;
-  }
+/* Suggestions: small rounded buttons side by side */
+.search-results:has(.search-suggestion) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 6px 20px 20px;
 }
 
-/* ---------- Mobile: full width, against the top edge ---------- */
+.search-suggestion,
+.search-suggestion:active {
+  width: auto;
+  padding: 6px 14px;
+  border: 1px solid var(--search-line);
+  border-radius: 999px;
+  font-size: 0.85rem;
+}
 
-@media (max-width: 768px) {
+.search-suggestion[aria-selected="true"] {
+  border-color: var(--search-line-hover);
+}
+
+/* ---------- Mobile: near the top edge, using all the space above the keyboard ---------- */
+
+@media (max-width: 768px), (max-height: 500px) { /* phones, upright and sideways */
   .search-modal {
-    padding-top: 0;
+    --search-gap: 10px;
   }
 
   .search-container {
-    width: 100%;
+    width: calc(100% - 20px);
     max-width: none;
-    border-radius: 0;
-    padding: 15px;
+    max-height: var(--search-max-height);
   }
+}
 
-  .search-results {
-    max-height: 60vh;
+@media (prefers-reduced-motion: reduce) {
+  .search-container {
+    transform: none;
   }
 }

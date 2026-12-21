@@ -34,6 +34,7 @@ html.dark-theme .sidebar {
   position: fixed;
   inset: 0;
   background-color: var(--sidebar-dim);
+  touch-action: none; /* the page stays still under a finger */
 }
 
 .sidebar-dimmer {
@@ -81,6 +82,7 @@ html.dark-theme .sidebar {
   inset: 0 auto 0 0;
   width: 220px;
   overflow-y: auto;
+  overscroll-behavior: contain;
   background-color: var(--color-bg) !important; /* the logo image has this same colour behind it */
   box-shadow: var(--sidebar-shadow);
   border-top: 60px solid var(--color-bg); /* keeps scrolled items clear of the button */

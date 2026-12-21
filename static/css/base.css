@@ -42,6 +42,17 @@ body {
   margin: auto;
 }
 
+/* Always keeps the space of the scrollbar, where scrollbars take up space, so that nothing moves
+   sideways when the scrollbar goes */
+html {
+  scrollbar-gutter: stable;
+}
+
+/* The page stays still while the search popup or the sidebar is open */
+html:has(.search-modal[open], .sidebar:popover-open) {
+  overflow: hidden;
+}
+
 /* ---------- Text ---------- */
 
 h2 {
