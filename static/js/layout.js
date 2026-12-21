@@ -99,10 +99,12 @@ const SIDEBAR = `
     <button type="button" class="menu-icon" aria-label="Menu" aria-expanded="false">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="menu-icon-svg">
         <rect x="3" y="4" width="18" height="16" rx="4" stroke="currentColor" stroke-width="2"/>
-        <line x1="10" y1="4" x2="10" y2="20" stroke="currentColor" stroke-width="2"/>
-        <line x1="5" y1="8" x2="8" y2="8" stroke="currentColor" stroke-width="2"/>
-        <line x1="5" y1="12" x2="8" y2="12" stroke="currentColor" stroke-width="2"/>
-        <line x1="5" y1="16" x2="8" y2="16" stroke="currentColor" stroke-width="2"/>
+        <line class="menu-icon-divider" x1="10" y1="4" x2="10" y2="20" stroke="currentColor" stroke-width="2"/>
+        <g class="menu-icon-lines" stroke="currentColor" stroke-width="2">
+          <line x1="5" y1="8" x2="8" y2="8"/>
+          <line x1="5" y1="12" x2="8" y2="12"/>
+          <line x1="5" y1="16" x2="8" y2="16"/>
+        </g>
       </svg>
     </button>
     <div class="sidebar-panel"></div>

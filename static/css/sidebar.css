@@ -1,8 +1,14 @@
 /* Slide-in sidebar. The menu items are listed in static/js/sidebar.js.
-   It is a popover: the browser opens and closes it, this file only says how it moves. */
+   It is a popover: static/js/sidebar.js opens it, this file says how it looks and moves. */
 
-/* The outer box takes no space, it only holds the menu button and the panel */
+/* The outer box takes no space, it only holds the page dimmer, the menu button and the panel */
 .sidebar {
+  --slide-time: 0.6s;
+  --slide: var(--slide-time) cubic-bezier(0.45, 0, 0.2, 1); /* everything moves together */
+  --sidebar-bg: var(--color-bg);
+  --sidebar-dim: rgba(0, 0, 0, 0.18);
+  --sidebar-shadow: rgba(0, 0, 0, 0.18);
+
   position: fixed;
   inset: 0 auto auto 0;
   width: 0;
@@ -15,7 +21,30 @@
   z-index: 1001; /* over the header, under the search popup */
 }
 
-/* One button for both opening and closing. It stays still above the moving panel */
+html.dark-theme .sidebar {
+  --sidebar-bg: #1c1c1c; /* a step lighter than the page, shadows hardly show in the dark */
+  --sidebar-dim: rgba(0, 0, 0, 0.5);
+  --sidebar-shadow: rgba(0, 0, 0, 0.5);
+}
+
+/* Dims the page behind the panel. A click on it closes the sidebar */
+.sidebar::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-color: var(--sidebar-dim);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--slide);
+}
+
+.sidebar:popover-open::before {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ---------- Button: one for both opening and closing, it stays still above the panel ---------- */
+
 .sidebar .menu-icon {
   position: fixed;
   top: 10px;
@@ -23,40 +52,50 @@
   z-index: 1;
 }
 
-.sidebar-panel {
-  --slide-time: 0.6s;
-  --slide: transform var(--slide-time) cubic-bezier(0.45, 0, 0.2, 1);
+/* Open: the three lines fade out and the divider moves to the left */
+.menu-icon-lines,
+.menu-icon-divider {
+  transition: opacity var(--slide), transform var(--slide);
+}
 
+.sidebar:popover-open .menu-icon-lines {
+  opacity: 0;
+  transform: translateX(-3px);
+}
+
+.sidebar:popover-open .menu-icon-divider {
+  transform: translateX(-3px);
+}
+
+/* ---------- Panel ---------- */
+
+.sidebar-panel {
   position: fixed;
   inset: 0 auto 0 0;
   width: 220px;
   overflow-y: auto;
-  background-color: var(--color-bg) !important; /* stays solid while pressed */
-  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
-  border-top: 60px solid var(--color-bg); /* keeps scrolled items clear of the button */
+  background-color: var(--sidebar-bg) !important; /* stays solid while pressed */
+  box-shadow: 0 0 24px var(--sidebar-shadow);
+  border-top: 60px solid var(--sidebar-bg); /* keeps scrolled items clear of the button */
   padding: 20px;
   display: flex;
   flex-direction: column;
 
   visibility: hidden;
   transform: translateX(-100%);
-  transition: var(--slide), visibility var(--slide-time);
+  transition: transform var(--slide), visibility var(--slide-time);
 }
 
 .sidebar:popover-open .sidebar-panel {
   visibility: visible;
   transform: none;
-  transition: var(--slide), visibility 0s;
+  transition: transform var(--slide), visibility 0s;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sidebar .sidebar-panel {
-    transition: none !important;
+  .sidebar {
+    --slide-time: 0s;
   }
-}
-
-html.dark-theme .sidebar-panel {
-  box-shadow: 2px 0 5px rgba(242, 242, 242, 0.1);
 }
 
 .sidebar ul {

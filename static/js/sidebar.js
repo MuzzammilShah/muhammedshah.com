@@ -2,7 +2,7 @@
    To add, remove or reorder menu items, edit menuItems below. The current page
    is highlighted automatically.
 
-   The sidebar is a "popover", so the browser closes it on Escape or a click outside. */
+   The sidebar is a "popover", which puts it above the page and closes it on Escape. */
 
 export const sidebarConfig = {
   menuItems: [
@@ -44,6 +44,9 @@ const sidebar = document.getElementById('sidebar');
 const menuButton = sidebar.querySelector('.menu-icon');
 
 menuButton.addEventListener('click', () => sidebar.togglePopover());
+sidebar.addEventListener('click', (event) => {
+  if (event.target === sidebar) sidebar.hidePopover(); // the dimmed page around the panel
+});
 sidebar.addEventListener('toggle', (event) => {
   menuButton.setAttribute('aria-expanded', event.newState === 'open');
 });
