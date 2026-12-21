@@ -92,11 +92,6 @@ html.dark-theme .read-more-button:hover {
   transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Search popup heading */
-html.dark-theme .search-container ul li.suggestion-header {
-  color: #888;
-}
-
 @media (max-width: 768px) {
   h4 {
     font-size: 1.2rem;

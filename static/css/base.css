@@ -9,6 +9,7 @@
   --color-muted: #999;
   --color-border: #ddd;
   --color-hover: #333;
+  --color-match: rgba(66, 165, 245, 0.28); /* behind words that match a search */
 }
 
 html.dark-theme {
@@ -17,6 +18,7 @@ html.dark-theme {
   --color-paragraph: #a0a0a0;
   --color-border: #666;
   --color-hover: #ddd;
+  --color-match: rgba(66, 165, 245, 0.4);
 }
 
 /* ---------- Reset and layout ---------- */
@@ -114,13 +116,24 @@ footer {
   scroll-margin-top: 80px; /* clears the fixed header */
 }
 
-.highlighted-section {
-  background-color: #f0f0f0;
-  transition: background-color 0.5s ease;
+/* On arrival, the matched words (or the title) get a tint that fades away. The words are
+   marked by static/js/navigation.js, without changing the page's HTML. */
+@property --match-tint {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
 }
 
-html.dark-theme .highlighted-section {
-  background-color: #33333380;
+::highlight(search-match) {
+  background-color: var(--match-tint);
+}
+
+.has-search-match {
+  animation: matchTint 5s ease-in-out;
+}
+
+@keyframes matchTint {
+  12%, 65% { --match-tint: var(--color-match); }
 }
 
 /* ---------- Page fade-in ---------- */

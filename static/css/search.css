@@ -1,4 +1,4 @@
-/* Search popup */
+/* Search popup. The dialog covers the whole window and dims it, .search-container is the box */
 
 .search-modal {
   --search-overlay: rgba(255, 255, 255, 0.8);
@@ -11,16 +11,31 @@
   --search-row-hover: #f0f0f0;
 
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  display: none;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  border: none;
+  color: inherit;
+  background: var(--search-overlay);
+  backdrop-filter: blur(5px);
+  padding-top: 100px;
+}
+
+.search-modal[open] {
+  display: flex;
   align-items: flex-start;
   justify-content: center;
-  backdrop-filter: blur(5px);
-  z-index: 1000;
-  padding-top: 100px;
+  animation: searchFadeIn 0.2s ease-out;
+}
+
+.search-modal::backdrop {
+  display: none;
+}
+
+@keyframes searchFadeIn {
+  from { opacity: 0; }
 }
 
 html.dark-theme .search-modal {
@@ -30,13 +45,8 @@ html.dark-theme .search-modal {
   --search-strong: #fff;
   --search-line: #555;
   --search-line-hover: #777;
-  --search-row-line: #555;
-  --search-row-hover: #333;
-}
-
-.search-modal,
-.search-modal:active {
-  background: var(--search-overlay);
+  --search-row-line: #333;
+  --search-row-hover: #262626;
 }
 
 .search-container {
@@ -68,11 +78,11 @@ html.dark-theme .search-container {
 
 .search-container input {
   width: 100%;
-  padding: 12px 30px;
+  padding: 12px 90px 12px 30px; /* clear of the icon and the buttons */
   border: none;
   border-bottom: 1px solid var(--search-line);
   border-radius: 0;
-  font-size: 16px;
+  font-size: 16px; /* anything smaller makes iPhones zoom in */
   outline: none;
 }
 
@@ -100,6 +110,8 @@ html.dark-theme .search-container input {
 
 .search-close-button {
   right: 0;
+  border: none;
+  background: none;
   cursor: pointer;
 }
 
@@ -119,7 +131,7 @@ html.dark-theme .search-container input {
   background: none;
   color: var(--search-icon);
   cursor: pointer;
-  display: none;
+  font-family: inherit;
   font-weight: 500;
 }
 
@@ -128,57 +140,76 @@ html.dark-theme .search-container input {
   border-color: var(--search-line-hover);
 }
 
+.search-clear-button:focus-visible,
+.search-close-button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
 /* ---------- Suggestions and results ---------- */
 
-.search-container ul {
-  list-style: none;
+.search-status {
+  padding: 8px 12px 4px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--search-icon);
+}
+
+.search-results {
   max-height: 400px;
   overflow-y: auto;
+  overscroll-behavior: contain; /* the page behind stays still */
 }
 
-.search-container ul li {
-  padding: 8px 12px;
-  cursor: pointer;
+.search-option,
+.search-option:active {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  border: none;
   border-bottom: 1px solid var(--search-row-line);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
 }
 
-html:not(.dark-theme) .search-container ul li:last-child {
+.search-option:last-child {
   border-bottom: none;
 }
 
-.search-container ul li:hover {
+.search-option[aria-selected="true"] {
   background: var(--search-row-hover);
 }
 
-.search-container ul li.suggestion-header {
-  font-weight: 500;
-  color: var(--search-icon);
-  cursor: default;
-  font-size: 0.9rem;
-  padding-bottom: 4px;
-}
-
-.search-container ul li.suggestion-header:hover {
-  background: none;
-}
-
-.search-container ul li.search-suggestion {
-  padding: 10px 12px;
-  transition: background-color 0.2s;
-}
-
-.search-container ul li strong {
-  display: block;
-  margin-bottom: 4px;
+.search-option strong {
   color: var(--search-strong);
 }
 
-.search-container ul li .highlight {
-  background-color: yellow;
+.search-place {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--search-icon);
 }
 
-html.dark-theme .search-container ul li .highlight {
-  color: #333;
+.search-option p {
+  margin-top: 2px;
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+.search-option mark {
+  background-color: var(--color-match);
+  color: inherit;
+  border-radius: 2px;
+}
+
+@media (min-height: 800px) {
+  .search-results {
+    max-height: 500px;
+  }
 }
 
 /* ---------- Mobile: full width, against the top edge ---------- */
@@ -195,7 +226,7 @@ html.dark-theme .search-container ul li .highlight {
     padding: 15px;
   }
 
-  .search-container ul {
+  .search-results {
     max-height: 60vh;
   }
 }

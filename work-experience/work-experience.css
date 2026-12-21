@@ -47,11 +47,6 @@
   margin-bottom: 5px;
 }
 
-/* Search popup heading */
-html.dark-theme .search-container ul li.suggestion-header {
-  color: #888;
-}
-
 @media (max-width: 768px) {
   .timeline {
     margin: 30px 0;

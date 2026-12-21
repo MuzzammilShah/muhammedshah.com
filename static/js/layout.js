@@ -3,9 +3,8 @@
    1. Applies the saved theme.
    2. Defines the markup that every page shares, as two HTML tags:
 
-        <site-header></site-header>   the header bar and the (empty) sidebar
+        <site-header></site-header>   the header bar and the sidebar (sidebar.js fills it)
             chat-ai     attribute: show the Chat AI button
-            no-search   attribute: hide the search icon
         <site-search></site-search>   the search popup
 
    What happens on click lives in the modules loaded by main.js. */
@@ -15,7 +14,7 @@ if (localStorage.getItem('theme') === 'dark') {
 }
 
 const CHAT_AI_BUTTON = `
-      <button class="chat-ai-btn">
+      <button type="button" class="chat-ai-btn" aria-label="Chat AI">
         <svg viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="chatAiSparkleGradient" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -43,50 +42,19 @@ const CHAT_AI_BUTTON = `
                 fill="url(#chatAiSparkleGradient)"/>
         </svg>
         <span>Chat AI</span>
-        <svg class="chat-ai-border-sweep" aria-hidden="true" preserveAspectRatio="none">
-          <defs>
-            <linearGradient id="chatAiTrackGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" style="stop-color: var(--chat-ai-track-c1, #90caf9)"/>
-              <stop offset="50%" style="stop-color: var(--chat-ai-track-c2, #42a5f5)"/>
-              <stop offset="100%" style="stop-color: var(--chat-ai-track-c3, #1565c0)"/>
-            </linearGradient>
-            <linearGradient id="chatAiSweepGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" style="stop-color: var(--chat-ai-dash-c1, #0d47a1); stop-opacity: 0"/>
-              <stop offset="12%" style="stop-color: var(--chat-ai-dash-c1, #0d47a1); stop-opacity: 1"/>
-              <stop offset="38%" style="stop-color: var(--chat-ai-dash-c2, #1e88e5); stop-opacity: 1"/>
-              <stop offset="62%" style="stop-color: var(--chat-ai-dash-c3, #29b6f6); stop-opacity: 1"/>
-              <stop offset="88%" style="stop-color: var(--chat-ai-dash-c4, #80deea); stop-opacity: 1"/>
-              <stop offset="100%" style="stop-color: var(--chat-ai-dash-c4, #80deea); stop-opacity: 0"/>
-            </linearGradient>
-          </defs>
-          <rect class="chat-ai-border-track" x="2" y="2" width="calc(100% - 4px)" height="calc(100% - 4px)" rx="20" ry="20"
-                fill="none" stroke="url(#chatAiTrackGradient)" stroke-width="4"/>
-          <rect class="chat-ai-border-dash" x="2" y="2" width="calc(100% - 4px)" height="calc(100% - 4px)" rx="20" ry="20"
-                pathLength="100" fill="none" stroke="url(#chatAiSweepGradient)" stroke-width="4"/>
-        </svg>
+        <span class="chat-ai-light"></span>
       </button>`;
 
 const SEARCH_ICON = `
-      <div class="search-icon">
+      <button type="button" class="search-icon" aria-label="Search" title="Search (Cmd/Ctrl + K)">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
           <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" fill="none"/>
           <line x1="16" y1="16" x2="22" y2="22" stroke="currentColor" stroke-width="2"/>
         </svg>
-      </div>`;
-
-const MENU_ICON = `
-    <div class="menu-icon">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="menu-icon-svg">
-        <rect x="3" y="4" width="18" height="16" rx="4" stroke="currentColor" stroke-width="2"/>
-        <line x1="10" y1="4" x2="10" y2="20" stroke="currentColor" stroke-width="2"/>
-        <line x1="5" y1="8" x2="8" y2="8" stroke="currentColor" stroke-width="2"/>
-        <line x1="5" y1="12" x2="8" y2="12" stroke="currentColor" stroke-width="2"/>
-        <line x1="5" y1="16" x2="8" y2="16" stroke="currentColor" stroke-width="2"/>
-      </svg>
-    </div>`;
+      </button>`;
 
 const THEME_TOGGLE = `
-      <div class="theme-toggle">
+      <button type="button" class="theme-toggle" aria-label="Dark theme">
         <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="12" cy="12" r="5"></circle>
           <line x1="12" y1="1" x2="12" y2="3"></line>
@@ -101,23 +69,41 @@ const THEME_TOGGLE = `
         <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
         </svg>
-      </div>`;
+      </button>`;
+
+// The sidebar is a popover (see sidebar.js). Its button lives inside it but always stays visible
+// in the header's corner, and the panel slides out from under it.
+const SIDEBAR = `
+  <nav class="sidebar" id="sidebar" aria-label="Main menu" popover>
+    <div class="sidebar-dimmer"></div>
+    <button type="button" class="menu-icon" aria-label="Menu" aria-expanded="false">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="menu-icon-svg">
+        <rect x="3" y="4" width="18" height="16" rx="4" stroke="currentColor" stroke-width="2"/>
+        <line class="menu-icon-divider" x1="10" y1="4" x2="10" y2="20" stroke="currentColor" stroke-width="2"/>
+        <g class="menu-icon-lines" stroke="currentColor" stroke-width="2">
+          <line x1="5" y1="8" x2="8" y2="8"/>
+          <line x1="5" y1="12" x2="8" y2="12"/>
+          <line x1="5" y1="16" x2="8" y2="16"/>
+        </g>
+      </svg>
+    </button>
+    <div class="sidebar-panel"></div>
+  </nav>`;
 
 customElements.define('site-header', class extends HTMLElement {
   connectedCallback() {
-    this.innerHTML = `
-  <div class="header-bar">${MENU_ICON}
-    <div class="right-icons">${this.hasAttribute('chat-ai') ? CHAT_AI_BUTTON : ''}${this.hasAttribute('no-search') ? '' : SEARCH_ICON}${THEME_TOGGLE}
+    this.innerHTML = `${SIDEBAR}
+  <div class="header-bar">
+    <div class="right-icons">${this.hasAttribute('chat-ai') ? CHAT_AI_BUTTON : ''}${SEARCH_ICON}${THEME_TOGGLE}
     </div>
-  </div>
-  <div class="sidebar" id="sidebar"></div>`;
+  </div>`;
   }
 });
 
 customElements.define('site-search', class extends HTMLElement {
   connectedCallback() {
     this.innerHTML = `
-  <div id="search-modal" class="search-modal">
+  <dialog id="search-modal" class="search-modal" aria-label="Search">
     <div class="search-container">
       <div class="search-input-wrapper">
         <div class="search-icon-left">
@@ -130,18 +116,28 @@ customElements.define('site-search', class extends HTMLElement {
           type="text"
           id="search-input"
           placeholder="Search for projects, skills, or topics"
+          aria-label="Search"
+          role="combobox"
+          aria-expanded="true"
+          aria-autocomplete="list"
+          aria-controls="search-results"
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+          enterkeyhint="go"
           autofocus
         />
-        <button class="search-clear-button" id="search-clear-button">Clear</button>
-        <div class="search-close-button">
+        <button type="button" class="search-clear-button" id="search-clear-button" hidden>Clear</button>
+        <button type="button" class="search-close-button" aria-label="Close search">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
             <line x1="6" y1="6" x2="18" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
             <line x1="18" y1="6" x2="6" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
           </svg>
-        </div>
+        </button>
       </div>
-      <ul id="search-results"></ul>
+      <p id="search-status" class="search-status" role="status"></p>
+      <div id="search-results" class="search-results" role="listbox" aria-label="Results"></div>
     </div>
-  </div>`;
+  </dialog>`;
   }
 });

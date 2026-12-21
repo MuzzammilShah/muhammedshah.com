@@ -1,6 +1,8 @@
 /* Sidebar menu.
    To add, remove or reorder menu items, edit menuItems below. The current page
-   is highlighted automatically. */
+   is highlighted automatically.
+
+   The sidebar is a "popover", which puts it above the page and closes it on Escape. */
 
 export const sidebarConfig = {
   menuItems: [
@@ -19,52 +21,30 @@ export const sidebarConfig = {
   }
 };
 
-const sidebar = document.getElementById('sidebar');
-const menuIcon = document.querySelector('.menu-icon');
-
 function isActivePage(itemPath) {
   return window.location.pathname.replace(/index\.html$/, '') === itemPath;
 }
 
-function renderSidebar() {
-  const items = sidebarConfig.menuItems
-    .map(({ name, path }) => `<li><a href="${path}"${isActivePage(path) ? ' class="active"' : ''}>${name}</a></li>`)
-    .join('');
+const items = sidebarConfig.menuItems
+  .map(({ name, path }) => `<li><a href="${path}"${isActivePage(path) ? ' class="active" aria-current="page"' : ''}>${name}</a></li>`)
+  .join('');
 
-  // theme.js sets the image to match the theme
-  sidebar.innerHTML = `
-    <ul>${items}</ul>
-    <div class="sidebar-footer">
-      <div class="footer-image">
-        <img alt="${sidebarConfig.footerImage.alt}" id="footer-image">
-      </div>
-    </div>`;
-}
+// theme.js sets the image to match the theme
+document.querySelector('.sidebar-panel').innerHTML = `
+  <ul>${items}</ul>
+  <div class="sidebar-footer">
+    <div class="footer-image">
+      <img alt="${sidebarConfig.footerImage.alt}" id="footer-image">
+    </div>
+  </div>`;
 
-function openSidebar() {
-  sidebar.style.visibility = 'visible';
-  sidebar.classList.add('open');
-  document.addEventListener('click', closeOnClickOutside);
-}
+// The button is inside the popover, so do not link the two with the "popovertarget" attribute:
+// in Chrome the Tab key would then never leave the button.
+const sidebar = document.getElementById('sidebar');
+const menuButton = sidebar.querySelector('.menu-icon');
 
-export function closeSidebar() {
-  sidebar.classList.remove('open');
-  document.removeEventListener('click', closeOnClickOutside);
-
-  // Hide it once it has slid out of view
-  setTimeout(() => {
-    sidebar.style.visibility = 'hidden';
-  }, 400);
-}
-
-function closeOnClickOutside(event) {
-  if (!sidebar.contains(event.target) && !menuIcon.contains(event.target)) closeSidebar();
-}
-
-renderSidebar();
-sidebar.style.visibility = 'hidden';
-
-menuIcon.addEventListener('click', () => {
-  if (sidebar.classList.contains('open')) closeSidebar();
-  else openSidebar();
+menuButton.addEventListener('click', () => sidebar.togglePopover());
+sidebar.querySelector('.sidebar-dimmer').addEventListener('click', () => sidebar.hidePopover());
+sidebar.addEventListener('toggle', (event) => {
+  menuButton.setAttribute('aria-expanded', event.newState === 'open');
 });

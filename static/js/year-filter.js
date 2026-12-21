@@ -8,12 +8,24 @@ let clearFilter = () => {};
 const container = document.getElementById('year-filter-container');
 if (container) initYearFilter(container);
 
-/** Years an entry belongs to. Projects only count the years in their "Timeline:" line. */
+/** Years an entry belongs to. Projects only count their "Timeline:" line, and every year in it:
+    "Mar 2020 - Jan 2023" is 2020 to 2023, "Aug 2024 - Present" is 2024 up to this year */
 function getYears(entry) {
-  const source = isProjectPage
-    ? [...entry.querySelectorAll('p')].find((p) => p.querySelector('strong')?.textContent.includes('Timeline:'))
-    : entry;
-  return source?.textContent.match(/\b20\d{2}\b/g) || [];
+  if (!isProjectPage) return findYears(entry.textContent);
+
+  const timeline = [...entry.querySelectorAll('p')]
+    .find((p) => p.querySelector('strong')?.textContent.includes('Timeline:'))?.textContent ?? '';
+  const written = findYears(timeline);
+  if (!written.length) return [];
+
+  const isOngoing = /\b(present|since)\b/i.test(timeline);
+  const first = Math.min(...written);
+  const last = isOngoing ? new Date().getFullYear() : Math.max(...written);
+  return Array.from({ length: last - first + 1 }, (_, i) => String(first + i));
+}
+
+function findYears(text) {
+  return text.match(/\b20\d{2}\b/g) ?? [];
 }
 
 function newestFirst(years) {

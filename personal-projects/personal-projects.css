@@ -176,11 +176,6 @@ html.dark-theme .status-indicator[data-status="archived"] .status-text {
   color: #e5e7eb;
 }
 
-/* Search popup heading */
-html.dark-theme .search-container ul li.suggestion-header {
-  color: #888;
-}
-
 @media (max-width: 768px) {
   .projects {
     margin: 15px 0 50px 0;
