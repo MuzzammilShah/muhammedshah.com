@@ -1,6 +1,9 @@
 /* Sidebar menu.
    To add, remove or reorder menu items, edit menuItems below. The current page
-   is highlighted automatically. */
+   is highlighted automatically.
+
+   Opening and closing needs no code here: the sidebar is a "popover" (see layout.js), so the
+   browser handles its buttons, the Escape key and clicks outside it. */
 
 export const sidebarConfig = {
   menuItems: [
@@ -19,52 +22,25 @@ export const sidebarConfig = {
   }
 };
 
-const sidebar = document.getElementById('sidebar');
-const menuIcon = document.querySelector('.menu-icon');
-
 function isActivePage(itemPath) {
   return window.location.pathname.replace(/index\.html$/, '') === itemPath;
 }
 
-function renderSidebar() {
-  const items = sidebarConfig.menuItems
-    .map(({ name, path }) => `<li><a href="${path}"${isActivePage(path) ? ' class="active"' : ''}>${name}</a></li>`)
-    .join('');
+const items = sidebarConfig.menuItems
+  .map(({ name, path }) => `<li><a href="${path}"${isActivePage(path) ? ' class="active" aria-current="page"' : ''}>${name}</a></li>`)
+  .join('');
 
-  // theme.js sets the image to match the theme
-  sidebar.innerHTML = `
-    <ul>${items}</ul>
-    <div class="sidebar-footer">
-      <div class="footer-image">
-        <img alt="${sidebarConfig.footerImage.alt}" id="footer-image">
-      </div>
-    </div>`;
-}
+// theme.js sets the image to match the theme
+const sidebar = document.getElementById('sidebar');
+sidebar.insertAdjacentHTML('beforeend', `
+  <ul>${items}</ul>
+  <div class="sidebar-footer">
+    <div class="footer-image">
+      <img alt="${sidebarConfig.footerImage.alt}" id="footer-image">
+    </div>
+  </div>`);
 
-function openSidebar() {
-  sidebar.style.visibility = 'visible';
-  sidebar.classList.add('open');
-  document.addEventListener('click', closeOnClickOutside);
-}
-
-export function closeSidebar() {
-  sidebar.classList.remove('open');
-  document.removeEventListener('click', closeOnClickOutside);
-
-  // Hide it once it has slid out of view
-  setTimeout(() => {
-    sidebar.style.visibility = 'hidden';
-  }, 400);
-}
-
-function closeOnClickOutside(event) {
-  if (!sidebar.contains(event.target) && !menuIcon.contains(event.target)) closeSidebar();
-}
-
-renderSidebar();
-sidebar.style.visibility = 'hidden';
-
-menuIcon.addEventListener('click', () => {
-  if (sidebar.classList.contains('open')) closeSidebar();
-  else openSidebar();
+// Start keyboard users inside the sidebar. (The "autofocus" attribute is unreliable here in Safari.)
+sidebar.addEventListener('toggle', (event) => {
+  if (event.newState === 'open') sidebar.querySelector('.menu-icon').focus({ preventScroll: true });
 });

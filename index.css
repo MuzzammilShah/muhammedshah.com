@@ -50,7 +50,7 @@ footer {
 }
 
 /* No fade on the header icons here */
-.header-bar .menu-icon,
+.menu-icon,
 .header-bar .theme-toggle,
 .header-bar .search-icon {
   transition: none;

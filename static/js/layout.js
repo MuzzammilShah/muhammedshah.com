@@ -3,7 +3,7 @@
    1. Applies the saved theme.
    2. Defines the markup that every page shares, as two HTML tags:
 
-        <site-header></site-header>   the header bar and the (empty) sidebar
+        <site-header></site-header>   the header bar and the sidebar (sidebar.js fills it)
             chat-ai     attribute: show the Chat AI button
             no-search   attribute: hide the search icon
         <site-search></site-search>   the search popup
@@ -67,15 +67,17 @@ const CHAT_AI_BUTTON = `
       </button>`;
 
 const SEARCH_ICON = `
-      <div class="search-icon">
+      <button type="button" class="search-icon" aria-label="Search">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
           <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" fill="none"/>
           <line x1="16" y1="16" x2="22" y2="22" stroke="currentColor" stroke-width="2"/>
         </svg>
-      </div>`;
+      </button>`;
 
-const MENU_ICON = `
-    <div class="menu-icon">
+// The menu button and the sidebar's close button share one look and one position, so opening
+// the sidebar seems to leave the button in place. The browser does the opening and closing.
+const menuButton = (label, action) => `
+    <button type="button" class="menu-icon" aria-label="${label}" popovertarget="sidebar" ${action}>
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="menu-icon-svg">
         <rect x="3" y="4" width="18" height="16" rx="4" stroke="currentColor" stroke-width="2"/>
         <line x1="10" y1="4" x2="10" y2="20" stroke="currentColor" stroke-width="2"/>
@@ -83,7 +85,7 @@ const MENU_ICON = `
         <line x1="5" y1="12" x2="8" y2="12" stroke="currentColor" stroke-width="2"/>
         <line x1="5" y1="16" x2="8" y2="16" stroke="currentColor" stroke-width="2"/>
       </svg>
-    </div>`;
+    </button>`;
 
 const THEME_TOGGLE = `
       <div class="theme-toggle">
@@ -106,11 +108,12 @@ const THEME_TOGGLE = `
 customElements.define('site-header', class extends HTMLElement {
   connectedCallback() {
     this.innerHTML = `
-  <div class="header-bar">${MENU_ICON}
+  <div class="header-bar">${menuButton('Open menu', '')}
     <div class="right-icons">${this.hasAttribute('chat-ai') ? CHAT_AI_BUTTON : ''}${this.hasAttribute('no-search') ? '' : SEARCH_ICON}${THEME_TOGGLE}
     </div>
   </div>
-  <div class="sidebar" id="sidebar"></div>`;
+  <nav class="sidebar" id="sidebar" aria-label="Main menu" popover>${menuButton('Close menu', 'popovertargetaction="hide"')}
+  </nav>`;
   }
 });
 

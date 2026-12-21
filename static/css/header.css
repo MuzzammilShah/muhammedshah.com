@@ -24,7 +24,7 @@ site-search {
   align-items: center;
 }
 
-.header-bar .menu-icon,
+.menu-icon,
 .header-bar .theme-toggle,
 .header-bar .search-icon {
   font-size: 20px;
@@ -34,11 +34,22 @@ site-search {
   justify-content: center;
   width: 40px;
   height: 40px;
+  border: none;
   border-radius: 8px;
+  background-color: transparent;
+  color: inherit;
   transition: background-color 0.1s ease-in;
 }
 
-.header-bar .menu-icon svg,
+/* Keyboard focus only, a click or tap does not show it */
+.menu-icon:focus-visible,
+.header-bar .search-icon:focus-visible,
+.sidebar a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.menu-icon svg,
 .header-bar .theme-toggle svg,
 .header-bar .search-icon svg {
   width: 24px;
@@ -47,13 +58,13 @@ site-search {
   stroke: currentColor;
 }
 
-.header-bar .menu-icon:hover,
+.menu-icon:hover,
 .header-bar .theme-toggle:hover,
 .header-bar .search-icon:hover {
   background-color: rgba(0, 0, 0, 0.1);
 }
 
-html.dark-theme .header-bar .menu-icon:hover,
+html.dark-theme .menu-icon:hover,
 html.dark-theme .header-bar .theme-toggle:hover,
 html.dark-theme .header-bar .search-icon:hover {
   background-color: rgba(255, 255, 255, 0.1);
@@ -72,7 +83,7 @@ html.dark-theme .sun-icon {
 
 /* Touch screens: no hover background, it would stick after a tap */
 @media (hover: none) and (pointer: coarse) {
-  .header-bar .menu-icon:hover,
+  .menu-icon:hover,
   .header-bar .theme-toggle:hover,
   .header-bar .search-icon:hover {
     background-color: transparent !important;

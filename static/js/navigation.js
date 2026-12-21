@@ -1,6 +1,5 @@
 /* Jumping to a section, from a search result or a link such as /work-projects/#work-projects-9 */
 
-import { closeSidebar } from './sidebar.js';
 import { expandProject } from './work-projects.js';
 import { revealEntry } from './year-filter.js';
 
@@ -18,22 +17,17 @@ function scrollToSection(section) {
 }
 
 export function navigateToSection(url, id) {
-  closeSidebar();
+  if (window.location.pathname !== url) {
+    sessionStorage.setItem(HIGHLIGHT_KEY, id);
+    window.location.href = `${url}#${id}`;
+    return;
+  }
 
-  // Give the sidebar time to slide away first
-  setTimeout(() => {
-    if (window.location.pathname !== url) {
-      sessionStorage.setItem(HIGHLIGHT_KEY, id);
-      window.location.href = `${url}#${id}`;
-      return;
-    }
-
-    const section = document.getElementById(id);
-    if (!section) return;
-    revealEntry(section);
-    expandProject(section);
-    scrollToSection(section);
-  }, 400);
+  const section = document.getElementById(id);
+  if (!section) return;
+  revealEntry(section);
+  expandProject(section);
+  scrollToSection(section);
 }
 
 const sectionInUrl = () => document.getElementById(window.location.hash.substring(1));

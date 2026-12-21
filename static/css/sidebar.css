@@ -1,23 +1,44 @@
-/* Slide-in sidebar. The menu items are listed in static/js/sidebar.js */
+/* Slide-in sidebar. The menu items are listed in static/js/sidebar.js.
+   It is a popover: the browser opens and closes it, this file only says how it moves. */
 
 .sidebar {
   position: fixed;
-  top: 0;
-  left: 0;
+  inset: 0 auto 0 0;
   height: 100%;
   width: 220px;
+  border: none;
+  color: inherit;
   background-color: var(--color-bg) !important; /* stays solid while pressed */
   box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
-  transform: translateX(-250px);
-  transition: transform 0.5s cubic-bezier(0.4, 0.0, 0.2, 1);
-  visibility: hidden;
-  z-index: 1001; /* above the header */
+  z-index: 1001; /* above the header while it slides away */
   padding: 40px 20px 20px 20px;
+
+  /* Closed. "visibility" rather than "display" so that it can be seen sliding away */
+  display: flex;
+  flex-direction: column;
+  visibility: hidden;
+  transform: translateX(-100%);
+  transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1), visibility 0.3s;
 }
 
-.sidebar.open {
-  transform: translateX(0);
+.sidebar:popover-open {
   visibility: visible;
+  transform: none;
+  transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1), visibility 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar,
+  .sidebar:popover-open {
+    transition: none;
+  }
+}
+
+/* The close button covers the menu button in the header exactly */
+.sidebar .menu-icon {
+  position: absolute;
+  top: 10px;
+  left: 20px;
 }
 
 html.dark-theme .sidebar {
@@ -52,13 +73,10 @@ html.dark-theme .sidebar ul li a:hover {
   font-weight: bolder;
 }
 
-/* Logo at the bottom */
+/* Logo at the bottom. On short screens it follows the menu and the sidebar scrolls */
 .sidebar-footer {
-  position: absolute;
-  bottom: 20px;
-  left: 0;
-  width: 100%;
-  padding: 10px 20px 0 20px;
+  margin-top: auto;
+  padding-top: 10px;
   text-align: left;
 }
 
