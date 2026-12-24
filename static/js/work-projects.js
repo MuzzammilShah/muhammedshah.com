@@ -145,6 +145,7 @@ function buildPage(page) {
   const list = createList(projects);
   page.querySelectorAll(':scope > h4, :scope > .work-projects').forEach((element) => element.remove()); // empty by now
   page.append(chart.element, list);
+  chart.showNewest('instant');
   expandProject(projects[0].section, { instantly: true });
 }
 

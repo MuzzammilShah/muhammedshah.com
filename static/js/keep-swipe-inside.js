@@ -5,6 +5,7 @@
 export function keepSwipeInside(scroller) {
   scroller.addEventListener('wheel', (event) => {
     if (Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return; // up or down: scrolls the page
+    if (scroller.scrollWidth <= scroller.clientWidth) return; // everything fits, there is nothing to swipe
 
     // From the very first movement, however small. After that it is too late to stop it
     const atStart = scroller.scrollLeft <= 0 && event.deltaX < 0;

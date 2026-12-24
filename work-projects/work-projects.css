@@ -58,9 +58,38 @@ html.dark-theme {
 
 .project-chart {
   --line-height: 18px;
+  --month-width: 13px; /* at least. The years start to scroll once they no longer fit */
   position: relative;
-  margin: 30px 0 44px;
-  padding-top: 28px;
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  margin: 30px 0 34px;
+}
+
+.project-chart[hidden] {
+  display: none;
+}
+
+.chart-categories,
+.chart-timeline {
+  padding-top: 28px; /* room for the years */
+}
+
+.chart-timeline {
+  position: relative;
+  width: max(100%, calc(var(--month-count) * var(--month-width)));
+}
+
+/* The scrollbar can only be seen while scrolling */
+.chart-scroller {
+  padding-bottom: 10px;
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+.chart-scroller.is-scrolling {
+  scrollbar-color: var(--color-muted) transparent;
 }
 
 /* A thin line at the start of each year, over the full height */
@@ -82,16 +111,15 @@ html.dark-theme {
   line-height: 1;
 }
 
-.chart-group {
-  position: relative;
-  padding: 8px 0 6px;
+/* A name on the left is as high as its bars in the timeline: room for the name, and the lines */
+.chart-category,
+.chart-bars {
+  --name-height: 29px;
+  height: calc(var(--name-height) + var(--line-count) * var(--line-height) + 6px);
 }
 
 .chart-category {
-  display: inline-block;
-  margin-left: 1px;
-  padding: 0 6px 0 7px;
-  background-color: var(--color-bg); /* keeps the lines of the years out of the words */
+  padding: 8px 12px 0 0;
   font-size: 0.72rem;
   font-weight: 600;
   line-height: 1.5;
@@ -100,8 +128,6 @@ html.dark-theme {
 
 .chart-bars {
   position: relative;
-  height: calc(var(--line-count) * var(--line-height));
-  margin-top: 4px;
 }
 
 .chart-bar,
@@ -111,7 +137,7 @@ html.dark-theme {
 
 .chart-bar {
   position: absolute;
-  top: calc(var(--line) * var(--line-height));
+  top: calc(var(--name-height) + var(--line) * var(--line-height));
   height: 12px;
   border-radius: 4px;
   cursor: pointer;
@@ -295,7 +321,13 @@ html.dark-theme {
   }
 
   .project-chart {
+    grid-template-columns: 96px minmax(0, 1fr);
     margin-top: 20px;
+  }
+
+  .chart-category {
+    font-size: 0.68rem;
+    line-height: 1.35;
   }
 
   .project-button {
