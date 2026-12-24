@@ -84,6 +84,16 @@ These look like things to tidy up, but each one fixes a real problem.
 - **Input text size.** Keep inputs at 16px or more, or iPhones zoom in.
 - **Arriving at a section.** `navigation.js` waits a moment after the page loads before it scrolls, because Safari does its own scroll to the `#section` first.
 
+## Big design changes: wireframes first
+
+Before a big change to the design, show it as wireframes inside the site, and build it only once the owner has approved it.
+
+1. On a feature branch, make a `wireframes/` folder with one page that loads the site's own styles, header and scripts, and reads its real content. The options then look and behave like the finished site. Leave the site's own files alone.
+2. For each section, show two or three options with buttons to switch between them, and a short note on what each is good at and which one you suggest. Keep notes visibly separate from the design.
+3. Include both themes, a phone view, and working filters, swipes and links, so the owner can try them and not only look.
+4. After each round of feedback, keep what was agreed and offer new options only for what was not.
+5. Once all is approved, write a plan for the build. Delete `wireframes/` before merging, since merging publishes it.
+
 ## Checking a change
 
 There are no automated tests in the repo. Check in a real browser, before and after:
