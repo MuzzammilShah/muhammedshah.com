@@ -2,23 +2,13 @@
    Works on any element with data-start-date="Sep 2023" and, if the job has ended,
    data-end-date="Jul 2024". */
 
-const MONTHS = {
-  Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5,
-  Jul: 6, Aug: 7, Sep: 8, Sept: 8, Oct: 9, Nov: 10, Dec: 11
-};
-
-function parseDate(text) {
-  const [month, year] = text.split(' ');
-  return new Date(parseInt(year), MONTHS[month], 1);
-}
+import { THIS_MONTH, toMonth } from './dates.js';
 
 /** Every job on the page, with its length in months (up to today if it is ongoing) */
 export function getJobs() {
   return [...document.querySelectorAll('[data-start-date]')].map((element) => {
     const { startDate, endDate } = element.dataset;
-    const start = parseDate(startDate);
-    const end = endDate ? parseDate(endDate) : new Date();
-    const months = (end.getFullYear() - start.getFullYear()) * 12 + end.getMonth() - start.getMonth();
+    const months = (endDate ? toMonth(endDate) : THIS_MONTH) - toMonth(startDate);
     return { element, months, isCurrent: !endDate };
   });
 }

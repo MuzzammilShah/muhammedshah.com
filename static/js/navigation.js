@@ -26,11 +26,10 @@ function findMatches(section, words) {
 
   while (textNodes.nextNode()) {
     const node = textNodes.currentNode;
-    if (node.parentElement.closest('button')) continue;
     findWords(node.data, words).forEach(({ start, end }) => ranges.push(createRange(node, start, end)));
   }
 
-  const title = section.querySelector('h3, .skill-label');
+  const title = section.querySelector('.project-name') ?? section.querySelector('h3, .skill-label');
   if (!ranges.length && title) ranges.push(createRange(title, 0, title.childNodes.length));
   return ranges;
 }

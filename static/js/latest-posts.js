@@ -1,6 +1,7 @@
 /* My Space on the homepage: the latest posts, read from the My Space page.
    A new post only has to be added there. */
 
+import { createElement } from './create-element.js';
 import { cleanText, readPage } from './read-page.js';
 
 const HOW_MANY = {
@@ -31,12 +32,8 @@ function getLatestPosts(mySpace) {
 /** The card as it is on My Space, with its category in the corner of the picture */
 function createCard({ card, category }) {
   const copy = document.importNode(card, true);
-  const label = document.createElement('span');
-  label.className = 'blog-post-category';
-  label.textContent = category;
-
   const picture = copy.querySelector('.blog-post-image');
-  picture.append(label);
+  picture.append(createElement('span', 'blog-post-category', category));
   picture.querySelector('img').loading = 'lazy';
   return copy;
 }

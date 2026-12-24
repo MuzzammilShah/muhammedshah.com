@@ -1,121 +1,316 @@
-/* Work projects page. Shared styles are in /static/css/ */
+/* Work projects page. Shared styles are in /static/css/
+
+   Contents: chart, list, mobile. The HTML holds the projects by category. work-projects.js makes
+   the chart and the list from them. */
+
+:root {
+  --chart-bar: #333;
+  --ongoing: #4a7c59; /* the green of the "In-Office" badge */
+  --row-lit: #f4f4f5;
+}
+
+html.dark-theme {
+  --chart-bar: #d0d0d0;
+  --ongoing: #7abf93;
+  --row-lit: #1c1c1e;
+}
+
+/* Hides the projects for the moment before they are in the list */
+@media (scripting: enabled) {
+  #work-projects > h4,
+  #work-projects > .work-projects {
+    visibility: hidden;
+  }
+}
+
+/* ---------- Used in both the chart and the list ---------- */
+
+.logo-container {
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  background-color: #fff;
+  color: #333; /* the first letter of a company without a logo */
+}
+
+.project-name {
+  display: block;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.project-dates {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--color-details);
+}
+
+.project-ongoing {
+  color: var(--ongoing);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ---------- Chart ---------- */
+
+.project-chart {
+  --line-height: 18px;
+  position: relative;
+  margin: 30px 0 44px;
+  padding-top: 28px;
+}
+
+/* A thin line at the start of each year, over the full height */
+.chart-years {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.chart-years span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  padding-left: 7px;
+  border-left: 1px solid color-mix(in srgb, var(--color-border) 60%, transparent);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.chart-group {
+  position: relative;
+  padding: 8px 0 6px;
+}
+
+.chart-category {
+  display: inline-block;
+  margin-left: 1px;
+  padding: 0 6px 0 7px;
+  background-color: var(--color-bg); /* keeps the lines of the years out of the words */
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--color-details);
+}
+
+.chart-bars {
+  position: relative;
+  height: calc(var(--line-count) * var(--line-height));
+  margin-top: 4px;
+}
+
+.chart-bar,
+.chart-bar:active {
+  background: var(--chart-bar);
+}
+
+.chart-bar {
+  position: absolute;
+  top: calc(var(--line) * var(--line-height));
+  height: 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.chart-bar::before { /* a little more room to point at */
+  content: '';
+  position: absolute;
+  inset: -3px -1px;
+}
+
+.chart-bar.is-ongoing {
+  border-radius: 4px 0 0 4px;
+  background: linear-gradient(to right, var(--ongoing) 70%, color-mix(in srgb, var(--ongoing) 35%, var(--color-bg)));
+}
+
+.chart-bar.is-faded {
+  background: color-mix(in srgb, var(--chart-bar) 18%, var(--color-bg));
+}
+
+/* Opens under a bar that the mouse is on */
+.chart-card {
+  position: absolute;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 12px;
+  width: min(360px, 100%);
+  padding: 14px 16px;
+  border: 2px solid var(--color-card-border-hover);
+  border-radius: 12px;
+  background-color: var(--color-card);
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.15s;
+  pointer-events: none;
+}
+
+.chart-card.open {
+  visibility: visible;
+  opacity: 1;
+}
+
+.chart-card .project-name {
+  font-size: 0.9rem;
+}
+
+.chart-card .project-dates {
+  font-size: 0.75rem;
+}
+
+.chart-card p {
+  grid-column: 2;
+  margin-top: 4px;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+/* ---------- List ---------- */
+
+.project-list {
+  margin-bottom: 70px;
+}
+
+.project-list .work-projects,
+.project-list .work-project,
+.project-list .work-project h3 {
+  margin: 0;
+}
+
+.project-year {
+  margin: 26px 0 4px;
+  font-size: 1.15rem;
+}
+
+.project-row {
+  margin: 0 -12px;
+  padding: 0 12px;
+  border-radius: 12px;
+  transition: background-color 0.2s, opacity 0.3s ease, transform 0.3s ease; /* the last two: year-filter.css */
+}
+
+.project-row.is-lit {
+  background-color: var(--row-lit);
+}
+
+.project-button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 10px 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.project-button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+.project-button:hover .project-name {
+  text-decoration: underline;
+}
+
+.project-arrow {
+  flex: none;
+  margin-left: auto;
+  color: var(--color-muted);
+  transition: transform 0.3s ease;
+}
+
+.project-button[aria-expanded="true"] .project-arrow {
+  transform: rotate(180deg);
+}
+
+/* Folds between no height and its own height */
+.project-fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 0.35s ease, visibility 0.35s;
+}
+
+.project-fold.open {
+  grid-template-rows: 1fr;
+  visibility: inherit;
+}
+
+.project-text {
+  overflow: hidden;
+}
+
+.project-text p {
+  padding: 0 30px 14px 50px;
+}
+
+.project-text a {
+  color: inherit;
+}
+
+.project-text a:hover {
+  text-decoration: none;
+}
 
 .external-icon {
   margin: 0 0 0 0.25em;
 }
 
-.work-project {
-  padding-bottom: 15px;
+@media (prefers-reduced-motion: reduce) {
+  .chart-bar,
+  .chart-card,
+  .project-row,
+  .project-fold,
+  .project-arrow {
+    transition: none;
+  }
 }
 
-.work-project h3 {
-  padding-top: 10px;
-}
-
-.work-project p {
-  padding-top: 5px;
-}
-
-.work-project a {
-  text-decoration: underline;
-  color: inherit;
-  transition: all 0.3s ease;
-}
-
-.work-project a:hover {
-  text-decoration: none;
-}
-
-/* ---------- Read more / Read less (added by static/js/work-projects.js) ---------- */
-
-.read-more-button {
-  display: flex;
-  align-items: center;
-  background: none;
-  border: none;
-  color: #666;
-  font-size: 0.85rem;
-  font-weight: bold;
-  cursor: pointer;
-  padding: 5px 0;
-  margin: 5px 0;
-  transition: color 0.3s ease, transform 0.3s ease;
-  will-change: color, transform;
-}
-
-.read-more-button:active {
-  transform: scale(0.97);
-}
-
-.read-more-button:hover {
-  color: #333;
-}
-
-html.dark-theme .read-more-button {
-  color: #999;
-}
-
-html.dark-theme .read-more-button:hover {
-  color: #ccc;
-}
-
-.read-more-button .arrow {
-  margin-left: 5px;
-  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
-  will-change: transform;
-}
-
-.read-more-button .arrow.up {
-  transform: rotate(180deg);
-}
-
-/* Project content that can be expanded/collapsed */
-.project-expandable-content {
-  max-height: 0;
-  overflow: hidden;
-  opacity: 0;
-  transform: translateY(-10px);
-  transition-property: max-height, opacity, transform;
-  transition-duration: 0.9s, 0.6s, 0.6s;
-  transition-timing-function: cubic-bezier(0.33, 1, 0.68, 1);
-  will-change: max-height, opacity, transform;
-  padding-top: 0;
-  margin-top: 0;
-}
-
-.project-expandable-content.expanded {
-  max-height: 3000px; /* Increased to accommodate larger content */
-  opacity: 1;
-  transform: translateY(0);
-  padding-top: 5px;
-  margin-top: 5px;
-  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-}
+/* ---------- Mobile ---------- */
 
 @media (max-width: 768px) {
-  h4 {
-    font-size: 1.2rem;
+  #year-filter-container {
+    justify-content: flex-start;
   }
 
-  .work-projects {
-    margin: 15px 0 50px 0;
+  /* There is room for the options at the right of the first filters, and at the left of the last */
+  .filter:not(:last-child) .year-filter-dropdown {
+    right: auto;
+    left: 0;
   }
 
-  .work-project {
-    margin-bottom: 10px;
-    padding-bottom: 10px;
+  .year-filter-btn {
+    padding: 4px 12px;
   }
 
-  .work-project h3 {
-    padding-top: 8px;
+  .project-chart {
+    margin-top: 20px;
   }
 
-  .work-project p {
-    padding-top: 4px;
+  .project-button {
+    gap: 10px;
   }
 
-  .read-more-button {
-    font-size: 0.8rem;
-    padding: 4px 0;
+  .project-name {
+    font-size: 0.92rem;
+  }
+
+  .project-dates {
+    font-size: 0.74rem;
+  }
+
+  .project-text p {
+    padding: 0 10px 14px 46px;
   }
 }
