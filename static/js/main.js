@@ -9,6 +9,7 @@ import './navigation.js';
 import './work-projects.js';
 import './year-filter.js';
 import './about-swiper.js';
+import './latest-posts.js';
 import './blog-carousel.js';
 import './skills-tabs.js';
 import './durations.js';

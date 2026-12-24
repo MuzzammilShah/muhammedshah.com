@@ -1,6 +1,7 @@
 /* Arriving at a section, from a search result or a link such as /work-projects/#work-projects-9.
    Makes sure the section can be seen, scrolls to it and tints the words that were searched for. */
 
+import { postsShown } from './latest-posts.js';
 import { pageVisible } from './loading-screen.js';
 import { findWords } from './search-index.js';
 import { revealInTab } from './skills-tabs.js';
@@ -86,12 +87,14 @@ export function navigateToSection(address, words) {
 
 const sectionInUrl = () => document.getElementById(window.location.hash.substring(1));
 
-window.addEventListener('load', () => {
+window.addEventListener('load', async () => {
   const words = JSON.parse(sessionStorage.getItem(SEARCHED_WORDS_KEY) ?? '[]');
   sessionStorage.removeItem(SEARCHED_WORDS_KEY);
 
   const section = sectionInUrl();
   if (!section) return;
+
+  await postsShown; // or they would push the section down after arriving at it
 
   // Safari jumps to the section by itself just after "load", so go after that
   requestAnimationFrame(() => setTimeout(() => arriveAt(section, words)));

@@ -4,6 +4,8 @@
      - every post card on My Space
    Matching and ranking are done by MiniSearch (static/js/vendor/minisearch.js). */
 
+import { cleanText, readPage } from './read-page.js';
+
 const pagesToIndex = [
   { page: 'Overview', url: '/' },
   { page: 'My Space', url: '/my-space/' },
@@ -33,8 +35,6 @@ export function findWords(text, words) {
 
 /* ---------- Reading the pages ---------- */
 
-const cleanText = (element) => element?.textContent.replace(/\s+/g, ' ').trim() ?? '';
-
 function readSection(section, { page, url }) {
   const titleElement = section.querySelector('h3, .skill-label');
   const title = cleanText(titleElement);
@@ -62,9 +62,8 @@ function readPostCard(card, { page }) {
   };
 }
 
-async function readPage(pageToIndex) {
-  const response = await fetch(pageToIndex.url);
-  const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
+async function readEntries(pageToIndex) {
+  const doc = await readPage(pageToIndex.url);
 
   return [
     ...[...doc.querySelectorAll('.searchable-section')].map((el) => readSection(el, pageToIndex)),
@@ -96,7 +95,7 @@ const ATTEMPTS = [
 async function buildSearch() {
   const [{ default: MiniSearch }, ...pages] = await Promise.all([
     import('./vendor/minisearch.js'),
-    ...pagesToIndex.map(readPage)
+    ...pagesToIndex.map(readEntries)
   ]);
 
   const index = new MiniSearch({
