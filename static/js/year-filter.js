@@ -118,7 +118,10 @@ function createFilter({ name, values, isOnlyOne, onChange }) {
 
   /* ---------- Opening and closing ---------- */
 
+  let openedAt = 0;
+
   function setOpen(isOpen) {
+    openedAt = window.scrollY;
     dropdown.classList.toggle('open', isOpen);
     button.setAttribute('aria-expanded', isOpen);
   }
@@ -139,8 +142,10 @@ function createFilter({ name, values, isOnlyOne, onChange }) {
     button.focus();
   });
   document.addEventListener('scroll', () => {
-    // With the keyboard, reaching an option further down scrolls the page. Stay open then
-    if (!dropdown.querySelector(':focus-visible')) setOpen(false);
+    // Stay open at the end of a scroll that was still going on, and when the keyboard reaches an
+    // option further down
+    const hasScrolledAway = Math.abs(window.scrollY - openedAt) > 50;
+    if (hasScrolledAway && !dropdown.querySelector(':focus-visible')) setOpen(false);
   }, { passive: true });
 
   /* ---------- Choosing ---------- */

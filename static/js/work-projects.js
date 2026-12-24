@@ -5,6 +5,7 @@
 import { createElement } from './create-element.js';
 import { yearOf } from './dates.js';
 import { readWorkProjects } from './project-details.js';
+import { scrollPageTo } from './smooth-scroll.js';
 import { createChart } from './work-projects-chart.js';
 import { onFilter } from './year-filter.js';
 
@@ -120,9 +121,9 @@ function buildPage(page) {
     createDetails: (project) => [createLogo(project), createSummary(project), createElement('p', '', project.text)],
     onPoint: pointAt,
     onChoose({ section }) {
-      const isCalm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       expandProject(section);
-      section.scrollIntoView({ block: 'center', behavior: isCalm ? 'instant' : 'smooth' });
+      const { top, height } = section.getBoundingClientRect();
+      scrollPageTo(window.scrollY + top - (window.innerHeight - height) / 2); // to the middle of the window
     }
   });
 

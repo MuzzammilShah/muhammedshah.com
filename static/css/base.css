@@ -61,6 +61,12 @@ html:has(.search-modal[open], .sidebar:popover-open) {
   overflow: hidden;
 }
 
+/* Smooth scrolling notices that by the end of this transition, and stops too. In the popup and the
+   sidebar, "data-lenis-prevent" lets them scroll by themselves (static/js/layout.js) */
+html.lenis-autoToggle {
+  transition: overflow 1ms allow-discrete;
+}
+
 /* ---------- Text ---------- */
 
 h2 {

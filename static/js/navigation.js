@@ -6,6 +6,7 @@ import { projectsShown } from './latest-work-projects.js';
 import { pageVisible } from './loading-screen.js';
 import { findWords } from './search-index.js';
 import { revealInTab } from './skills-tabs.js';
+import { scrollPageTo } from './smooth-scroll.js';
 import { expandProject } from './work-projects.js';
 import { revealEntry } from './year-filter.js';
 
@@ -50,7 +51,7 @@ document.addEventListener('animationend', (event) => {
 
 /* ---------- Arriving ---------- */
 
-async function arriveAt(section, words = [], behavior = 'instant') {
+async function arriveAt(section, words = [], { instantly = true } = {}) {
   revealEntry(section);
   revealInTab(section);
   expandProject(section, { instantly: true });
@@ -60,11 +61,13 @@ async function arriveAt(section, words = [], behavior = 'instant') {
   const sectionTop = section.getBoundingClientRect().top;
   const matchTop = matches[0]?.getBoundingClientRect().top ?? sectionTop;
 
-  if (matchTop - sectionTop > window.innerHeight * 0.6) {
-    window.scrollTo({ top: window.scrollY + matchTop - window.innerHeight * 0.3, behavior });
-  } else {
-    section.scrollIntoView({ behavior, block: 'start' });
-  }
+  const isFarDown = matchTop - sectionTop > window.innerHeight * 0.6;
+  const spaceForHeader = parseFloat(getComputedStyle(section).scrollMarginTop);
+
+  scrollPageTo(
+    window.scrollY + (isFarDown ? matchTop - window.innerHeight * 0.3 : sectionTop - spaceForHeader),
+    { instantly }
+  );
 
   await pageVisible;
   tint(section, matches);
@@ -81,8 +84,7 @@ export function navigateToSection(address, words) {
   }
 
   const section = document.getElementById(hash.substring(1));
-  const isCalm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (section) arriveAt(section, words, isCalm ? 'instant' : 'smooth');
+  if (section) arriveAt(section, words, { instantly: false });
 }
 
 const sectionInUrl = () => document.getElementById(window.location.hash.substring(1));

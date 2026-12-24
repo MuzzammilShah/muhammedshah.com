@@ -1,6 +1,7 @@
 /* Entry point: every page loads this one file.
    Each module checks whether its part exists on the page and does nothing if not. */
 
+import './smooth-scroll.js';
 import './theme.js';
 import './sidebar.js';
 import './chat-button.js';
