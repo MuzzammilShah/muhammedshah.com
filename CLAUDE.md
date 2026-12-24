@@ -41,22 +41,34 @@ JavaScript modules in `static/js/`:
 | `search.js` | Search popup: suggestions, results, keyboard, position on phones |
 | `search-index.js` | Which pages search covers, how words match and rank |
 | `navigation.js` | Arriving at a section: reveal it, scroll to it, tint the matched words |
-| `work-projects.js` | "Read more" on work projects |
-| `year-filter.js` | Year filter on the project and certification pages |
+| `smooth-scroll.js` | Smooth scrolling with a mouse or trackpad (Lenis), and `scrollPageTo` for the other modules |
+| `work-projects.js`, `work-projects-chart.js` | The Work Projects page: the list, and the chart above it |
+| `year-filter.js` | Filters on the project and certification pages: Year, and on Work Projects also Company and Category |
+| `latest-posts.js`, `latest-work-projects.js` | The latest posts and work projects on the homepage, read from their own pages |
+| `about-swiper.js` | About Me: the three slides and their tabs |
 | `stats-bar.js`, `durations.js` | Homepage totals, and time worked at each company |
-| `loading-screen.js`, `skills-tabs.js`, `about-swiper.js`, `blog-carousel.js`, `chat-button.js`, `footer.js` | Homepage parts. `blog-carousel.js` also makes the cards on My Space clickable |
+| `loading-screen.js`, `skills-tabs.js`, `blog-carousel.js`, `chat-button.js`, `footer.js` | Homepage parts. `blog-carousel.js` also makes the cards on My Space clickable |
+| `read-page.js`, `project-details.js`, `dates.js`, `create-element.js`, `keep-swipe-inside.js` | Small helpers that the others share |
 
 ## Content other code depends on
 
-Search, the year filter and the homepage totals read the pages themselves, so there is no list of entries to update. They rely on this markup:
+Search, the filters, the chart, and the totals and latest entries on the homepage read the pages themselves, so there is no list of entries to update. They rely on this markup:
 
 - An entry is `<section id="..." class="searchable-section" data-name="...">` with an `h3` title (`.skill-label` for homepage skills). The `id` must be unique on the page and should not change later, because links and search results point to it. `data-name` is the category.
 - The homepage totals count `.work-project`, `.project` and `.certification`, each on its own page. Keep that class on the element inside the section.
-- Project entries need a `<strong>Timeline:</strong>` line. The year filter counts every year in the range, and "Present" or "Since" runs up to this year. On work projects, everything after this line folds under "Read more".
-- In a page with the year filter, each category is an `h4` followed by its list of entries.
+- Project entries need a `<strong>Timeline:</strong>` line. The year filter counts every year in the range, and "Present" or "Since" runs up to this year.
+- A work project is a title, a `Company:` line, a `Timeline:` line such as "Mar 2026 - Present", and one short text, in that order. The chart, the list and the homepage are made from these four and `data-name`. The logo of a new company goes in `COMPANY_LOGOS` in `work-projects.js`.
+- In a page with filters, each category is an `h4` followed by its list of entries. `data-filters` on `#year-filter-container` names the filters. Without it, there is only Year.
 - Jobs use `data-start-date="Sep 2023"` and, once ended, `data-end-date="Jul 2024"`.
-- Posts on My Space are `.blog-post-card` inside `.blog-posts-grid`.
+- Posts on My Space are `.blog-post-card` inside `.blog-posts-grid`, with the category in the `h4` above. The homepage only shows posts with a full date (`01-11-2026`).
+- The homepage shows the latest 3 blog posts and the latest 2 of every other My Space category, 10 cards at most. When a new category is added, ask the owner how many of it to show. With five categories, show the latest 2 of each. The numbers are at the top of `latest-posts.js`.
 - A new page goes in both `menuItems` (`sidebar.js`) and `pagesToIndex` (`search-index.js`).
+
+## Images
+
+- Pictures are WebP, quality 90, at their full pixel size: thumbnails are 1280x720. Do not make them smaller, or they look pixelated on phones. Logos shown at 54px or less are lossless WebP, 540px.
+- Icons for the browser and phone, `static/icons/` and the pictures in `README.md` stay PNG.
+- Pictures below the first screen get `loading="lazy"`. If their box has no fixed height in the CSS, also give them a `width` and `height`, so that nothing jumps when they load.
 
 ## Code style
 
@@ -82,6 +94,10 @@ These look like things to tidy up, but each one fixes a real problem.
 - **Focus outlines.** `base.css` removes them, so anything interactive needs its own `:focus-visible` style. It also clears the background of a pressed `div` or `button`: set it again in `:active` where it should stay.
 - **Layers.** Header 1000, sidebar 1001, search popup and loading screen 1002.
 - **Input text size.** Keep inputs at 16px or more, or iPhones zoom in.
+- **Scrolling the page.** While smooth scrolling is still gliding, it undoes any other scroll. Always use `scrollPageTo` from `smooth-scroll.js`, never `window.scrollTo` or `scrollIntoView` on something in the page.
+- **Smooth scrolling and the page lock.** Lenis only stops behind the search popup and the sidebar because of the `overflow` transition in `base.css`. Anything that scrolls up and down by itself needs `data-lenis-prevent`, and anything that scrolls sideways `data-lenis-prevent-horizontal`.
+- **Swiping sideways.** At either end, a swipe on a trackpad would go back or forward a page, and Safari does not always respect `overscroll-behavior-x`. Use `keepSwipeInside` on everything that scrolls sideways. With a mouse or trackpad, About Me is always as tall as its tallest slide. Otherwise the pointer could end up below a short one, where the swipe is not caught.
+- **Work project rows.** `work-projects.js` turns the sections from the HTML into the rows, instead of making new ones, so that links to their ids keep working.
 - **Arriving at a section.** `navigation.js` waits a moment after the page loads before it scrolls, because Safari does its own scroll to the `#section` first.
 
 ## Big design changes: wireframes first
