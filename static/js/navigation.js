@@ -2,6 +2,7 @@
    Makes sure the section can be seen, scrolls to it and tints the words that were searched for. */
 
 import { postsShown } from './latest-posts.js';
+import { projectsShown } from './latest-work-projects.js';
 import { pageVisible } from './loading-screen.js';
 import { findWords } from './search-index.js';
 import { revealInTab } from './skills-tabs.js';
@@ -93,7 +94,7 @@ window.addEventListener('load', async () => {
   const section = sectionInUrl();
   if (!section) return;
 
-  await postsShown; // or they would push the section down after arriving at it
+  await Promise.all([postsShown, projectsShown]); // or they would push the section down after arriving at it
 
   // Safari jumps to the section by itself just after "load", so go after that
   requestAnimationFrame(() => setTimeout(() => arriveAt(section, words)));
