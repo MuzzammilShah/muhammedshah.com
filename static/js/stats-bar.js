@@ -2,14 +2,13 @@
    Project and certification totals come from counting the entries on their own pages. */
 
 import { getJobs } from './durations.js';
+import { readPage } from './read-page.js';
 
 const COUNT_UP_MS = 1200;
 
 async function countOnPage(url, selector) {
   try {
-    const response = await fetch(url);
-    const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
-    return doc.querySelectorAll(selector).length;
+    return (await readPage(url)).querySelectorAll(selector).length;
   } catch {
     return 0;
   }

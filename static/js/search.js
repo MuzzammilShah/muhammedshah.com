@@ -1,6 +1,7 @@
 /* Search popup: opens with the search icon or Cmd/Ctrl + K, moves with the arrow keys.
    What it searches and how it matches is in search-index.js. */
 
+import { createElement } from './create-element.js';
 import { findWords, loadSearch } from './search-index.js';
 import { navigateToSection } from './navigation.js';
 
@@ -20,15 +21,7 @@ const clearButton = document.getElementById('search-clear-button');
 const status = document.getElementById('search-status');
 const list = document.getElementById('search-results');
 
-/* ---------- Building the list ----------
-   Text always goes in through textContent or append, never as HTML, so nothing needs escaping. */
-
-function createElement(tag, className, text = '') {
-  const element = document.createElement(tag);
-  element.className = className;
-  element.textContent = text;
-  return element;
-}
+/* ---------- Building the list ---------- */
 
 /** Adds the text to an element, with the matching words marked */
 function appendMarked(element, text, words) {

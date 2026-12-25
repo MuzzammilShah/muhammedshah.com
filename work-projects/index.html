@@ -14,8 +14,8 @@
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
 
-    <!-- Google Fonts - Poppins -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Google Fonts - Poppins + Space Grotesk -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
     
     <link rel="stylesheet" href="/static/css/main.css">
     <link rel="stylesheet" href="work-projects.css">
@@ -31,542 +31,188 @@
   <div class="container">
     <section id="work-projects">
         <h2>Work Projects involved in</h2>
-        <div id="year-filter-container"></div>
+        <div id="year-filter-container" data-filters="Year, Company, Category"></div>
+
+        <!-- To add a project, copy a section to the top of its category and give it a new id. The chart,
+             the list, the filters and the homepage follow by themselves.
+             Still being built:              Timeline: Mar 2026 - Present
+             Finished, still maintained:     Timeline: Jan 2026 - Feb 2026, then Maintained: Mar 2026 - Present
+             No longer maintained:           change that Present to the last month, such as Mar 2027 -->
 
         <h4>Team Collaboration</h4>
         <div class="work-projects">
-
           <section id="work-projects-18" class="searchable-section" data-name="Team Collaboration">
             <div class="work-project">
               <h3>Internal Business Workflow Platform</h3>
-              <p><Strong>Company: </Strong> Potentiam Ltd</p>
+              <p><strong>Company: </strong>Potentiam Ltd</p>
               <p><strong>Timeline: </strong>Mar 2026 - Present</p>
-              <p><strong>Work done:</strong>
-              <ul>
-                <li><strong>Platform Architecture & Infrastructure:</strong> Designed and built a full-stack internal business workflow platform using Next.js frontend proxying to a Python Flask REST API, PostgreSQL, and Nginx with SSL. Implemented Microsoft Entra ID (MSAL) OAuth with JWT validation middleware and systemd service management for production and staging environments.</li>
-                <li><strong>Multi-Stage Workflow Engine:</strong> Designed a configurable stage machine for Instruction Documents and Resource Sign Offs, with server-side permission logic (<code>allowed_actions[]</code>) controlling UI rendering. Built stage-aware form editors, draft auto-save, and required-field validation.</li>
-                <li><strong>PDF Generation & Document Handling:</strong> Built a coordinate-based PDF generation pipeline using PyMuPDF for dynamic field overlays and data tables. Integrated external serverless PDF APIs and implemented authenticated document serving endpoints.</li>
-                <li><strong>Finance Calculator & Location Logic:</strong> Designed a server-side finance calculator proxy across four country-specific APIs to keep salary markup values secure. Implemented location-aware form schemas, currency formatting, and CTC-in-words conversion.</li>
-                <li><strong>External CRM Integrations:</strong> Built server-side proxy routes for two external CRM systems to handle company-deal and candidate selection panels, ensuring API credentials remain hidden from the browser.</li>
-                <li><strong>DocuSign Sequential Signing:</strong> Coordinated payload contracts and webhook architecture for multi-recipient sequential signing. Implemented Flask lifecycle endpoints to advance workflow stages and added idempotency guards against webhook replays.</li>
-                <li><strong>n8n Automation Integration:</strong> Designed the Flask–n8n webhook contract with shared-secret authentication and a notification system for surfacing automation failures via a dismissible error banner.</li>
-                <li><strong>Role-Based Dashboard & CEO View:</strong> Implemented a five-tab role-aware dashboard (My Tasks, Approvals, Waiting, Overdue, Completed) and a dedicated CEO observer view with a signature prompt banner.</li>
-                <li><strong>E2E Integration Test Bed:</strong> Built a comprehensive backend test bed with an isolated database schema and Mockoon CLI mock server. Developed 55 tests covering all lifecycle paths, role enforcement, and PDF generation with multi-layer production safety guards.</li>
-              </ul>
-              </p>
-              <p><strong>Challenges faced & how they were overcome:</strong>
-              <ul>
-                <li><strong>DocuSign webhook replays</strong> → Added idempotency guards and decoupled signed PDF storage from stage-advance logic.</li>
-                <li><strong>Missing font glyphs in PDF</strong> → Replaced problematic currency glyphs with plain-text ASCII prefixes accepted by the API.</li>
-                <li><strong>Markup value leakage</strong> → Moved all calculator requests through a server-side proxy so the frontend only receives formatted output.</li>
-                <li><strong>CRM search inaccuracies</strong> → Fixed field-key mismatches in candidate status filters and updated company search to partial-text matching.</li>
-                <li><strong>Blank review fields on approval</strong> → Implemented a pre-approve callback on the editor component to guarantee persistence before action execution.</li>
-                <li><strong>Unsafe E2E tests on production DB</strong> → Rebuilt infrastructure with a dedicated schema, isolated DB user, and Mockoon for all outbound calls.</li>
-                <li><strong>Session state corruption in tests</strong> → Added explicit SQLAlchemy rollbacks before session removal in the teardown fixture.</li>
-              </ul>
-              </p>
-              <p><strong>Skills & Technology:</strong>
-              <ul>
-                <li><strong>Languages & Frameworks</strong> – Python, Flask (SQLAlchemy, Marshmallow), JavaScript/JSX, Next.js (App Router), React, Tailwind CSS, shadcn/ui.</li>
-                <li><strong>PDF & Documents</strong> – PyMuPDF, Jinja2, serverless PDF APIs.</li>
-                <li><strong>Database & Auth</strong> – PostgreSQL, SQLAlchemy 2.0, Microsoft Entra ID, MSAL Browser, PyJWT, shared-secret auth.</li>
-                <li><strong>Integrations</strong> – DocuSign Connect (HMAC webhooks), CRM REST APIs, SharePoint (Microsoft Graph), n8n.</li>
-                <li><strong>Frontend & Testing</strong> – TanStack Query, Axios, pytest, Mockoon CLI, isolated PostgreSQL schema.</li>
-                <li><strong>DevOps</strong> – Gunicorn, Node.js, Nginx, Certbot SSL, systemd, structlog.</li>
-              </ul>
-              </p>
+              <p>Moves internal documents from first draft through approval to final signature in one place. Everyone sees what is waiting on them, and what is overdue.</p>
             </div>
           </section>
 
           <section id="work-projects-17" class="searchable-section" data-name="Team Collaboration">
             <div class="work-project">
               <h3>Recruitment Analytics Dashboard</h3>
-              <p><Strong>Company: </Strong> Potentiam Ltd</p>
+              <p><strong>Company: </strong>Potentiam Ltd</p>
               <p><strong>Timeline: </strong>Mar 2026 - Apr 2026</p>
-              <p><strong>Work done:</strong>
-              <ul>
-                <li>Built and evolved an internal recruitment analytics dashboard, integrating live CRM data, AI agents, and financial forecasting into a single web platform.</li>
-                <li><strong>Core Application & Authentication:</strong> Developed the full Flask application from prototype to production, adding Microsoft Entra ID (Azure AD) OAuth 2.0 via MSAL, session-based access control, and a rotating file logger for authenticated user actions.</li>
-                <li><strong>Global Overview & Forecast Engine:</strong> Designed a complex reporting module computing per-country aggregates (Open Roles, Original Forecast, Actual Placements).</li>
-                <!-- <li><strong>Candidate Tracker & Forecast Waterfall:</strong> Built a multi-view tracker (internal, tokenized public, CEO aggregate, and API) with a forecast waterfall engine resolving expected close dates via a ranked fallback chain.</li>
-                <li><strong>Background Stage Poller & Stage History:</strong> Implemented a background daemon thread to query RecruitCRM API for stage changes, maintaining a local history table to compute time-to-hire (TTH) metrics.</li>
-                <li><strong>Analytics Suite:</strong> Developed a full analytics API for client health scoring, fill-velocity tracking, effort mapping, delay radar, source quality analysis, and bottleneck detection.</li>
-                <li><strong>Admin & Benchmarking:</strong> Created an admin page for CSV upload of stage TTH benchmarks, comparing live durations against benchmarks to compute variance.</li> -->
-                <li><strong>Dashboard UI & Report Improvements:</strong> Refactored templates for improved output, added an Edit Mode for reports, and implemented <code>sendReportEmail()</code> using Microsoft Graph API with canvas-to-Base64 conversion.</li>
-                <li><strong>Hireflix Integration:</strong> Integrated Hireflix via GraphQL proxy and webhooks, implementing pipeline stage label normalization to align with CRM stages.</li>
-                <li><strong>Automated Deployment:</strong> Designed a two-workflow CI/CD pipeline using GitHub Actions (hosted runner for CI/Linting/Security and self-hosted runner for production deployment via a safety-guaranteed Bash script).</li>
-                <li><strong>Security Hardening:</strong> Configured a pre-commit hook chain (Gitleaks, Semgrep, Ruff, pip-audit) and Nginx rules to block direct access to sensitive files.</li>
-                <!-- <li><strong>Debug & Operations:</strong> Built authenticated endpoints for cache inspection, forecast health checks, and force-syncing CRM custom fields.</li> -->
-              </ul>
-              </p>
-              <p><strong>Challenges faced & how they were overcome:</strong>
-              <ul>
-                <!-- <li><strong>Sparse CRM forecast views</strong> → Added a vcr-guard bypass to ensure Closed roles with valid forecast dates are included.</li>
-                <li><strong>CRM-to-DB sync lag</strong> → Built a force-sync debug endpoint to push updated custom fields on demand.</li>
-                <li><strong>Spelling inconsistencies (Cancelled/Canceled)</strong> → Codified SQL status filters to include both variations.</li>
-                <li><strong>Incorrect "On Hold" counts</strong> → Implemented a post-query exclusion step to strip On Hold pairs from Open Roles results.</li> -->
-                <li><strong>Unreliable PDF/Email rendering of Chart.js</strong> → Used client-side DOM cloning and canvas-to-Base64 conversion with table-based HTML layouts.</li>
-                <li><strong>CI tests without DB access</strong> → Stubbed environment variables and implemented a DB-pool assertion guard.</li>
-              </ul>
-              </p>
-              <p><strong>Skills & Technology:</strong>
-              <ul>
-                <li><strong>Languages & Data</strong> – Python 3.12, SQL (PostgreSQL, SQLite), Bash, Jinja2, HTML/CSS (Tailwind).</li>
-                <li><strong>Web & Auth</strong> – Flask, MSAL (Microsoft Entra ID), Microsoft Graph API, psycopg2 ThreadedConnectionPool, TTL cache.</li>
-                <li><strong>Integrations</strong> – RecruitCRM REST API, Hireflix GraphQL API, n8n.</li>
-                <li><strong>Database Design</strong> – Two-schema PostgreSQL architecture (raw mirror + analytical portal), custom views for status normalization and stage rank scoring.</li>
-                <li><strong>DevOps & CI/CD</strong> – GitHub Actions, Gunicorn, Nginx, systemd, <code>uv</code> package manager.</li>
-                <li><strong>Code Quality & Security</strong> – Ruff, Bandit, Gitleaks, Semgrep, pip-audit, pytest.</li>
-              </ul>
-              </p>
+              <p>Shows how hiring is going across countries: open roles, forecasts and actual placements, and where candidates are getting stuck.</p>
             </div>
           </section>
 
           <section id="work-projects-16" class="searchable-section" data-name="Team Collaboration">
             <div class="work-project">
               <h3>Intelligence Mapping Agent</h3>
-              <p><Strong>Company: </Strong> Potentiam Ltd</p>
+              <p><strong>Company: </strong>Potentiam Ltd</p>
               <p><strong>Timeline: </strong>Jan 2026 - Feb 2026</p>
-              <p><strong>Work done:</strong>
-              <ul>
-                <li>Built a two‑stage embedding pipeline: internal catalog generation from JSON sources and per‑session market embeddings with persistence for replay and recovery.</li>
-                <li>Implemented multi‑format Excel ingestion with provider‑specific parsing, standard column mapping, and auto‑detection via header patterns and content analysis.</li>
-                <li>Designed semantic matching using cosine similarity with LLM reranking for low‑confidence matches, producing mapping outputs with confidence scores and reasoning.</li>
-                <li>Added persistent session embeddings and resume flow to continue matching after failures without re‑embedding.</li>
-                <li>Built a Flask web workflow with SSE progress streaming, background processing threads, and secure download routes.</li>
-                <li>Integrated Microsoft OAuth 2.0 (MSAL) for authentication with session‑based access control on processing routes.</li>
-                <li>Implemented structured logging with rotation and batch‑to‑single fallback embedding strategy for API resilience.</li>
-              </ul>
-              </p>
-              <p><strong>Challenges faced & how they were overcome:</strong>
-              <ul>
-                <li><strong>Inconsistent market file formats</strong> → Column auto‑detection using header patterns and content analysis.</li>
-                <li><strong>API batch failures</strong> → Per‑item fallback embedding with NaN‑safe guards for missing descriptions.</li>
-                <li><strong>Long run times with failure risk</strong> → Persistent session embeddings and resume script to avoid rework.</li>
-              </ul>
-              </p>
-              <p><strong>Skills & Technology:</strong>
-              <ul>
-                <li><strong>Languages & Data</strong> – Python, pandas, NumPy, SciPy (cosine distance).</li>
-                <li><strong>Embeddings & LLMs</strong> – Google Gemini (<code>text-embedding-004</code>), rerank prompts.</li>
-                <li><strong>Web & Auth</strong> – Flask (SSE streaming, background threads), MSAL (Microsoft OAuth).</li>
-                <li><strong>DevOps</strong> – Gunicorn, Nginx reverse proxy, systemd, SSL, structured logging with rotation.</li>
-              </ul>
-              </p>
+              <p>Matches an internal catalogue to market data from different providers by meaning instead of exact words, and says how sure it is about each match.</p>
             </div>
           </section>
 
           <section id="work-projects-15" class="searchable-section" data-name="Team Collaboration">
             <div class="work-project">
               <h3>Org Chart Editor</h3>
-              <p><Strong>Company: </Strong> Potentiam Ltd</p>
+              <p><strong>Company: </strong>Potentiam Ltd</p>
               <p><strong>Timeline: </strong>Nov 2025 - Dec 2025</p>
-              <p><strong>Work done:</strong>
-              <ul>
-                <li>Built a two‑tier system with Vite + React frontend and FastAPI backend, implementing a three‑step workflow: LinkedIn scrape, Excel/CSV enrichment, and org chart editing with export. Built as an upgrade to it's <a href="/work-projects/#work-projects-5" target="_self">previous version</a>.</li>
-                <li>Implemented LinkedIn scraping via Playwright automation with human‑like pacing, multi‑selector fallback, and auto‑deleted temporary XLSX exports.</li>
-                <li>Developed an LLM‑powered Excel formatter pipeline (Gemini with Ollama fallback) for title refinement, department mapping, reporting role inference, and leadership flagging with batch requests and in‑memory caching.</li>
-                <li>Created client‑side transformation to convert spreadsheet rows into <code>d3-org-chart</code> graph models with leader detection, department node creation, and fuzzy manager matching.</li>
-                <li>Built an interactive org chart editor with click‑to‑edit properties, cycle‑safe "Reports to" dropdowns, node addition/deletion controls, and inline data modification.</li>
-                <li>Added presentation export tooling: PNG export with aspect ratio cropping, SmartArt outline clipboard copy, and auto‑generated PPTX outlines.</li>
-                <li>Integrated Microsoft Azure AD (MSAL) authentication with guarded routes and implemented CORS, <code>.env</code> blocking, and temp file lifecycle management.</li>
-              </ul>
-              </p>
-              <p><strong>Challenges faced & how they were addressed:</strong>
-              <ul>
-                <li><strong>Unreliable LLM JSON responses</strong> → JSON parser that strips markdown fences with safe fallback and Gemini‑to‑Ollama failover.</li>
-                <li><strong>Ambiguous reporting lines</strong> → Fuzzy title matching with second‑pass LLM disambiguation for manager resolution.</li>
-                <li><strong>Brittle LinkedIn scraping</strong> → Multiple XPath selectors, human‑like delays, retry logic, and optional headless mode.</li>
-                <li><strong>Large chart editability</strong> → Grouped non‑leadership roles with PNG and SmartArt export paths.</li>
-              </ul>
-              </p>
-              <p><strong>Skills & Technology:</strong>
-              <ul>
-                <li><strong>Frontend</strong> – React 19, Vite, React Router, d3-org-chart, MSAL (Azure AD).</li>
-                <li><strong>Backend</strong> – FastAPI, Pydantic, Uvicorn, Pandas, openpyxl.</li>
-                <li><strong>Automation & LLM</strong> – Playwright (Chromium), Gemini API, Ollama fallback, batch caching.</li>
-                <li><strong>Export & DevOps</strong> – PNG export, pptxgenjs, CORS, file‑based logging, temp file management.</li>
-              </ul>
-              </p>
+              <p>Turns a spreadsheet of people into an org chart that can be edited on screen and dropped straight into a presentation. An upgrade to the earlier generator.</p>
             </div>
           </section>
-
-          <!-- <section id="work-projects-15" class="searchable-section" data-name="Team Collaboration">
-            <div class="work-project">
-              <h3>Intelligence Application</h3>
-              <p><Strong>Company: </Strong> Potentiam Ltd</p>
-              <p><strong>Timeline: </strong>Sept 2025 - Present</p>
-              <p><strong>Work done: </strong>Collaborating with an external contract development team to design and integrate intelligence features into an <a href="/work-projects/#work-projects-3-a" target="_self">internal web application</a>.</p>
-              <p><strong>Skills & Technology: </strong> PowerBI | Data Preprocessing | Data Analysis</p>
-            </div>
-          </section> -->
-
         </div>
 
         <h4>Individual Contribution</h4>
         <div class="work-projects">
-
-          <section id="projects-data-pipeline">
           <section id="work-projects-14" class="searchable-section" data-name="Individual Contribution">
             <div class="work-project">
               <h3>Automated Data Pipeline IV (RecruitCRM)</h3>
-              <p><Strong>Company: </Strong> Potentiam Ltd</p>
+              <p><strong>Company: </strong>Potentiam Ltd</p>
               <p><strong>Timeline: </strong>Jan 2026 - Feb 2026</p>
-              <p><strong>Work done:</strong>
-              <ul>
-                <li>Built a modular Python ETL pipeline with separated layers for configuration, API access, transformation, database operations, and orchestration to extract RecruitCRM data into PostgreSQL.</li>
-                <li>Created a resilient API client with header‑based rate limiting, retry logic, pagination support, and content‑type validation for non‑JSON responses.</li>
-                <li>Designed a <code>DataTransformer</code> layer that flattens nested JSON, normalizes column names, infers types dynamically, and adds extraction metadata columns.</li>
-                <li>Built a dynamic schema evolution system with automatic column addition, batch upserts with deduplication, and connection pooling.</li>
-                <li>Added derived dimension tables (<code>dim_jobs_pipeline_stages</code>, <code>dim_hiring_pipeline_stages</code>, <code>candidate_job_hiring_stages</code>) for hiring analytics.</li>
-                <li>Implemented incremental streaming extraction with ETL state tables, candidate selection logic, and chunked processing for memory efficiency.</li>
-                <li>Added CLI flags for targeted "hiring stages only" runs and detailed logging with rotation and error‑only logs.</li>
-              </ul>
-              </p>
-              <p><strong>Challenges faced & how they were overcome:</strong>
-              <ul>
-                <li><strong>Non‑JSON API responses</strong> → Content‑type checks with graceful error handling.</li>
-                <li><strong>Schema inconsistencies</strong> → Flexible parsing logic for varying field names (<code>status_id</code>, <code>data</code>, <code>stages</code>).</li>
-                <li><strong>Upsert collisions</strong> → In‑memory deduplication by primary key before batch inserts.</li>
-                <li><strong>Dimension key mismatch</strong> → Schema aligned with synthetic keys for reliable joining.</li>
-              </ul>
-              </p>
-              <p><strong>Skills & Technology:</strong>
-              <ul>
-                <li><strong>Languages & Data</strong> – Python, SQL, PostgreSQL (dynamic schema evolution, connection pooling, upsert logic).</li>
-                <li><strong>APIs & ETL</strong> – RecruitCRM REST API (pagination, rate limiting), streaming ingestion, incremental sync.</li>
-                <li><strong>Data Modeling</strong> – Fact/dimension modeling, synthetic key design, derived datasets.</li>
-                <li><strong>DevOps</strong> – Shell runner, env‑based config, virtualenv, structured logging with rotation.</li>
-              </ul>
-              </p>
+              <p><strong>Maintained: </strong>Mar 2026 - Present</p>
+              <p>Keeps recruitment data flowing from the hiring system into the company's own database, ready for hiring reports.</p>
             </div>
           </section>
 
           <section id="work-projects-12" class="searchable-section" data-name="Individual Contribution">
             <div class="work-project">
               <h3>Automated Data Pipeline III (Docusign)</h3>
-              <p><strong>Company: </strong> Potentiam Ltd</p>
+              <p><strong>Company: </strong>Potentiam Ltd</p>
               <p><strong>Timeline: </strong>July 2025 - Aug 2025</p>
-              <p><strong>Work done:</strong>
-                <ul>
-                  <li>Created a Docusign Developer account and configured the application to securely authenticate using JWT-based OAuth 2.0, following Docusign’s latest REST API guidelines.</li>
-                  <li>Successfully completed 20 required API test calls in the sandbox environment to enable production access.</li>
-                  <li>Established a secure integration between Python scripts and the production Docusign API to extract envelope data (digitally signed employee contracts).</li>
-                  <li>Automated the secure download and local storage of all envelopes, eliminating the need for manual downloads and significantly reducing operational overhead.</li>
-                </ul>
-              </p>
-              <p><strong>Skills & Technology:</strong>
-                <ul>
-                  <li><strong>Languages</strong> – Python.</li>
-                  <li><strong>APIs</strong> – Docusign API.</li>
-                  <li><strong>Workflow Orchestration</strong> – Scripted data extraction, auto-download, storage, error handling, logging, alerting.</li>
-                  <li><strong>DevOps & Scheduling</strong> – Ubuntu server, Cron jobs.</li>
-                  <li><strong>Security Considerations</strong> – Used Docusign’s recommended JWT OAuth 2.0 flow for secure token-based authentication.</li>
-                </ul>
-              </p>
+              <p>Collects digitally signed employee contracts and stores them securely, so that nobody has to download them by hand.</p>
             </div>
           </section>
 
           <section id="work-projects-11" class="searchable-section" data-name="Individual Contribution">
             <div class="work-project">
               <h3>Automated ELT Data Pipeline II (Beauhurst to HubSpot CRM)</h3>
-              <p><Strong>Company: </Strong> Potentiam Ltd</p>
+              <p><strong>Company: </strong>Potentiam Ltd</p>
               <p><strong>Timeline: </strong>June 2025 - July 2025</p>
-              <p><strong>Work done:</strong>
-              <ul>
-                <li>Built a Python-driven ELT pipeline to extract companies and contacts data from Beauhurst API, storing raw and transformed data with advanced filtering, staging, and audit capabilities in PostgreSQL which is then updated into HubSpot CRM in near real-time.</li>
-                <li>Applied complex custom filtering logic to identify and select only the most relevant records for HubSpot updates, handling edge cases and exceptions in business rules.</li>
-                <li>Used the HubSpot API to programmatically create or update CRM records with high accuracy.</li>
-                <li>Implemented end-to-end workflow logging, error handling, and alerting to ensure data integrity and traceability.</li>
-                <li>Designed staging tables separate from audit tables, following best practices for data integration—allowing safe, repeatable syncs and full change auditability.</li>
-                <li>Delivered timely, accurate CRM updates, saving the company time and cost by automating manual processes and improving data reliability.</li>
-              </ul>
-              </p>
-              <p><strong>Skills & Technology:</strong>
-              <ul>
-                <li><strong>Languages</strong> – Python, SQL.</li>
-                <li><strong>Datastore</strong> – PostgreSQL (schema design, indexing, query optimization, staging/audit table design).</li>
-                <li><strong>APIs</strong> – Beauhurst API, HubSpot API.</li>
-                <li><strong>Workflow Orchestration</strong> – Scripted ETL orchestration, error handling, logging, alerting.</li>
-                <li><strong>DevOps & Scheduling</strong> – Ubuntu server, Cron jobs.</li>
-              </ul>
-              </p>
+              <p>Picks out the companies and contacts that matter and keeps the sales CRM up to date with them, replacing manual work.</p>
             </div>
           </section>
 
           <section id="work-projects-10" class="searchable-section" data-name="Individual Contribution">
             <div class="work-project">
               <h3>Automated ETL Data Pipeline I (HubSpot CRM to PostgreSQL & Power BI)</h3>
-              <p><Strong>Company: </Strong> Potentiam Ltd</p>
+              <p><strong>Company: </strong>Potentiam Ltd</p>
               <p><strong>Timeline: </strong>May 2025 - June 2025</p>
-              <p><strong>Work done:</strong>
-              <ul>
-                <li>Migrated the company’s HubSpot CRM reporting workflow from legacy SQL Server to PostgreSQL, significantly reducing infrastructure costs and improving refresh accuracy for sales analytics.</li>
-                <li>Engineered a robust Python-based ETL pipeline to extract data from HubSpot’s REST API, performing all cleaning, transformations, and loading into a Windows-hosted PostgreSQL instance.</li>
-                <li>Designed normalized PostgreSQL schemas for analytics-ready data, with efficient indexing and query optimization.</li>
-                <li>Automated incremental data loads and refreshes via cron jobs on Ubuntu, enabling Power BI dashboards to deliver near real-time insights.</li>
-                <li>Streamlined credential management and error logging for reliable unattended execution.</li>
-                <li>This enabled more frequent and accurate sales reporting, increasing value for the commercial team and reducing dependence on third-party services.</li>
-              </ul>
-              </p>
-              <p><strong>Skills & Technology:</strong>
-              <ul>
-                <li><strong>Languages</strong> – Python, SQL.</li>
-                <li><strong>Datastore</strong> – PostgreSQL (schema design, indexing, query optimization).</li>
-                <li><strong>APIs</strong> – HubSpot API.</li>
-                <li><strong>DevOps & Scheduling</strong> – Ubuntu server, Cron jobs, secure credential management.</li>
-                <li><strong>BI & Reporting</strong> – Power BI (data modeling).</li>
-                <li><strong>Workflow Orchestration</strong> – Scripted ETL orchestration, error handling, logging, alerting.</li>
-              </ul>
-              </p>
+              <p><strong>Maintained: </strong>Jul 2025 - Present</p>
+              <p>Moved sales reporting to a cheaper and more reliable setup, with dashboards that refresh in near real time.</p>
             </div>
           </section>
-          </section>
-          
+
           <section id="work-projects-9" class="searchable-section" data-name="Individual Contribution">
             <div class="work-project">
               <h3>Private Enterprise GPT</h3>
-              <p><Strong>Company: </Strong> Potentiam Ltd</p>
+              <p><strong>Company: </strong>Potentiam Ltd</p>
               <p><strong>Timeline: </strong>Jan 2025 - Feb 2025</p>
-              <p><strong>Work done:</strong>
-              <ul>
-                <li>Designed, configured, and deployed an in-house Private GPT system using an open source GitHub repository.</li>
-                <li>Hosted on an Ubuntu Linux server, secured with Nginx reverse proxy and SSL certification, and mapped to a custom domain.</li>
-                <li>Migrated user authentication system to OAuth with Microsoft Authenticator, restricting access to employees under the company domain.</li>
-                <li>Ensured resilience and automation by converting the application's backend into a system service, incorporating log rotation, cron jobs, and auto-restart mechanisms.</li>
-                <li>Converted the hardware setup containing GPU into a remotely accessible server via VNC, allowing seamless monitoring and usage by the entire company.</li>
-                <li>This deployment enabled the organization to replace external AI tools like ChatGPT and DeepSeek, ensuring data privacy by keeping all interactions in-house.</li>
-              </ul>
-              </p>
-              <p><strong>Skills & Technology:</strong>
-              <ul>
-                <li><strong>Open Source Integration</strong> – Customizing an open source AI model to fit organizational needs.</li>
-                <li><strong>OAuth Integration</strong> - Implemented Microsoft Authenticator-based login to allow only company domain users to access the platform.</li>
-                <li><strong>DevOps & MLOps</strong> – Reverse proxy setup, SSL certification, domain mapping, service automation.</li>
-                <li><strong>Database Management</strong> – SQLite configuration and data handling.</li>
-                <li><strong>Hosting & Deployment</strong> – CI/CD principles, running application as a service, auto-restart & monitoring.</li>
-                <li><strong>Linux Server Administration (Ubuntu)</strong> – System configuration for remote administration and usage.</li>
-              </ul>
-              </p>
+              <p>A private alternative to ChatGPT for the whole company, hosted in-house so that every conversation stays there. Employees sign in with their Microsoft account.</p>
             </div>
           </section>
 
           <section id="work-projects-8" class="searchable-section" data-name="Individual Contribution">
             <div class="work-project">
               <h3>AI Search</h3>
-              <p><Strong>Company: </Strong> Potentiam Ltd</p>
+              <p><strong>Company: </strong>Potentiam Ltd</p>
               <p><strong>Timeline: </strong>Dec 2024 - Jan 2025</p>
-              <p><strong>Work done:</strong>
-              <ul>
-                <li>Developed an AI Search widget for the organisation's internal tool to provide smart and quick access to the employee salary data, market salary data, job specs, and skills matrices.</li>
-                <li>Enhanced the traditional search bar by integrating an “Ask AI” feature that processes user queries and provides accurate results with source links, cutting user navigation time by 50%.</li>
-                <li>Designed and implemented a RAG (Retrieval-Augmented Generation) system, incorporating:</li>
-                <ul>
-                  <li>FAISS for embedding storage and similarity search.</li>
-                  <li>LangChain to orchestrate document retrieval, query formatting, and response generation using the LLM.</li>
-                  <li>Optimized embedding algorithms and document-based metadata storage, improving accuracy from 75% to 90% and reducing hallucinations.</li>
-                </ul>
-                <li>Introduced caching with SQLite to handle repeated queries efficiently, minimizing redundant computation.</li>
-                <li>Implemented structured HTML response validation to ensure consistent and interactive UI experience.</li>
-                <li>Deployed the production system via IIS, by bundling it into a JavaScript widget for seamless integration into the company’s website.</li>
-              </ul>
-              </p>
-              <p><strong>Skills & Technology:</strong>
-              <ul>
-                <li><strong>Frontend Development</strong> - React.js, TailwindCSS</li>
-                <li><strong>Backend Development</strong> - Flask (Python), MongoDB (user conversations), SQLite (cache)</li>
-                <li><strong>RAG Architecture</strong> -
-                <ul>
-                  <li>Embedding and similarity search: FAISS, PCA for dimensionality reduction</li>
-                  <li>LLM: Ollama server with Llama3.x models</li>
-                  <li>LangChain for end-to-end pipeline integration</li>
-                  <li>Prompt templates and validation with Pydantic and BeautifulSoup</li>
-                </ul>
-                </li>
-                <li><strong>Deployment</strong> - IIS server hosting with optimized domain and site configuration</li>
-                <li><strong>Problem Solving</strong> -</li>
-                <ul>
-                  <li>Enhanced embedding accuracy and response speed.</li>
-                  <li>Reduced hallucinations with document-based metadata storage.</li>
-                  <li>User-centric improvements validated by a 90% satisfaction rate and 50% time savings.</li>
-                </ul>
-              </ul>
-              </p>
+              <p>An “Ask AI” search inside the company’s internal tool. Employees ask a question in plain words and get an answer with links to where it came from.</p>
             </div>
           </section>
 
           <section id="work-projects-7" class="searchable-section" data-name="Individual Contribution">
             <div class="work-project">
               <h3>Intelligence Framework</h3>
-              <p><Strong>Company: </Strong> Potentiam Ltd</p>
+              <p><strong>Company: </strong>Potentiam Ltd</p>
               <p><strong>Timeline: </strong>Sept 2024 - Dec 2024</p>
-              <p><strong>Work done: </strong>
-              <ul>
-                <li>Designed and developed an "All-in-One Intelligence Framework" to assist Talent Acquisition and HR teams with candidate evaluation, job specification creation, and data management.</li>
-                <li>Features Developed: </li>
-                <ul>
-                  <li>Resume Reviewer: Analyzed candidate resumes against job descriptions, providing strengths, weaknesses, and training suggestions. Results were downloadable and processed for up to 10 candidates simultaneously within 10 seconds.</li>
-                  <li>General Chatbot: Built an LLM-powered chatbot with a dynamic UI for safe, secure company use. Features included conversational history, responsive design, and well-formatted chat messages.</li>
-                  <li>Job Spec and Skills Matrix Generator: Created job specifications and skills matrices from job titles, trained strictly on internal company data, with outputs downloadable as Word documents.</li>
-                  <li>Resume Formatter: Transformed pasted resume content into client-specific templates, ensuring formatting consistency without altering content. Each resume was stored in conversational history for easy reference.</li>
-                  <li>Job Title Comparison: Enabled role comparison with drop-down menus, generating detailed analyses based on internal databases without internet-based data.</li>
-                </ul>
-                <li>Boosted the TA team's efficiency by reducing candidate screening time from hours to seconds and reducing the HR team's workload by enabling instant internal data generation.</li>
-              </ul>
-              </p>
-              <p><strong>Skills & Technology: </strong>
-              <ul>
-                <li><strong>Frontend Development</strong> - React.js, JavaScript, HTML, CSS</li>
-                <li><strong>Backend Development</strong> - Flask (Python), MongoDB (storing user conversations)</li>
-                <li><strong>AI Architecture</strong> -</li>
-                <ul>
-                  <li>LLMs: Ollama server for local LLM hosting and processing</li>
-                  <li>LangChain: For context handling, prompt templates, and conversational workflows</li>
-                </ul>
-                <li><strong>Problem Solving</strong> -</li>
-                <ul>
-                  <li>Delivered fast (2-3 seconds) and accurate conversational AI responses.</li>
-                  <li>Streamlined manual HR processes, significantly improving efficiency and reducing human errors.</li>
-                  <li>Designed user-friendly and responsive UIs for seamless interaction and data download.</li>
-                </ul>
-              </ul>
-              </p>
+              <p>One place for the HR and Talent Acquisition teams to review resumes, write job specs and compare roles with AI. Screening went from hours to seconds.</p>
             </div>
           </section>
 
           <section id="work-projects-6" class="searchable-section" data-name="Individual Contribution">
             <div class="work-project">
               <h3>Chatbot Development</h3>
-              <p><Strong>Company: </Strong> Potentiam Ltd</p>
+              <p><strong>Company: </strong>Potentiam Ltd</p>
               <p><strong>Timeline: </strong>Jan 2024 - Sept 2024</p>
-            <p><strong>Work done:</strong>
-            <ul>
-              <li>Spearheaded the development of an intelligent chatbot for Potentiam Ltd as a widget, leveraging an in-house trained Small Language Model (SLM) with internal company data.</li>
-              <li>Redesigned and developed a fully customized UI, integrating key functionalities:</li>
-              <ul>
-                <li>File Downloads: Generating and downloading formatted Word and PDF outputs.</li>
-                <li>Speech-to-Text (STT): Allowing voice-based interaction.</li>
-                <li>Conversational Features: Enhanced handling of interruptions and context switching for smoother user interactions.</li>
-              </ul>
-              <li>Developed custom actions (python functions) for data preparation, database setup, and Rasa integration for efficient data retrieval.</li>
-              <!-- <li>Overcame significant technical challenges:</li>
-              <ul>
-                <li>Installation Issues: Resolved package version conflicts through custom debugging and testing multiple environments.</li>
-                <li>UI Limitations: Replaced default Rasa UI with an alternative Flask-based solution, implementing missing functionalities and extending JavaScript features.</li>
-              </ul> -->
-              <li>Enhanced chatbot intelligence by integrating LLMs (Ollama) for fallback responses when queries exceeded SLM's knowledge base, ensuring continuous and relevant interactions.</li>
-              <li>Demonstrated expertise in Natural Language Processing (NLP), Natural Language Understanding (NLU) through Entity and Intent recognition, and LLM tooling through the project's architecture.</li>
-              <li>Migrated the chatbot from Rasa Open Source to Rasa Pro CALM, enabling advanced conversational AI with fallback handling and seamless context-switching.</li>
-            </ul>
-            </p>
-            <p><strong>Skills & Technology:</strong>
-            <ul>
-              <li><strong>Full Stack Development</strong> -</li>
-              <ul>
-                <li>Frontend: HTML, CSS, JavaScript (Open source widget, later migrated to in-house UI developed using React.js)</li>
-                <li>Backend: Flask (API calls), MongoDB (knowledge base)</li>
-              </ul>
-              <li><strong>AI Architecture</strong> -</li>
-              <ul>
-                <li>Rasa: Migrated from Open Source to Rasa Pro CALM</li>
-                <li>LLM Tooling: Integrated LLMs (Ollama) for fallback scenarios</li>
-              </ul>
-              <li><strong>Problem Solving</strong> -</li>
-              <ul>
-                <li>Debugged installation issues, implemented custom solutions for data retrieval, and improved conversational design.</li>
-                <li>Designed scalable systems for handling diverse and dynamic data inputs without compromising response times.</li>
-              </ul>
-            </ul>
-            </p>
-            <!-- <p><i>This project served as a pilot for demonstrating AI's potential in business workflows, blending innovative AI architecture with practical, user-centric design.</i></p> -->
+              <p>A company chatbot trained on internal knowledge, with voice input and document downloads. A larger language model steps in when a question goes beyond what it knows.</p>
             </div>
           </section>
 
           <section id="work-projects-5" class="searchable-section" data-name="Individual Contribution">
             <div class="work-project">
               <h3>Organisation Chart Generator</h3>
-              <p><Strong>Company: </Strong> Potentiam Ltd</p>
+              <p><strong>Company: </strong>Potentiam Ltd</p>
               <p><strong>Timeline: </strong>Jun 2024 - Jul 2024</p>
-              <p><strong>Work done:</strong>
-              Developed two key applications designed to automate and visualize organizational hierarchy efficiently.
-              <ul>
-                <li>Excel Generator:</li>
-                <ul>
-                  <li>Utilized an in-house Automated Web Scraping tool to extract relevant data and organize it into a downloadable Excel sheet.</li>
-                  <!-- <li>Incorporated data flagging mechanisms to mark and preprocess the information for use in chart generation.</li> -->
-                  <li>The tool was containerized using Docker, ensuring seamless deployment and scalability.</li>
-                  <li>UI Development was achieved with Flask and Python, offering a user-friendly interface for data extraction and download.</li>
-                  <li>Technologies used: Beautiful Soup, ChromeDriver, Docker.</li>
-                </ul>
-                <li>Chart Generator:</li>
-                <ul>
-                  <li>Took the preprocessed Excel file from the Excel Generator as input.</li>
-                  <li>Produced high-quality hierarchy graphs in PNG format for download.</li>
-                  <li>Built using the Graphviz Python library for graph visualization.</li>
-                  <li>Hosted as a secure site on the company's IIS server, ensuring accessibility within the corporate domain.</li>
-                  <li>Technologies used: Flask, Python, Graphviz, IIS Hosting.</li>
-                </ul>
-              </ul>
-              <p>This project enabled Sales and Marketing teams to generate organizational charts in under 15 seconds, vastly improving efficiency. The tool quickly became the most utilized resource for these teams and remains under continuous development to handle the latest package updates and maintain compliance with web security standards.</p>
-              </p>
-              <p><strong>Skills & Technology:</strong>
-                <ul>
-                  <li><strong>Frontend and Backend Development</strong> - Flask, Python, HTML, CSS, MongoDB (User login detials)</li>
-                  <li><strong>Data Processing and Visualization</strong> - Beautiful Soup, ChromeDriver, Graphviz</li>
-                  <li><strong>DevOps</strong> - Docker for containerization, IIS Hosting</li>
-                  <li><strong>Problem Solving</strong> - Boosted operational efficiency, automation of data processing, and integration of secure deployment practices</li>
-                </ul>
-              </p>
+              <p>Gives the Sales and Marketing teams an org chart in under 15 seconds, from a spreadsheet.</p>
             </div>
           </section>
 
           <section id="work-projects-4" class="searchable-section" data-name="Individual Contribution">
             <div class="work-project">
               <h3>Q&A system over documents</h3>
-              <p><Strong>Company: </Strong>Wipro Ltd</p>
+              <p><strong>Company: </strong>Wipro Ltd</p>
               <p><strong>Timeline: </strong>May 2023 - June 2023</p>
-              <p><strong>Work done: </strong>Fine-tuned LLMs using LangChain and implemented a simple Q&A system over documents, optimizing its accuracy, and created an interface using Streamlit. This work enabled users to have interactive and informative conversations while effortlessly extracting valuable insights from large volumes of textual data.</p>
-              <p><strong>Skills & Technology: </strong>LangChain | Streamlit | ChatGPT API</p>
+              <p>Lets people ask questions about large documents and get answers in a conversation, instead of reading through everything.</p>
             </div>
           </section>
         </div>
 
         <h4>Project Management</h4>
         <div class="work-projects">
-          
           <section id="work-projects-3-a" class="searchable-section" data-name="Project Management">
             <div class="work-project">
               <h3>Web Applications Development</h3>
-              <p><Strong>Company: </Strong> Potentiam Ltd</p>
-              <p><strong>Timeline: </strong>Dec 2023 - Jun 2025</p>
-              <p><strong>Work done: </strong>Led the coordination between management and development teams for two different web applications tailored for internal staff as well as the clients. Oversaw client requirement gathering, workflow design, data management, testing and maintainance phases.</p>
-              <p><strong>Skills & Technology: </strong>Project Management | Team Communication | Stakeholder requirments | Data processing | Full Stack: Angular, RESTful APIs, MySQL</p>
+              <p><strong>Company: </strong>Potentiam Ltd</p>
+              <p><strong>Timeline: </strong>Dec 2023 - Present</p>
+              <p>Led the coordination between management and developers on two web applications, for staff and for clients, from gathering requirements to testing.</p>
             </div>
           </section>
         </div>
 
         <h4>Mentoring & Guidance</h4>
         <div class="work-projects">
-          <section id="work-projects-3-c" class="searchable-section" data-name="Project Management">
+          <section id="work-projects-3-d" class="searchable-section" data-name="Mentoring & Guidance">
             <div class="work-project">
-              <h3><!--<a href="https://drive.google.com/file/d/1WZYDA0nXGyS2HEGIYtBcS9M_3WE6P9PG/view?usp=sharing" target="_blank">Internship Mentor II<img src="/static/images/external-link.png" alt="External Link" class="external-icon"></a> -->Internship Mentor II</h3>
-              <p><Strong>Company: </Strong> Potentiam Ltd</p>
-              <p><strong>Timeline: </strong>Aug 2025 - Nov 2025</p>
-              <p><strong>Work done: </strong>Guided a pre-final year Computer Science intern in building and deploying a RAG-based system. The system leveraged LangChain as its core framework, Qdrant for vector storage, Gemini API and Ollama for embedding, retrieval, and the LLM, and Streamlit for the UI, which was hosted on the community server.</p>
-              <p><strong>Skills & Technology: </strong>Python | RAG | NLP | Project Management | Mentorship | Communication | Technical Assistance | Deployment | Git</p>
+              <h3>Internship Mentor III</h3>
+              <p><strong>Company: </strong>Potentiam Ltd</p>
+              <p><strong>Timeline: </strong>Aug 2026 - Nov 2026</p>
+              <p>Guided an intern in learning about AI agents, and in building their own.</p>
             </div>
           </section>
 
-          <section id="work-projects-3-b" class="searchable-section" data-name="Project Management">
+          <section id="work-projects-3-c" class="searchable-section" data-name="Mentoring & Guidance">
             <div class="work-project">
-              <h3><a href="https://drive.google.com/file/d/1WZYDA0nXGyS2HEGIYtBcS9M_3WE6P9PG/view?usp=sharing" target="_blank">Internship Mentor I<img src="/static/images/external-link.png" alt="External Link" class="external-icon"></a></h3>
-              <p><Strong>Company: </Strong> Potentiam Ltd</p>
-              <p><strong>Timeline: </strong>Sept 2024 - Nov 2024</p>
-              <p><strong>Work done: </strong>Mentored a pre-final year AI/ML Student intern on a Live Video-based Face Mask Detector project. The system leveraged OpenCV for video stream processing along with TensorFlow and Keras libraries for mask detection, based on Haar Cascade Classifier which was trained in-house using the raw data provided.</p>
-              <p><strong>Skills & Technology: </strong>Python | Computer Vision | Project Management | Mentorship | Communication | Technical Assistance</p>
+              <h3>Internship Mentor II</h3>
+              <p><strong>Company: </strong>Potentiam Ltd</p>
+              <p><strong>Timeline: </strong>Aug 2025 - Nov 2025</p>
+              <p>Guided a Computer Science intern in building and deploying a system that answers questions from a set of documents (RAG).</p>
             </div>
           </section>
-          
+
+          <section id="work-projects-3-b" class="searchable-section" data-name="Mentoring & Guidance">
+            <div class="work-project">
+              <h3><a href="https://drive.google.com/file/d/1WZYDA0nXGyS2HEGIYtBcS9M_3WE6P9PG/view?usp=sharing" target="_blank">Internship Mentor I<img src="/static/images/external-link.png" alt="External Link" class="external-icon"></a></h3>
+              <p><strong>Company: </strong>Potentiam Ltd</p>
+              <p><strong>Timeline: </strong>Sept 2024 - Nov 2024</p>
+              <p>Mentored an AI/ML intern on a project that detects face masks in live video.</p>
+            </div>
+          </section>
         </div>
 
         <h4>Other projects</h4>
@@ -574,21 +220,18 @@
           <section id="work-projects-2" class="searchable-section" data-name="Other projects">
             <div class="work-project">
               <h3>Cybersecurity Audit</h3>
-              <p><Strong>Company: </Strong> Potentiam Ltd</p>
+              <p><strong>Company: </strong>Potentiam Ltd</p>
               <p><strong>Timeline: </strong>Nov 2023 - Jan 2024</p>
-              <p><strong>Work done: </strong>As part of a comprehensive cybersecurity audit within my organization, I actively participated in evaluating IT operations and assessing the effectiveness of cybersecurity measures. My responsibilities included conducting thorough checks on firewall configurations, antivirus software, and internal operating system settings. Utilizing tools such as Qualys, I identified vulnerabilities and implemented resolutions to enhance the security posture of the organization.</p>
-              <p>Additionally, I performed in-depth analyses of network settings and utilized Windows Local User and Group Management (lusrmgr) alongside the Registry Editor to ensure compliance with security policies and best practices.</p>
-              <p><strong>Skills & Technology: </strong>Cybersecurity Assessment | Vulnerability Identification | Antivirus Management | Operating System Security | Network Configuration Analysis | User and Registry Management | Techs: Qualys, Windows Firewall, Windows OS Tools including lusrmgr (Local Users and Groups) and Registry Editor</p>
+              <p>Took part in an internal security audit: checked systems and network settings, found weak spots and fixed them.</p>
             </div>
           </section>
 
           <section id="work-projects-1" class="searchable-section" data-name="Other projects">
             <div class="work-project">
               <h3>Power BI Dashboards</h3>
-              <p><Strong>Company: </Strong> Potentiam Ltd</p>
+              <p><strong>Company: </strong>Potentiam Ltd</p>
               <p><strong>Timeline: </strong>Oct 2023 - Dec 2023</p>
-              <p><strong>Work done: </strong> Developed Dashboards using PowerBI which provided an in-depth and smart overview of data for the Finance, Sales and Marketing teams respectively.</p>
-              <p><strong>Skills & Technology: </strong> PowerBI | Data Preprocessing | Data Analysis</p>
+              <p>Built dashboards that give the Finance, Sales and Marketing teams a clear view of their data.</p>
             </div>
           </section>
         </div>

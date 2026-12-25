@@ -7,8 +7,12 @@
   --color-text: #333;
   --color-paragraph: #333;
   --color-muted: #999;
+  --color-details: #767676; /* small text under a name: dates, addresses */
   --color-border: #ddd;
   --color-hover: #333;
+  --color-card: #ffffff;
+  --color-card-border: #ddd;
+  --color-card-border-hover: #333;
   --color-match: rgba(66, 165, 245, 0.28); /* behind words that match a search */
 }
 
@@ -16,8 +20,12 @@ html.dark-theme {
   --color-bg: #121212;
   --color-text: #e0e0e0;
   --color-paragraph: #a0a0a0;
+  --color-details: #999;
   --color-border: #666;
   --color-hover: #ddd;
+  --color-card: #1a1a1a;
+  --color-card-border: #444;
+  --color-card-border-hover: #ddd;
   --color-match: rgba(66, 165, 245, 0.4);
 }
 
@@ -51,6 +59,12 @@ html {
 /* The page stays still while the search popup or the sidebar is open */
 html:has(.search-modal[open], .sidebar:popover-open) {
   overflow: hidden;
+}
+
+/* Smooth scrolling notices that by the end of this transition, and stops too. In the popup and the
+   sidebar, "data-lenis-prevent" lets them scroll by themselves (static/js/layout.js) */
+html.lenis-autoToggle {
+  transition: overflow 1ms allow-discrete;
 }
 
 /* ---------- Text ---------- */

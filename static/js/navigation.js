@@ -1,9 +1,12 @@
 /* Arriving at a section, from a search result or a link such as /work-projects/#work-projects-9.
    Makes sure the section can be seen, scrolls to it and tints the words that were searched for. */
 
+import { postsShown } from './latest-posts.js';
+import { projectsShown } from './latest-work-projects.js';
 import { pageVisible } from './loading-screen.js';
 import { findWords } from './search-index.js';
 import { revealInTab } from './skills-tabs.js';
+import { scrollPageTo } from './smooth-scroll.js';
 import { expandProject } from './work-projects.js';
 import { revealEntry } from './year-filter.js';
 
@@ -25,11 +28,10 @@ function findMatches(section, words) {
 
   while (textNodes.nextNode()) {
     const node = textNodes.currentNode;
-    if (node.parentElement.closest('button')) continue;
     findWords(node.data, words).forEach(({ start, end }) => ranges.push(createRange(node, start, end)));
   }
 
-  const title = section.querySelector('h3, .skill-label');
+  const title = section.querySelector('.project-name') ?? section.querySelector('h3, .skill-label');
   if (!ranges.length && title) ranges.push(createRange(title, 0, title.childNodes.length));
   return ranges;
 }
@@ -49,7 +51,7 @@ document.addEventListener('animationend', (event) => {
 
 /* ---------- Arriving ---------- */
 
-async function arriveAt(section, words = [], behavior = 'instant') {
+async function arriveAt(section, words = [], { instantly = true } = {}) {
   revealEntry(section);
   revealInTab(section);
   expandProject(section, { instantly: true });
@@ -59,11 +61,13 @@ async function arriveAt(section, words = [], behavior = 'instant') {
   const sectionTop = section.getBoundingClientRect().top;
   const matchTop = matches[0]?.getBoundingClientRect().top ?? sectionTop;
 
-  if (matchTop - sectionTop > window.innerHeight * 0.6) {
-    window.scrollTo({ top: window.scrollY + matchTop - window.innerHeight * 0.3, behavior });
-  } else {
-    section.scrollIntoView({ behavior, block: 'start' });
-  }
+  const isFarDown = matchTop - sectionTop > window.innerHeight * 0.6;
+  const spaceForHeader = parseFloat(getComputedStyle(section).scrollMarginTop);
+
+  scrollPageTo(
+    window.scrollY + (isFarDown ? matchTop - window.innerHeight * 0.3 : sectionTop - spaceForHeader),
+    { instantly }
+  );
 
   await pageVisible;
   tint(section, matches);
@@ -80,18 +84,19 @@ export function navigateToSection(address, words) {
   }
 
   const section = document.getElementById(hash.substring(1));
-  const isCalm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (section) arriveAt(section, words, isCalm ? 'instant' : 'smooth');
+  if (section) arriveAt(section, words, { instantly: false });
 }
 
 const sectionInUrl = () => document.getElementById(window.location.hash.substring(1));
 
-window.addEventListener('load', () => {
+window.addEventListener('load', async () => {
   const words = JSON.parse(sessionStorage.getItem(SEARCHED_WORDS_KEY) ?? '[]');
   sessionStorage.removeItem(SEARCHED_WORDS_KEY);
 
   const section = sectionInUrl();
   if (!section) return;
+
+  await Promise.all([postsShown, projectsShown]); // or they would push the section down after arriving at it
 
   // Safari jumps to the section by itself just after "load", so go after that
   requestAnimationFrame(() => setTimeout(() => arriveAt(section, words)));

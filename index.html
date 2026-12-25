@@ -67,107 +67,133 @@
     <section id="aboutme">
       <h2>
         About Me
+        <span class="aboutme-tabs" role="tablist" aria-label="About Me">
+          <button type="button" role="tab" id="aboutme-tab-overview" aria-controls="aboutme-overview" aria-selected="true">Overview</button>
+          <button type="button" role="tab" id="aboutme-tab-story" aria-controls="aboutme-story" aria-selected="false">Story</button>
+          <button type="button" role="tab" id="aboutme-tab-sites" aria-controls="aboutme-sites" aria-selected="false">Sites</button>
+        </span>
       </h2>
-      <div class="aboutme-swiper" id="aboutme-swiper">
-        <!-- Slide 1: Original About Me -->
-        <div class="aboutme-slide aboutme-slide-active" id="aboutme-slide-1">
-          <div class="aboutme">
-            <p><strong>Hello</strong>, I'm Muhammed Muzzammil Shah.</p>
-            <br>
-            <p>My expertise includes using AI architectures and techniques to design and implement practical AI solutions such as AI-powered chatbots, Agentic systems, or adding Intelligent capabilities to existing software. I also have good foundation and hands-on experience in System design, Full-stack development and DevOps to bring end-to-end systems to life.</p>
-            <br>
-            <p><strong>What you will find in this site</strong></p>
-            <p>This website is my technical profile. You can explore my Work Experience, Projects, Certifications, and more. Each section has its own dedicated page if you’d like a deeper look.</p>
-            <br>
-            
-            <!-- Stats Bar -->
-            <div class="stats-bar" id="stats-bar">
-              <div class="stat-item" id="stat-experience">
-                <span class="stat-number" data-target="0">0</span>
-                <div class="stat-label-group">
-                  <span class="stat-title">Years of Experience</span>
-                  <span class="stat-sub">across all roles</span>
-                </div>
-              </div>
-              <div class="stat-item" id="stat-work-projects">
-                <span class="stat-number" data-target="0">0</span>
-                <div class="stat-label-group">
-                  <span class="stat-title">Work Projects</span>
-                  <span class="stat-sub">professional contributions</span>
-                </div>
-              </div>
-              <div class="stat-item" id="stat-personal-projects">
-                <span class="stat-number" data-target="0">0</span>
-                <div class="stat-label-group">
-                  <span class="stat-title">Personal Projects</span>
-                  <span class="stat-sub">built &amp; shipped</span>
-                </div>
-              </div>
-              <div class="stat-item" id="stat-certifications">
-                <span class="stat-number" data-target="0">0</span>
-                <div class="stat-label-group">
-                  <span class="stat-title">Certifications</span>
-                  <span class="stat-sub">courses & skills acquired</span>
-                </div>
-              </div>
-            </div>
-            <br>
+      <div class="aboutme-swiper" id="aboutme-swiper" data-lenis-prevent-horizontal>
+        <div class="aboutme-track">
+          <div class="aboutme-stage">
 
-            <p class="swipe-hint">Feel free to <strong>swipe this section</strong> if you would like to learn more about me!</p>
-          </div>
-        </div>
-        <!-- Slide 2: About Me Details -->
-        <div class="aboutme-slide" id="aboutme-slide-2">
-          <div class="aboutme aboutme-details">
-            <div class="aboutme-details-left">
-              <div class="aboutme-photo">
-                <img src="static/images/about-profile.png" alt="Muhammed Shah">
-              </div>
-              <div class="aboutme-locations">
-                <div class="aboutme-location">
-                  <svg class="location-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-                    <rect x="9" y="13" width="6" height="8" rx="0.5" stroke="currentColor" stroke-width="2"/>
-                  </svg>
-                  <span>Bangalore, India</span>
-                  <span class="location-flag"><img src="static/images/india-flag.jpg" alt="India Flag"></span>
+            <!-- Overview -->
+            <div class="aboutme-slide" role="tabpanel" id="aboutme-overview" aria-labelledby="aboutme-tab-overview">
+              <p><strong>Hello</strong>, I'm Muhammed Muzzammil Shah.</p>
+              <p>My expertise includes using AI architectures and techniques to design and implement practical AI solutions such as AI-powered chatbots, Agentic systems, or adding Intelligent capabilities to existing software. I also have good foundation and hands-on experience in System design, Full-stack development and DevOps to bring end-to-end systems to life.</p>
+              <p><strong>What you will find in this site</strong><br>This website is my technical profile. You can explore my Work Experience, Projects, Certifications, and more. Each section has its own dedicated page if you’d like a deeper look.</p>
+
+              <!-- Stats Bar -->
+              <div class="stats-bar" id="stats-bar">
+                <div class="stat-item" id="stat-experience">
+                  <span class="stat-number" data-target="0">0</span>
+                  <div class="stat-label-group">
+                    <span class="stat-title">Years of Experience</span>
+                    <span class="stat-sub">across all roles</span>
+                  </div>
                 </div>
-                <!-- Work location: uncomment to display -->
-                <!-- <div class="aboutme-location">
-                  <svg class="location-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="2" y="7" width="20" height="14" rx="2" stroke="currentColor" stroke-width="2"/>
-                    <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" stroke="currentColor" stroke-width="2"/>
-                  </svg>
-                  <span>Riyadh, Saudi Arabia</span>
-                  <span class="location-flag"><img src="static/images/ksa-flag.png" alt="Saudi Arabia Flag"></span>
-                </div> -->
-              </div>
-              <div class="aboutme-sites">
-                <p class="aboutme-sites-heading">Sites I've worked on:</p>
-                <div class="aboutme-sites-links">
-                  <a href="https://docs.muhammedshah.com" target="_blank" rel="noopener noreferrer" aria-label="Docs">
-                    <img src="static/images/docs-logo.png" alt="Docs site icon" width="18" height="18">
-                  </a>
-                  <a href="https://chat.muhammedshah.com" target="_blank" rel="noopener noreferrer" aria-label="Chat">
-                    <img src="static/images/chat-ai-logo.png" alt="Chat site icon" width="18" height="18">
-                  </a>
-                  <a href="https://blog.muhammedshah.com" target="_blank" rel="noopener noreferrer" aria-label="Blog">
-                    <img src="static/images/blog-logo.png" alt="Blog site icon" width="18" height="18">
-                  </a>
-                  <a href="https://weekendtechcafe.wordpress.com" target="_blank" rel="noopener noreferrer" aria-label="Weekend Tech Cafe">
-                    <img src="static/images/wordpress-logo.png" alt="Weekend Tech Cafe icon" width="18" height="18">
-                  </a>
+                <div class="stat-item" id="stat-work-projects">
+                  <span class="stat-number" data-target="0">0</span>
+                  <div class="stat-label-group">
+                    <span class="stat-title">Work Projects</span>
+                    <span class="stat-sub">professional contributions</span>
+                  </div>
+                </div>
+                <div class="stat-item" id="stat-personal-projects">
+                  <span class="stat-number" data-target="0">0</span>
+                  <div class="stat-label-group">
+                    <span class="stat-title">Personal Projects</span>
+                    <span class="stat-sub">built &amp; shipped</span>
+                  </div>
+                </div>
+                <div class="stat-item" id="stat-certifications">
+                  <span class="stat-number" data-target="0">0</span>
+                  <div class="stat-label-group">
+                    <span class="stat-title">Certifications</span>
+                    <span class="stat-sub">courses & skills acquired</span>
+                  </div>
                 </div>
               </div>
             </div>
-            <div class="aboutme-details-right">
-              <p>It all started back in 2014 when I first saw my uncle working his magic with lines of code (lowkey a Tony Stark vibes moment). Since then, I've been hooked on programming!</p>
-              <br>
-              <p>Fast forward to today, and I'm proud to be working in the dynamic field of AI. Through it all, I still keep my uncle's favorite Steve Jobs quote close to heart: <em>"If you're afraid of failing you won't get very far."</em></p>
-              <br>
-              <p>Alongside my journey in tech, I’ve always enjoyed graphic design and website design (something I picked up in college and never really stopped doing). I even run a separate site just to showcase some of my design projects.</p>
-              <a href="https://muzzammilstudio.framer.website" target="_blank" class="aboutme-link-button">Muzzammil Studio →</a>
+
+            <!-- Story -->
+            <div class="aboutme-slide aboutme-story" role="tabpanel" id="aboutme-story" aria-labelledby="aboutme-tab-story">
+              <div class="aboutme-story-left">
+                <div class="aboutme-photo">
+                  <img src="/static/images/about-profile.webp" alt="Muhammed Shah" loading="lazy">
+                </div>
+                <div class="aboutme-locations">
+                  <div class="aboutme-location">
+                    <svg class="location-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                      <rect x="9" y="13" width="6" height="8" rx="0.5" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                    <span>Bangalore, India</span>
+                    <span class="location-flag"><img src="static/images/india-flag.jpg" alt="India Flag"></span>
+                  </div>
+                  <!-- Work location: uncomment to display -->
+                  <!-- <div class="aboutme-location">
+                    <svg class="location-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="2" y="7" width="20" height="14" rx="2" stroke="currentColor" stroke-width="2"/>
+                      <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                    <span>Riyadh, Saudi Arabia</span>
+                    <span class="location-flag"><img src="static/images/ksa-flag.webp" alt="Saudi Arabia Flag"></span>
+                  </div> -->
+                </div>
+              </div>
+              <div>
+                <p>It all started back in 2014 when I first saw my uncle working his magic with lines of code (lowkey a Tony Stark vibes moment). Since then, I've been hooked on programming!</p>
+                <p>Fast forward to today, and I'm proud to be working in the dynamic field of AI. Through it all, I still keep my uncle's favorite Steve Jobs quote close to heart: <em>"If you're afraid of failing you won't get very far."</em></p>
+              </div>
             </div>
+
+            <!-- Sites: a dark logo for the light theme, and a light one for the dark theme -->
+            <div class="aboutme-slide" role="tabpanel" id="aboutme-sites" aria-labelledby="aboutme-tab-sites">
+              <div class="site-cards">
+                <a class="site-card" href="https://docs.muhammedshah.com" target="_blank" rel="noopener noreferrer">
+                  <span class="site-logo">
+                    <img class="for-light-theme" src="/static/images/site-logos/road-to-ai-dark.webp" alt="" loading="lazy">
+                    <img class="for-dark-theme" src="/static/images/site-logos/road-to-ai-light.webp" alt="" loading="lazy">
+                  </span>
+                  <span class="site-text"><strong>Road to AI</strong><span>docs.muhammedshah.com</span></span>
+                  <svg class="site-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+                </a>
+                <a class="site-card" href="https://chat.muhammedshah.com" target="_blank" rel="noopener noreferrer">
+                  <span class="site-logo">
+                    <img class="for-light-theme" src="/static/images/site-logos/chat-ai-dark.webp" alt="" loading="lazy">
+                    <img class="for-dark-theme" src="/static/images/site-logos/chat-ai-light.webp" alt="" loading="lazy">
+                  </span>
+                  <span class="site-text"><strong>Chat AI</strong><span>chat.muhammedshah.com</span></span>
+                  <svg class="site-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+                </a>
+                <a class="site-card" href="https://blog.muhammedshah.com" target="_blank" rel="noopener noreferrer">
+                  <span class="site-logo">
+                    <img class="for-light-theme" src="/static/images/site-logos/blog-dark.webp" alt="" loading="lazy">
+                    <img class="for-dark-theme" src="/static/images/site-logos/blog-light.webp" alt="" loading="lazy">
+                  </span>
+                  <span class="site-text"><strong>Blog</strong><span>blog.muhammedshah.com</span></span>
+                  <svg class="site-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+                </a>
+                <a class="site-card" href="https://muzzammilstudio.framer.website" target="_blank" rel="noopener noreferrer">
+                  <span class="site-logo">
+                    <img class="for-light-theme" src="/static/images/site-logos/muzzammil-studio-dark.webp" alt="" loading="lazy">
+                    <img class="for-dark-theme" src="/static/images/site-logos/muzzammil-studio-light.webp" alt="" loading="lazy">
+                  </span>
+                  <span class="site-text"><strong>Muzzammil Studio</strong><span>muzzammilstudio.framer.website</span></span>
+                  <svg class="site-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+                </a>
+                <a class="site-card" href="https://weekendtechcafe.wordpress.com" target="_blank" rel="noopener noreferrer">
+                  <span class="site-logo">
+                    <img class="for-light-theme" src="/static/images/site-logos/weekend-tech-cafe-dark.webp" alt="" loading="lazy">
+                    <img class="for-dark-theme" src="/static/images/site-logos/weekend-tech-cafe-light.webp" alt="" loading="lazy">
+                  </span>
+                  <span class="site-text"><strong>Weekend Tech Cafe</strong><span>weekendtechcafe.wordpress.com</span></span>
+                  <svg class="site-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+                </a>
+              </div>
+            </div>
+
           </div>
         </div>
       </div>
@@ -185,150 +211,9 @@
             <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </button>
-        
-        <div class="blog-posts-container" id="blog-posts-container">
 
-          <!-- Blog Post Card 1 -->
-          <div class="blog-post-card">
-            <div class="blog-post-image">
-              <img src="static/images/blog-thumbnails/social-post-4.png" alt="Blog post image">
-            </div>
-            <div class="blog-post-content">
-              <div class="blog-post-meta">
-                <span class="blog-date">
-                  <svg class="blog-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/>
-                    <line x1="3" y1="10" x2="21" y2="10" stroke="currentColor" stroke-width="2"/>
-                    <line x1="8" y1="2" x2="8" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                    <line x1="16" y1="2" x2="16" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                  </svg>
-                  19-09-2025
-                </span>
-                <span class="blog-read-time">
-                  <svg class="blog-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
-                    <path d="M12 6V12L16 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                  </svg>
-                  1 min read
-                </span>
-              </div>
-              <h3 class="blog-post-title"><a href="https://www.linkedin.com/posts/muhammed-shah_i-always-liked-the-idea-of-having-my-own-activity-7374813631160471552-pmOw/" target="_blank" rel="noopener noreferrer">Personal Branding</a></h3>
-            </div>
-          </div>
-
-          <!-- Blog Post Card 2 -->
-          <div class="blog-post-card">
-            <div class="blog-post-image">
-              <img src="static/images/blog-thumbnails/blog-page.png" alt="Blog post image">
-            </div>
-            <div class="blog-post-content">
-              <div class="blog-post-meta">
-                <span class="blog-date">
-                  <svg class="blog-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/>
-                    <line x1="3" y1="10" x2="21" y2="10" stroke="currentColor" stroke-width="2"/>
-                    <line x1="8" y1="2" x2="8" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                    <line x1="16" y1="2" x2="16" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                  </svg>
-                  2020 to 2023
-                </span>
-                <span class="blog-read-time">
-                  <svg class="blog-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
-                    <path d="M12 6V12L16 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                  </svg>
-                  1+ hr read
-                </span>
-              </div>
-              <h3 class="blog-post-title"><a href="https://weekendtechcafe.wordpress.com/" target="_blank" rel="noopener noreferrer">Weekend Tech Cafe</a></h3>
-            </div>
-          </div>
-
-          <!-- Blog Post Card 3 -->
-           <div class="blog-post-card">
-            <div class="blog-post-image">
-              <img src="static/images/blog-thumbnails/post-2.png" alt="Blog post image">
-            </div>
-            <div class="blog-post-content">
-              <div class="blog-post-meta">
-                <span class="blog-date">
-                  <svg class="blog-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/>
-                    <line x1="3" y1="10" x2="21" y2="10" stroke="currentColor" stroke-width="2"/>
-                    <line x1="8" y1="2" x2="8" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                    <line x1="16" y1="2" x2="16" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                  </svg>
-                  01-10-2025
-                </span>
-                <span class="blog-read-time">
-                  <svg class="blog-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
-                    <path d="M12 6V12L16 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                  </svg>
-                  8 min read
-                </span>
-              </div>
-              <h3 class="blog-post-title"><a href="https://blog.muhammedshah.com/posts/private-gpt-on-linux-wsl/" target="_blank" rel="noopener noreferrer">Private GPT on Linux/WSL</a></h3>
-            </div>
-          </div>
-
-          <!-- Blog Post Card 4 -->
-           <div class="blog-post-card">
-            <div class="blog-post-image">
-              <img src="/static/images/blog-thumbnails/social-post-3.png" alt="Blog post image">
-            </div>
-            <div class="blog-post-content">
-              <div class="blog-post-meta">
-                <span class="blog-date">
-                  <svg class="blog-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/>
-                    <line x1="3" y1="10" x2="21" y2="10" stroke="currentColor" stroke-width="2"/>
-                    <line x1="8" y1="2" x2="8" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                    <line x1="16" y1="2" x2="16" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                  </svg>
-                  11-09-2025
-                </span>
-                <span class="blog-read-time">
-                  <svg class="blog-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
-                    <path d="M12 6V12L16 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                  </svg>
-                  2 min read
-                </span>
-              </div>
-              <h3 class="blog-post-title"><a href="https://www.linkedin.com/posts/muhammed-shah_i-dont-want-to-see-ai-as-a-blackbox-activity-7371924599288037376-1nur/" target="_blank" rel="noopener noreferrer">AI as a Blackbox?</a></h3>
-            </div>
-          </div>
-
-          <!-- Blog Post Card 5 -->
-          <div class="blog-post-card">
-            <div class="blog-post-image">
-              <img src="static/images/blog-thumbnails/post-3.png" alt="Blog post image">
-            </div>
-            <div class="blog-post-content">
-              <div class="blog-post-meta">
-                <span class="blog-date">
-                  <svg class="blog-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/>
-                    <line x1="3" y1="10" x2="21" y2="10" stroke="currentColor" stroke-width="2"/>
-                    <line x1="8" y1="2" x2="8" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                    <line x1="16" y1="2" x2="16" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                  </svg>
-                  07-10-2025
-                </span>
-                <span class="blog-read-time">
-                  <svg class="blog-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
-                    <path d="M12 6V12L16 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                  </svg>
-                  20 min read
-                </span>
-              </div>
-              <h3 class="blog-post-title"><a href="https://blog.muhammedshah.com/posts/the-journey-of-optimization/" target="_blank" rel="noopener noreferrer">The Journey of Optimization</a></h3>
-            </div>
-          </div>
-
-        </div>
+        <!-- latest-posts.js adds the latest posts from the My Space page here -->
+        <div class="blog-posts-container" id="blog-posts-container" data-lenis-prevent-horizontal></div>
 
         <button class="blog-nav-arrow blog-nav-right" id="blog-nav-right" aria-label="Next posts">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -350,7 +235,7 @@
         <div class="timeline-item">
           <div class="title-with-logo">
             <div class="logo-container">
-              <img src="static/images/company-logos/potentiam-2.png" alt="Potentiam Logo">
+              <img src="static/images/company-logos/potentiam-2.webp" alt="Potentiam Logo" loading="lazy">
             </div>
             <div class="company-title-group">
               <h3>
@@ -410,7 +295,7 @@
         <div class="timeline-item">
           <div class="title-with-logo">
             <div class="logo-container">
-              <img src="static/images/company-logos/wipro.png" alt="Wipro Logo">
+              <img src="static/images/company-logos/wipro.webp" alt="Wipro Logo" loading="lazy">
             </div>
             <div class="company-title-group">
               <h3>
@@ -460,63 +345,8 @@
         Work Projects
         <a href="/work-projects/" class="read-more">View More →</a>
       </h2>
-      <div class="work-projects">
-        <section id="work-projects-6" class="searchable-section" data-name="Work Projects">
-          <div class="work-project">
-            <h3><a href="/work-projects/#work-projects-9" target="_self">Private Enterprise GPT →</a></h3>
-            <!-- <ul>
-              <li>Deployed and scaled an in-house Private GPT using an open-source model on an Ubuntu server.</li>
-              <li>Configured Nginx reverse proxy, SSL certification, and automated deployment with system services, cron jobs, and log rotation.</li>
-              <li>Migrated user authentication system to OAuth with Microsoft Authenticator, restricting access to employees under the company domain.</li>
-              <li>The solution is now used company-wide, replacing ChatGPT and DeepSeek while maintaining full control over data.</li>
-            </ul> -->
-            <p>Designed, configured, and deployed a secure in-house Private GPT system on Ubuntu with Nginx reverse proxy, SSL, and custom domain mapping. Integrated Microsoft OAuth authentication to ensure access only to company users, automated backend services for resilience, and enabled GPU powered remote access via VNC. Migrated all AI interactions in-house, ensuring full data privacy and operational reliability.</p>
-          </div>
-        </section>
-        <section id="work-projects-5" class="searchable-section" data-name="Work Projects">
-          <div class="work-project">
-            <h3><a href="/work-projects/#work-projects-8" target="_self">AI Search →</a></h3>
-            <!-- <ul>
-              <li>Built an AI-powered search widget using a Retrieval-Augmented Generation (RAG) pipeline for internal tools at Potentiam Ltd.</li>
-              <li>Implemented FAISS for fast, dense vector indexing and used LangChain to connect document retrieval with LLM response generation.</li>
-              <li>Optimized embedding algorithms for better speed and relevance, and switched to document-based retrieval to reduce hallucinations.</li>
-              <li>Added caching layers to improve query response efficiency.</li>
-              <li>Achieved 90% semantic match accuracy and reduced user navigation time by 50%, confirmed through usage analytics and feedback.</li>
-            </ul> -->
-            <p>Developed an AI powered search widget with an “Ask AI” feature for instant, accurate querying of company salary and HR data, leveraging a RAG system with FAISS embeddings, LangChain orchestration, and Llama3.x models. Optimized embedding accuracy, reduced hallucinations, and introduced caching for speed, deploying the solution as a JavaScript widget via IIS for seamless internal integration.</p>
-          </div>
-        </section>
-        <section id="work-projects-4" class="searchable-section" data-name="Work Projects">
-          <div class="work-project">
-            <h3><a href="/work-projects/#work-projects-7" target="_self">Intelligence Framework →</a></h3>
-            <!-- <ul>
-              <li>Designed and developed a modular AI framework to streamline Talent Acquisition and HR processes at Potentiam Ltd.</li>
-              <li>Delivered three main tools:</li>
-              <ul>
-                <li>Resume Reviewer – Automated candidate evaluation using LLMs.</li>
-                <li>Job Spec Generator – Generated detailed job descriptions from simple prompts.</li>
-                <li>Resume Formatter – Standardized resume formatting using AI.</li>
-              </ul>
-              <li>Enabled LLM-powered analysis and conversational UX for enhanced usability.</li>
-              <li>Reduced candidate screening time to under 10 seconds and data formatting/prep to 2–3 seconds, significantly boosting recruiter productivity.</li>
-            </ul> -->
-            <p>Engineered an all-in-one intelligence framework for HR and Talent Acquisition, featuring a LLM driven resume reviewer, job spec generator, chatbot, and resume formatter with advanced UI and batch processing. Utilized local LLMs via Ollama, LangChain pipelines, and MongoDB for fast, secure, and accurate candidate evaluation, automation, and internal data generation.</p>
-          </div>
-        </section>
-        <section id="work-projects-3" class="searchable-section" data-name="Work Projects">
-        <div class="work-project">
-          <h3><a href="/work-projects/#work-projects-6" target="_self">Chatbot Development →</a></h3>
-          <!-- <ul>
-            <li>Led development of an AI chatbot widget integrated into internal tools at Potentiam Ltd.</li>
-            <li>Migrated from Rasa Open Source to Rasa Pro CALM, enhancing stability and extending support for LLM-based fallback responses.</li>
-            <li>Integrated with Flask backend and overhauled the UI/UX for clarity and performance.</li>
-            <li>Delivered features like conversational flows, error fallback handling, and data exportation support.</li>
-            <li>Resulted in team-wide improvements, reducing internal task execution (navigation, info retrieval, data exports) to under a minute.</li>
-          </ul> -->
-          <p>Led the creation of an advanced company chatbot widget, powered by a proprietary SLM trained on internal data and later enhanced with LLM (Ollama) fallbacks. Delivered features like file downloads, speech-to-text, custom UI, and robust conversational management. Migrated from Rasa Open Source to Rasa Pro CALM for advanced context switching and ensured scalable, low latency responses for dynamic business needs.</p>
-        </div>
-        </section>
-      </div>
+      <!-- latest-work-projects.js adds the latest projects from the Work Projects page here -->
+      <div class="work-projects" id="latest-work-projects"></div>
     </section>
 
     <!-- Skills Section -->
@@ -729,7 +559,7 @@
         <section id="certifications-8" class="searchable-section" data-name="Certifications">
         <div class="certification">
           <div class="logo-container">
-            <img src="static/images/certifications-logos/deeplearning-ai.png" alt="DeepLearningAI Logo">
+            <img src="static/images/certifications-logos/deeplearning-ai.webp" alt="DeepLearningAI Logo" width="40" height="40" loading="lazy">
           </div>
           <div class="certification-text">
             <h3><a href="https://learn.deeplearning.ai/certificates/6f64d3d3-96f6-420e-ab9e-a82ef7e6ebdd?usp=sharing" target="_blank">Agentic AI</a><img src="static/images/external-link.png" alt="External Link" class="external-icon"></h3>
@@ -741,7 +571,7 @@
         <section id="certifications-7" class="searchable-section" data-name="Certifications">
         <div class="certification">
           <div class="logo-container">
-            <img src="static/images/certifications-logos/anthropic.png" alt="Anthropic Logo">
+            <img src="static/images/certifications-logos/anthropic.webp" alt="Anthropic Logo" width="40" height="40" loading="lazy">
           </div>
           <div class="certification-text">
             <h3><a href="https://learn.deeplearning.ai/accomplishments/fed044d5-49d2-4a78-9e2c-0f465deeb060?usp=sharing" target="_blank">MCP: Build Rich-Context AI Apps</a><img src="static/images/external-link.png" alt="External Link" class="external-icon"></h3>
@@ -753,7 +583,7 @@
         <section id="certifications-6" class="searchable-section" data-name="Certifications">
         <div class="certification">
           <div class="logo-container">
-            <img src="/static/images/certifications-logos/huggingface.png" alt="Hugging Face Logo">
+            <img src="/static/images/certifications-logos/huggingface.webp" alt="Hugging Face Logo" width="40" height="40" loading="lazy">
           </div>
           <div class="certification-text">
             <h3><a href="https://learn.deeplearning.ai/accomplishments/028806ec-6c30-4359-ae48-b2747f7a303a?usp=sharing" target="_blank">Open Source Models with Hugging Face</a><img src="/static/images/external-link.png" alt="External Link" class="external-icon"></h3>
@@ -765,7 +595,7 @@
         <section id="certifications-5" class="searchable-section" data-name="Certifications">
         <div class="certification">
           <div class="logo-container">
-            <img src="/static/images/certifications-logos/openai.png" alt="OpenAI Logo">
+            <img src="/static/images/certifications-logos/openai.webp" alt="OpenAI Logo" width="40" height="40" loading="lazy">
           </div>
           <div class="certification-text">
             <h3><a href="https://learn.deeplearning.ai/accomplishments/e742ebb0-8239-4854-860b-eae7fd69774d?usp=sharing" target="_blank">Prompt Engineering for Developers</a><img src="/static/images/external-link.png" alt="External Link" class="external-icon"></h3>
@@ -777,7 +607,7 @@
         <section id="certifications-4" class="searchable-section" data-name="Certifications">
         <div class="certification">
           <div class="logo-container">
-            <img src="/static/images/certifications-logos/langchain.png" alt="LangChain Logo">
+            <img src="/static/images/certifications-logos/langchain.webp" alt="LangChain Logo" width="40" height="40" loading="lazy">
           </div>
           <div class="certification-text">
             <h3><a href="https://learn.deeplearning.ai/accomplishments/7c403901-7d30-4123-9cdb-74bfc8432b4d?usp=sharing" target="_blank">Build LLM Apps with LangChain.js</a><img src="/static/images/external-link.png" alt="External Link" class="external-icon"></h3>
@@ -789,7 +619,7 @@
         <section id="certifications-3" class="searchable-section" data-name="Certifications">
         <div class="certification">
           <div class="logo-container">
-            <img src="static/images/certifications-logos/ibm.png" alt="IBM Logo">
+            <img src="static/images/certifications-logos/ibm.webp" alt="IBM Logo" width="40" height="40" loading="lazy">
           </div>
           <div class="certification-text">
             <h3><a href="https://www.coursera.org/account/accomplishments/verify/WKU6UA8K5F86" target="_blank">Developing AI Applications with Python and Flask</a><img src="static/images/external-link.png" alt="External Link" class="external-icon"></h3>
@@ -801,7 +631,7 @@
         <section id="certifications-2" class="searchable-section" data-name="Certifications">
         <div class="certification">
           <div class="logo-container">
-            <img src="static/images/certifications-logos/coursera.png" alt="Coursera Logo">
+            <img src="static/images/certifications-logos/coursera.webp" alt="Coursera Logo" width="40" height="40" loading="lazy">
           </div>
           <div class="certification-text">
             <h3><a href="https://www.coursera.org/account/accomplishments/verify/Z3YKCXBW265S" target="_blank">Generative AI with Large Language Models</a><img src="static/images/external-link.png" alt="External Link" class="external-icon"></h3>
@@ -813,7 +643,7 @@
         <section id="certifications-1" class="searchable-section" data-name="Certifications">
         <div class="certification">
           <div class="logo-container">
-            <img src="/static/images/certifications-logos/microsoft.png" alt="Microsoft Logo">
+            <img src="/static/images/certifications-logos/microsoft.webp" alt="Microsoft Logo" width="40" height="40" loading="lazy">
           </div>
           <div class="certification-text">
             <h3><a href="https://www.linkedin.com/learning/certificates/35d5eef7288a9df12e9611b3870680b8faf2abf1c733ed15fffcba0079aa5c38?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_certifications_details%3BDXRuggcFRRe3fp7UGIz4mQ%3D%3D" target="_blank">Career Essentials in Generative AI</a><img src="/static/images/external-link.png" alt="External Link" class="external-icon"></h3>

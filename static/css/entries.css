@@ -60,30 +60,6 @@
   flex: 1;
 }
 
-/* Bullet points inside work projects */
-.work-project ul {
-  list-style-type: disc;
-  margin-left: 20px;
-}
-
-.work-project ul ul {
-  list-style-type: circle;
-}
-
-.work-project ul li {
-  font-size: 0.9rem;
-  color: var(--color-paragraph);
-  margin-bottom: 5px;
-}
-
-.work-project ul ul li {
-  margin-bottom: 3px;
-}
-
-html.dark-theme .work-project ul ul li {
-  color: #b0b0b0;
-}
-
 @media (max-width: 768px) {
   .project h3,
   .education-item h3,
@@ -111,23 +87,5 @@ html.dark-theme .work-project ul ul li {
 
   .certification-text {
     justify-content: flex-start;
-  }
-
-  .work-project ul li {
-    font-size: 0.85rem;
-    line-height: 1.5;
-    margin-bottom: 4px;
-  }
-
-  .work-project ul ul li {
-    margin-bottom: 2px;
-  }
-
-  html.dark-theme .work-project ul ul li {
-    color: #a0a0a0;
-  }
-
-  html.dark-theme .work-project ul li strong {
-    color: #b0b0b0;
   }
 }

@@ -60,7 +60,7 @@ h4 {
   }
 
   .blog-post-meta {
-    gap: 10px;
+    column-gap: 10px;
     margin-bottom: 7px;
   }
 }

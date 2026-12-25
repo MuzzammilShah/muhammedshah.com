@@ -29,10 +29,6 @@ h2 .read-more:hover {
   color: var(--color-hover);
 }
 
-.aboutme {
-  margin: 20px 0 70px 0;
-}
-
 .project,
 .education-item,
 .work-project {
@@ -81,9 +77,7 @@ header p {
   gap: 15px;
 }
 
-/* Round icon links, also used for "Sites I've worked on" */
-.social-links a,
-.aboutme-sites-links a {
+.social-links a {
   text-decoration: none;
   width: 40px;
   height: 40px;
@@ -96,42 +90,102 @@ header p {
   transition: background-color 0.3s, border-color 0.3s;
 }
 
-.social-links a:hover,
-.aboutme-sites-links a:hover {
+.social-links a:hover {
   border-color: #ffffff;
 }
 
-html.dark-theme .social-links a,
-html.dark-theme .aboutme-sites-links a {
+html.dark-theme .social-links a {
   border-color: #ffffff;
   background-color: #ffffff;
 }
 
-html.dark-theme .social-links a:hover,
-html.dark-theme .aboutme-sites-links a:hover {
+html.dark-theme .social-links a:hover {
   border-color: #333;
 }
 
-/* ---------- About Me: two slides ---------- */
+/* ---------- About Me: three slides ---------- */
 
-.aboutme p {
-  font-size: 0.9rem;
+/* The names of the slides, at the right of the heading */
+.aboutme-tabs {
+  position: absolute;
+  right: 0;
+  bottom: 8px;
+  display: flex;
+  gap: 18px;
 }
 
-.aboutme p a {
-  text-decoration: underline;
-  color: inherit;
+.aboutme-tabs button {
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-muted);
+  cursor: pointer;
+  transition: color 0.3s;
 }
 
-.aboutme p a:hover {
-  text-decoration: none;
+.aboutme-tabs button:hover,
+.aboutme-tabs button[aria-selected="true"] {
+  color: var(--color-text);
 }
 
+/* A real sideways scroller in which nothing seems to move: the slides stay in place, and
+   about-swiper.js fades them according to how far it has been scrolled, or a finger has moved */
 .aboutme-swiper {
-  position: relative;
-  overflow: hidden;
-  touch-action: pan-y pinch-zoom;
+  --travel: 180px; /* how far to swipe from one slide to the next */
+  margin-bottom: 70px;
+  overflow: auto hidden;
+  scroll-snap-type: x mandatory;
   overscroll-behavior-x: contain;
+  touch-action: pan-y pinch-zoom; /* about-swiper.js handles sideways swipes with a finger */
+  scrollbar-width: none;
+}
+
+.aboutme-swiper::-webkit-scrollbar {
+  display: none;
+}
+
+/* Without a mouse or trackpad there is nothing to scroll with. This way, the browser never tries to */
+@media (hover: none) {
+  .aboutme-swiper {
+    overflow: hidden;
+  }
+}
+
+.aboutme-tabs button:focus-visible,
+.site-card:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.aboutme-swiper:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+
+.aboutme-track {
+  position: relative;
+  width: calc(100% + (var(--slide-count, 1) - 1) * var(--travel));
+}
+
+.aboutme-stage {
+  position: sticky;
+  left: 0;
+  width: calc(100% - (var(--slide-count, 1) - 1) * var(--travel));
+}
+
+/* Where the scrolling stops, one for each slide */
+.aboutme-stop {
+  position: absolute;
+  top: 0;
+  left: calc(var(--slide-number) * var(--travel));
+  width: 1px;
+  height: 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  pointer-events: none;
 }
 
 .aboutme-slide {
@@ -139,50 +193,38 @@ html.dark-theme .aboutme-sites-links a:hover {
   top: 0;
   left: 0;
   width: 100%;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.4s ease-in-out, visibility 0.4s ease-in-out;
-  pointer-events: none;
+  padding: 20px 2px 10px;
 }
 
-.aboutme-slide.aboutme-slide-active {
-  position: relative;
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
+.aboutme-slide:not(:first-child) {
+  visibility: hidden; /* until about-swiper.js takes over */
 }
 
-.swipe-hint {
-  margin-top: 20px;
-  cursor: pointer;
+.aboutme-slide p {
+  font-size: 0.9rem;
 }
 
-.swipe-hint strong {
-  font-weight: 600;
+.aboutme-slide p + p {
+  margin-top: 1.4em;
 }
 
-html.dark-theme .swipe-hint {
-  color: #888;
+.aboutme-slide .stats-bar {
+  margin: 50px 0 10px;
 }
 
-/* Slide 2 */
-.aboutme-details {
+/* Story */
+.aboutme-story {
   display: grid;
   grid-template-columns: auto 1fr;
-  gap: 30px;
-  align-items: start;
+  gap: 34px;
+  align-items: center;
 }
 
-.aboutme-details-left {
+.aboutme-story-left {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
-  min-width: 140px;
-}
-
-.aboutme-details-right {
-  padding-top: 5px;
+  gap: 12px;
 }
 
 .aboutme-photo {
@@ -194,6 +236,7 @@ html.dark-theme .swipe-hint {
 }
 
 .aboutme-photo img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -230,58 +273,102 @@ html.dark-theme .aboutme-location {
   padding-bottom: 1.8px;
 }
 
-.aboutme-sites {
-  margin-top: 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  align-items: center;
-  width: 100%;
-}
-
-.aboutme-sites-heading {
-  font-weight: 500;
-  text-align: center;
-}
-
-.aboutme-sites-links {
-  display: flex;
-  flex-wrap: wrap;
+/* Sites */
+.site-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)); /* 0: or a long address makes its box too wide */
   gap: 12px;
-  justify-content: center;
-  width: 100%;
 }
 
-.aboutme-sites-links img {
-  width: 18px;
-  height: 18px;
-  object-fit: contain;
+.site-card,
+.site-card:active {
+  background-color: var(--color-card);
 }
 
-.aboutme-link-button {
-  display: inline-flex;
+.site-card {
+  display: flex;
   align-items: center;
+  gap: 14px;
+  padding: 10px 16px 10px 12px;
+  border: 2px solid var(--color-card-border);
+  border-radius: 12px;
+  color: inherit;
   text-decoration: none;
-  padding: 3px 10px;
-  border-radius: 8px;
-  background-color: #333;
-  color: #f5f5f5;
-  font-size: 12px;
-  font-weight: 500;
-  transition: background-color 0.3s, color 0.3s;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  margin: 5px 0 8px 0;
+  transition: border-color 0.3s ease;
 }
 
-.aboutme-link-button:hover,
-html.dark-theme .aboutme-link-button {
-  background-color: #f5f5f5;
-  color: #333;
+.site-card:hover {
+  border-color: var(--color-card-border-hover);
 }
 
-html.dark-theme .aboutme-link-button:hover {
-  background-color: #333;
-  color: #f5f5f5;
+.site-logo {
+  position: relative;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 9px;
+  overflow: hidden;
+}
+
+/* Both logos are in the same place, and the theme decides which one can be seen */
+.site-logo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: opacity 0.3s ease;
+}
+
+.site-logo .for-dark-theme,
+html.dark-theme .site-logo .for-light-theme {
+  opacity: 0;
+}
+
+html.dark-theme .site-logo .for-dark-theme {
+  opacity: 1;
+}
+
+.site-text {
+  min-width: 0;
+  line-height: 1.35;
+}
+
+.site-text strong,
+.site-text span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.site-text strong {
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.site-text span {
+  font-size: 0.78rem;
+  color: var(--color-details);
+}
+
+.site-arrow {
+  flex: none;
+  margin-left: auto;
+  color: var(--color-muted);
+  transition: transform 0.3s, color 0.3s;
+}
+
+/* From the top right to straight right */
+.site-card:is(:hover, :active, :focus-visible) .site-arrow {
+  color: var(--color-text);
+  transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-logo img,
+  .site-arrow {
+    transition: none;
+  }
 }
 
 /* ---------- Stats bar ---------- */
@@ -399,6 +486,7 @@ html.dark-theme .stat-item {
   display: flex;
   gap: 20px;
   overflow-x: auto;
+  overscroll-behavior-x: contain;
   scroll-behavior: smooth;
   scrollbar-width: none;
   padding: 10px 0;
@@ -634,7 +722,7 @@ html.dark-theme .tab-button.active {
   }
 
   p,
-  .aboutme p {
+  .aboutme-slide p {
     font-size: 0.85rem;
     line-height: 1.5;
   }
@@ -667,14 +755,27 @@ html.dark-theme .tab-button.active {
   }
 
   /* About Me */
-  .aboutme-details {
+  .aboutme-tabs {
+    gap: 12px;
+    bottom: 6px;
+  }
+
+  .aboutme-tabs button {
+    font-size: 0.75rem;
+  }
+
+  .aboutme-slide .stats-bar {
+    margin-top: 34px;
+  }
+
+  .aboutme-story {
     grid-template-columns: 1fr;
-    gap: 20px;
+    gap: 22px;
   }
 
   .aboutme-photo {
-    width: 150px;
-    height: 150px;
+    width: 170px;
+    height: 170px;
   }
 
   .aboutme-location {
@@ -683,16 +784,18 @@ html.dark-theme .tab-button.active {
     padding: 2px 5px;
   }
 
-  .aboutme-sites {
-    text-align: center;
+  .site-cards {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
   }
 
-  .aboutme-sites-heading {
-    font-weight: 400;
+  .site-card {
+    gap: 12px;
+    padding: 10px 12px;
   }
 
-  .swipe-hint strong {
-    font-weight: 700;
+  .site-text span {
+    font-size: 0.7rem;
   }
 
   /* Blog carousel: smaller cards, arrows inside the edges */

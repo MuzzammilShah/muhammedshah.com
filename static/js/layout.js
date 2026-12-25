@@ -87,7 +87,7 @@ const SIDEBAR = `
         </g>
       </svg>
     </button>
-    <div class="sidebar-panel"></div>
+    <div class="sidebar-panel" data-lenis-prevent></div>
   </nav>`;
 
 customElements.define('site-header', class extends HTMLElement {
@@ -135,7 +135,7 @@ customElements.define('site-search', class extends HTMLElement {
         </button>
       </div>
       <p id="search-status" class="search-status" role="status"></p>
-      <div id="search-results" class="search-results" role="listbox" aria-label="Results"></div>
+      <div id="search-results" class="search-results" role="listbox" aria-label="Results" data-lenis-prevent></div>
     </div>
   </dialog>`;
   }

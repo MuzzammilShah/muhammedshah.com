@@ -1,5 +1,8 @@
 /* Blog posts: arrows and drag to scroll on the homepage, and clickable cards everywhere */
 
+import { keepSwipeInside } from './keep-swipe-inside.js';
+import { postsShown } from './latest-posts.js';
+
 const carousel = document.getElementById('blog-posts-container');
 let dragDistance = 0; // tells a drag apart from a click
 
@@ -21,7 +24,9 @@ function initCarousel(carousel) {
   leftArrow.addEventListener('click', () => carousel.scrollBy({ left: -CARD_STEP, behavior: 'smooth' }));
   rightArrow.addEventListener('click', () => carousel.scrollBy({ left: CARD_STEP, behavior: 'smooth' }));
   carousel.addEventListener('scroll', updateArrows);
-  updateArrows();
+  postsShown.then(updateArrows);
+
+  keepSwipeInside(carousel);
 
   /* ---------- Drag with the mouse ---------- */
 

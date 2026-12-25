@@ -16,6 +16,7 @@
 }
 
 .blog-post-image {
+  position: relative;
   width: 100%;
   overflow: hidden;
   background-color: #f5f5f5;
@@ -27,15 +28,32 @@
   object-fit: cover;
 }
 
+/* The category, on the homepage only: on My Space it is the heading above the cards */
+.blog-post-category {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 2px 9px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 7px;
+  background-color: rgba(0, 0, 0, 0.72);
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
 .blog-post-meta {
   display: flex;
-  gap: 12px;
+  flex-wrap: wrap; /* next to a long date, the read time goes to its own line */
+  gap: 2px 12px;
   font-size: 0.75rem;
   color: #666;
 }
 
 .blog-date,
 .blog-read-time {
+  white-space: nowrap;
   display: flex;
   align-items: center;
   gap: 4px;

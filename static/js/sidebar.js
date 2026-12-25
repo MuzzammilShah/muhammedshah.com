@@ -15,8 +15,8 @@ export const sidebarConfig = {
     { name: 'Education', path: '/education/' }
   ],
   footerImage: {
-    light: '/static/images/sidebar-1.png',
-    dark: '/static/images/sidebar-2.png',
+    light: '/static/images/sidebar-1.webp',
+    dark: '/static/images/sidebar-2.webp',
     alt: 'mms.'
   }
 };
