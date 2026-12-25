@@ -1,12 +1,13 @@
 /* Work projects page. Shared styles are in /static/css/
 
-   Contents: chart, list, mobile. The HTML holds the projects by category. work-projects.js makes
+   Contents: chart, legend, list, mobile. The HTML holds the projects by category. work-projects.js makes
    the chart and the list from them. */
 
 :root {
   --chart-bar: #333;
   --ongoing: #4a7c59; /* the green of the "In-Office" badge */
   --maintained: #3f6fc4;
+  --lane: #f5f5f6;
   --row-lit: #f4f4f5;
 }
 
@@ -14,6 +15,7 @@ html.dark-theme {
   --chart-bar: #d0d0d0;
   --ongoing: #7abf93;
   --maintained: #6a9ff0;
+  --lane: #1a1a1c;
   --row-lit: #1c1c1e;
 }
 
@@ -64,21 +66,35 @@ html.dark-theme {
 /* ---------- Chart ---------- */
 
 .project-chart {
-  --line-height: 18px;
-  --month-width: 13px; /* at least. The years start to scroll once they no longer fit */
+  --line-height: 24px;
+  --bar-height: 18px;
+  --lane-space: 28px; /* above and below what is in a lane, together */
+  --month-width: 12px; /* at least. The years start to scroll once they no longer fit */
   position: relative;
   display: grid;
   grid-template-columns: 150px minmax(0, 1fr);
-  margin: 30px 0 34px;
+  margin: 30px 0 38px;
 }
 
 .project-chart[hidden] {
   display: none;
 }
 
+.project-chart .is-ongoing {
+  --status: var(--ongoing);
+}
+
+.project-chart .is-maintained {
+  --status: var(--maintained);
+}
+
+.project-chart .is-finished {
+  --status: var(--chart-bar);
+}
+
 .chart-categories,
 .chart-timeline {
-  padding-top: 28px; /* room for the years */
+  padding-top: 34px; /* room for the years */
 }
 
 .chart-timeline {
@@ -103,6 +119,8 @@ html.dark-theme {
 .chart-years {
   position: absolute;
   inset: 0;
+  z-index: 1;
+  overflow: hidden;
   pointer-events: none;
 }
 
@@ -118,56 +136,203 @@ html.dark-theme {
   line-height: 1;
 }
 
-/* A name on the left is as high as its bars in the timeline: room for the name, and the lines */
-.chart-category,
-.chart-bars {
-  --name-height: 29px;
-  height: calc(var(--name-height) + var(--line-count) * var(--line-height) + 6px);
+.chart-today {
+  position: absolute;
+  top: 31px;
+  bottom: 0;
+  z-index: 1;
+  width: 2px;
+  margin-left: -1px;
+  background: repeating-linear-gradient(var(--color-muted) 0 4px, transparent 4px 7px);
+  pointer-events: none;
 }
 
-.chart-category {
-  padding: 8px 12px 0 0;
-  font-size: 0.72rem;
-  font-weight: 600;
+/* Below the years, because in the first months of a year it is right beside one */
+.chart-today span {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  translate: -50%;
+  background-color: var(--color-bg);
+  font-size: 0.66rem;
   line-height: 1.5;
   color: var(--color-details);
 }
 
+/* A lane is as high as its bars, and never lower than its name needs */
+.chart-category,
+.chart-bars {
+  --lines-height: calc(var(--line-count) * var(--line-height));
+  --lane-height: calc(max(var(--lines-height), 52px) + var(--lane-space));
+  height: var(--lane-height);
+  background-color: var(--lane);
+}
+
+.chart-category:not(:last-child),
+.chart-bars:not(:last-child) {
+  margin-bottom: 8px;
+}
+
+.chart-category {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 8px 0 14px;
+  border-radius: 12px 0 0 12px;
+  font-size: 0.68rem;
+  line-height: 1.5;
+  color: var(--color-details);
+}
+
+.chart-category strong {
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--color-text);
+}
+
 .chart-bars {
   position: relative;
+  border-radius: 0 12px 12px 0;
+}
+
+.chart-bar,
+.chart-maintenance,
+.chart-dot {
+  position: absolute;
+  z-index: 2;
+  top: calc((var(--lane-height) - var(--lines-height)) / 2 + (var(--line) + 0.5) * var(--line-height));
+  translate: 0 -50%;
+  transition: opacity 0.2s;
+}
+
+.chart-bar,
+.chart-maintenance {
+  height: var(--bar-height);
+  cursor: pointer;
 }
 
 .chart-bar,
 .chart-bar:active {
-  background: var(--chart-bar);
+  background: var(--status);
+  background-clip: content-box;
 }
 
 .chart-bar {
-  position: absolute;
-  top: calc(var(--name-height) + var(--line) * var(--line-height));
-  height: 12px;
-  border-radius: 4px;
-  cursor: pointer;
-  transition: background 0.2s;
+  padding-right: 2px; /* between two bars */
+  animation: barGrows 0.6s ease-out backwards;
 }
 
-.chart-bar::before { /* a little more room to point at */
+.chart-bar,
+.chart-bar.is-ongoing {
+  border-radius: 6px 8px 8px 6px;
+}
+
+.chart-bar.is-ongoing,
+.chart-bar.is-ongoing:active {
+  padding-right: 0;
+  background: linear-gradient(to right, color-mix(in srgb, var(--status) 72%, var(--lane)), var(--status));
+}
+
+@keyframes barGrows {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+/* The dots are counted from the right, so that they line up at today */
+.chart-maintenance,
+.chart-maintenance:active {
+  background: radial-gradient(circle, var(--maintained) 1.6px, transparent 2px) right center / 8px 100% repeat-x;
+}
+
+/* On the line of today: this one still goes on */
+.chart-dot {
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  border: 2px solid var(--lane);
+  border-radius: 50%;
+  background-color: var(--status);
+  pointer-events: none;
+}
+
+.chart-dot.is-ongoing::after {
   content: '';
   position: absolute;
-  inset: -3px -1px;
+  inset: 0;
+  border-radius: 50%;
+  background-color: var(--status);
+  animation: heartbeat 2.2s ease-out infinite;
 }
 
-.chart-bar.is-ongoing {
-  border-radius: 4px 0 0 4px;
-  background: linear-gradient(to right, var(--ongoing) 70%, color-mix(in srgb, var(--ongoing) 35%, var(--color-bg)));
+@keyframes heartbeat {
+  from {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+
+  70%,
+  to {
+    transform: scale(2.6);
+    opacity: 0;
+  }
 }
 
-.chart-bar.is-maintained {
-  background: var(--maintained);
+.project-chart .is-faded {
+  opacity: 0.16;
 }
 
-.chart-bar.is-faded {
-  background: color-mix(in srgb, var(--chart-bar) 18%, var(--color-bg));
+/* ---------- Legend ---------- */
+
+.chart-legend {
+  display: flex;
+  grid-column: 1 / -1;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 20px;
+  margin-top: 8px;
+}
+
+.chart-legend button {
+  padding: 4px 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  font: 600 0.78rem 'Poppins', sans-serif;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.chart-legend button::before {
+  content: '';
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 7px;
+  border-radius: 4px;
+  background-color: var(--status);
+  vertical-align: -1px;
+}
+
+.chart-legend button:hover,
+.chart-legend button[aria-pressed="true"] {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.chart-legend button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.chart-legend span {
+  font-weight: 400;
+  color: var(--color-details);
 }
 
 /* Opens under a bar that the mouse is on */
@@ -306,39 +471,63 @@ html.dark-theme {
 
 @media (prefers-reduced-motion: reduce) {
   .chart-bar,
+  .chart-maintenance,
+  .chart-dot,
   .chart-card,
   .project-row,
   .project-fold,
   .project-arrow {
     transition: none;
   }
+
+  .chart-bar,
+  .chart-dot::after {
+    animation: none !important;
+  }
 }
 
 /* ---------- Mobile ---------- */
 
 @media (max-width: 768px) {
-  #year-filter-container {
-    justify-content: flex-start;
-  }
-
   /* There is room for the options at the right of the first filters, and at the left of the last */
   .filter:not(:last-child) .year-filter-dropdown {
     right: auto;
     left: 0;
   }
 
+  #year-filter-container {
+    gap: 6px;
+  }
+
   .year-filter-btn {
-    padding: 4px 12px;
+    padding: 4px 10px;
   }
 
   .project-chart {
-    grid-template-columns: 96px minmax(0, 1fr);
+    --lane-space: 34px;
+    --month-width: 13px;
+    grid-template-columns: 104px minmax(0, 1fr);
     margin-top: 20px;
   }
 
   .chart-category {
+    padding: 0 4px 0 10px;
+  }
+
+  .chart-category strong {
     font-size: 0.68rem;
-    line-height: 1.35;
+  }
+
+  .chart-legend {
+    gap: 4px 14px;
+  }
+
+  .chart-legend button {
+    font-size: 0.74rem;
+  }
+
+  .chart-legend button::before {
+    margin-right: 5px;
   }
 
   .project-button {

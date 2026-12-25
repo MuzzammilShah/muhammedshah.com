@@ -9,9 +9,29 @@ export function getLine(entry, label) {
   return line?.slice(label.length).trim() ?? '';
 }
 
+/** "Jan 2026 - Present" as its two dates, and as months to calculate with. Nothing if there is no text */
+function readPeriod(text) {
+  if (!text) return null;
+  const [from, to = from] = text.split(' - ');
+  return {
+    from,
+    to,
+    start: toMonth(from),
+    end: Math.min(toMonth(to), THIS_MONTH),
+    isOngoing: /present/i.test(to)
+  };
+}
+
+/** "ongoing": still being built. "maintained": built, and still looked after. "finished": neither */
+function getStatus(period, maintenance) {
+  if (period.isOngoing) return 'ongoing';
+  return maintenance?.isOngoing ? 'maintained' : 'finished';
+}
+
 function readWorkProject(section) {
   const dates = getLine(section, 'Timeline:');
-  const [from, to = from] = dates.split(' - ');
+  const period = readPeriod(dates);
+  const maintenance = readPeriod(getLine(section, 'Maintained:'));
   return {
     section,
     id: section.id,
@@ -20,11 +40,11 @@ function readWorkProject(section) {
     category: section.dataset.name,
     text: cleanText(section.querySelector('p:last-of-type')),
     dates,
-    from,
-    start: toMonth(from),
-    end: Math.min(toMonth(to), THIS_MONTH),
-    isOngoing: /present/i.test(to),
-    isMaintained: getLine(section, 'Status:') === 'Maintained' // finished, and still looked after
+    from: period.from,
+    start: period.start,
+    end: period.end,
+    maintenance,
+    status: getStatus(period, maintenance)
   };
 }
 
