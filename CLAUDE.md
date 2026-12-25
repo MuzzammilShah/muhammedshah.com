@@ -57,7 +57,7 @@ Search, the filters, the chart, and the totals and latest entries on the homepag
 - An entry is `<section id="..." class="searchable-section" data-name="...">` with an `h3` title (`.skill-label` for homepage skills). The `id` must be unique on the page and should not change later, because links and search results point to it. `data-name` is the category.
 - The homepage totals count `.work-project`, `.project` and `.certification`, each on its own page. Keep that class on the element inside the section.
 - Project entries need a `<strong>Timeline:</strong>` line. The year filter counts every year in the range, and "Present" or "Since" runs up to this year.
-- A work project is a title, a `Company:` line, a `Timeline:` line such as "Mar 2026 - Present", and one short text, in that order. The chart, the list and the homepage are made from these four and `data-name`. A project that was maintained after it was built also gets a `Maintained:` line after its timeline, such as "Mar 2026 - Present". It is blue until that "Present" becomes a date. The year filter only looks at the timeline. The logo of a new company goes in `COMPANY_LOGOS` in `work-projects.js`.
+- A work project is a title, a `Company:` line, a `Timeline:` line such as "Mar 2026 - Present", and one short text, in that order. The chart, the list and the homepage are made from these four and `data-name`. A project that was maintained after it was built also gets a `Maintained:` line after its timeline, such as "Mar 2026 - Present". It is blue until that "Present" becomes a date. After that it counts as finished, and a dotted line and "Maintained until ..." keep showing how long it lasted. The year filter only looks at the timeline. The logo of a new company goes in `COMPANY_LOGOS` in `work-projects.js`.
 - In a page with filters, each category is an `h4` followed by its list of entries. `data-filters` on `#year-filter-container` names the filters. Without it, there is only Year.
 - Jobs use `data-start-date="Sep 2023"` and, once ended, `data-end-date="Jul 2024"`.
 - Posts on My Space are `.blog-post-card` inside `.blog-posts-grid`, with the category in the `h4` above. The homepage only shows posts with a full date (`01-11-2026`).
@@ -98,6 +98,7 @@ These look like things to tidy up, but each one fixes a real problem.
 - **Smooth scrolling and the page lock.** Lenis only stops behind the search popup and the sidebar because of the `overflow` transition in `base.css`. Anything that scrolls up and down by itself needs `data-lenis-prevent`, and anything that scrolls sideways `data-lenis-prevent-horizontal`.
 - **Swiping sideways.** At either end, a swipe on a trackpad would go back or forward a page, and Safari does not always respect `overscroll-behavior-x`. Use `keepSwipeInside` on everything that scrolls sideways. With a mouse or trackpad, About Me is always as tall as its tallest slide. Otherwise the pointer could end up below a short one, where the swipe is not caught.
 - **About Me on phones.** `about-swiper.js` moves the slides with the finger itself, and `touch-action` in `index.css` stops the browser from scrolling them. It uses touch events, because Safari on iPhones cancels pointer events halfway through a swipe. Do not give this back to the browser: iPhones bounce at the first and last slide, which pushes them sideways, and can stop with a slide half faded.
+- **Work projects chart.** Green is ongoing, blue is maintained, and black (light grey in the dark theme) is finished. Only ongoing projects have the pulsing dot. The blue was picked to be easy to tell from the green, so check that again before changing either. In January the new year and "Today" are close together: look at the chart with that date too after changing its sizes.
 - **Work project rows.** `work-projects.js` turns the sections from the HTML into the rows, instead of making new ones, so that links to their ids keep working.
 - **Arriving at a section.** `navigation.js` waits a moment after the page loads before it scrolls, because Safari does its own scroll to the `#section` first.
 
@@ -118,6 +119,14 @@ There are no automated tests in the repo. Check in a real browser, before and af
 1. Serve the folder, for example with "Go Live" in VS Code (port 5500) or `python3 -m http.server`. Opening the files directly does not work.
 2. Look at the changed part in both themes, at desktop and phone widths, with the keyboard, and with reduced motion on.
 3. After changing anything shared, check that the other pages still look the same.
-4. Test Safari as well as Chrome. A desktop browser does not show how the iPhone keyboard or status bar behaves, so give the owner a short list to check on a real iPhone.
+4. Test Safari as well as Chrome. A desktop browser does not show how the iPhone keyboard, status bar or swipes behave, so give the owner a short list to check on a real iPhone.
+
+What saves time and trouble:
+
+- **Swipes on a phone.** Simulated touches passed while Safari on a real iPhone did not swipe at all. Say that a swipe is fixed only after the owner has tried it. With "Go Live" running, a phone on the same Wi-Fi can open the site at the computer's own address, with port 5500.
+- **Test browsers.** Run two test scripts at a time at most, with about three pages open in each. More than that overloads the test server, and the failed downloads look like bugs in the site.
+- **Cleaning up.** Stop the servers and browsers you started, and only those: port 5500 is the owner's. Delete old screenshots and recordings when done.
+- **Screen recordings.** Take still pictures from them, about ten per second around the problem, and look at those side by side. Use `ffmpeg` if it is installed. If not, ask the owner before installing it.
+- **Dates.** The chart, the filters and the totals change with today's date. Try a later date in the test browser as well.
 
 Keep this file and `README.md` up to date when the structure or a rule changes.
