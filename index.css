@@ -350,9 +350,10 @@ html.dark-theme .site-logo .for-dark-theme {
   transition: transform 0.3s, color 0.3s;
 }
 
-.site-card:hover .site-arrow {
+/* From the top right to straight right */
+.site-card:is(:hover, :active, :focus-visible) .site-arrow {
   color: var(--color-text);
-  transform: translate(2px, -2px);
+  transform: rotate(45deg);
 }
 
 @media (prefers-reduced-motion: reduce) {
