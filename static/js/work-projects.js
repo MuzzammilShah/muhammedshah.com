@@ -58,12 +58,13 @@ function createLogo({ company }) {
   return frame;
 }
 
-/** Name, dates and category */
-function createSummary({ name, dates, from, isOngoing, category }) {
+/** Name, dates, status and category */
+function createSummary({ name, dates, from, isOngoing, isMaintained, category }) {
   const summary = createElement('span', 'project-summary');
   const details = createElement('span', 'project-dates');
   if (isOngoing) details.append(`${from} - `, createElement('span', 'project-ongoing', 'Present'));
   else details.append(dates);
+  if (isMaintained) details.append(' · ', createElement('span', 'project-maintained', 'Maintained'));
   details.append(` · ${category}`);
   summary.append(createElement('span', 'project-name', name), details);
   return summary;

@@ -23,7 +23,8 @@ function readWorkProject(section) {
     from,
     start: toMonth(from),
     end: Math.min(toMonth(to), THIS_MONTH),
-    isOngoing: /present/i.test(to)
+    isOngoing: /present/i.test(to),
+    isMaintained: getLine(section, 'Status:') === 'Maintained' // finished, and still looked after
   };
 }
 

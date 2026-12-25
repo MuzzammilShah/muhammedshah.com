@@ -6,12 +6,14 @@
 :root {
   --chart-bar: #333;
   --ongoing: #4a7c59; /* the green of the "In-Office" badge */
+  --maintained: #3f6fc4;
   --row-lit: #f4f4f5;
 }
 
 html.dark-theme {
   --chart-bar: #d0d0d0;
   --ongoing: #7abf93;
+  --maintained: #6a9ff0;
   --row-lit: #1c1c1e;
 }
 
@@ -48,10 +50,15 @@ html.dark-theme {
   color: var(--color-details);
 }
 
-.project-ongoing {
+.project-ongoing,
+.project-maintained {
   color: var(--ongoing);
   font-weight: 600;
   white-space: nowrap;
+}
+
+.project-maintained {
+  color: var(--maintained);
 }
 
 /* ---------- Chart ---------- */
@@ -153,6 +160,10 @@ html.dark-theme {
 .chart-bar.is-ongoing {
   border-radius: 4px 0 0 4px;
   background: linear-gradient(to right, var(--ongoing) 70%, color-mix(in srgb, var(--ongoing) 35%, var(--color-bg)));
+}
+
+.chart-bar.is-maintained {
+  background: var(--maintained);
 }
 
 .chart-bar.is-faded {

@@ -65,6 +65,7 @@ export function createChart(projects, { createDetails, onPoint, onChoose }) {
     const bar = createElement('div', 'chart-bar');
     const left = place(project.start);
     bar.classList.toggle('is-ongoing', project.isOngoing);
+    bar.classList.toggle('is-maintained', project.isMaintained);
     bar.style.left = `${left}%`;
     bar.style.width = `calc(${place(project.end + 1) - left}% - 2px)`;
     bar.style.setProperty('--line', line);

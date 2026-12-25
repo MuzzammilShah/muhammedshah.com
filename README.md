@@ -49,7 +49,7 @@ CLAUDE.md                  Rules and known pitfalls, for AI agents working on th
 
 **Adding an entry** (project, certification, and so on): copy an existing `<section class="searchable-section">` block on that page and give it a new, unique `id`. Search, the filters and the homepage totals pick it up by themselves. On the project pages, keep the "Timeline:" line, because the year filter reads it.
 
-**Adding a work project**: as above, in the list of its category in `work-projects/index.html`. Give it a title, a "Company:" line, a "Timeline:" line such as "Mar 2026 - Present", and one short text, and set `data-name` to the category. The chart, the list and the latest four on the homepage follow by themselves.
+**Adding a work project**: as above, in the list of its category in `work-projects/index.html`. Give it a title, a "Company:" line, a "Timeline:" line such as "Mar 2026 - Present", and one short text, and set `data-name` to the category. If it is finished but still maintained, add a "Status: Maintained" line after the timeline. The chart, the list and the latest four on the homepage follow by themselves.
 
 **Adding a post**: copy a card in `my-space/index.html` to the top of its category, with a date such as 01-11-2026. If it is one of the latest, the homepage shows it by itself. The thumbnail is a WebP file of 1280x720, quality 90, in `static/images/blog-thumbnails/`.
 
