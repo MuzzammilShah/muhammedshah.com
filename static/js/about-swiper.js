@@ -6,7 +6,6 @@
 
 import { keepSwipeInside } from './keep-swipe-inside.js';
 
-const FINGER_STARTS_PX = 8; // less than this is a tap
 const FINGER_SWIPES_PX = 30; // less than this goes back to the same slide
 const SLIDE_MS = 300;
 
@@ -131,40 +130,47 @@ function initSwiper(swiper) {
 
   /* ---------- Swiping with a finger ---------- */
 
+  // Touch events and not pointer events: iPhones cancel those once they think the page may scroll.
+  // The very first movement decides who gets the swipe, because after that it is too late to stop the page
   let finger = null;
 
-  swiper.addEventListener('pointerdown', (event) => {
-    if (event.pointerType === 'mouse' || !event.isPrimary || isFadingOver) return;
-    finger = { x: event.clientX, y: event.clientY, startSlide: null };
-  });
+  swiper.addEventListener('touchstart', (event) => {
+    const { clientX, clientY } = event.touches[0];
+    const isOneFinger = event.touches.length === 1;
+    finger = isOneFinger && !isFadingOver ? { x: clientX, y: clientY, moved: 0, startSlide: null } : null;
+  }, { passive: true });
 
-  swiper.addEventListener('pointermove', (event) => {
-    if (!finger || !event.isPrimary) return;
-    const moved = event.clientX - finger.x;
+  swiper.addEventListener('touchmove', (event) => {
+    if (!finger) return;
+    const { clientX, clientY } = event.touches[0];
+    finger.moved = clientX - finger.x;
 
     if (finger.startSlide === null) {
-      const isSideways = Math.abs(moved) > Math.abs(event.clientY - finger.y);
-      if (!isSideways || Math.abs(moved) < FINGER_STARTS_PX) return;
+      const isSideways = Math.abs(finger.moved) > Math.abs(clientY - finger.y);
+      if (!isSideways || !event.cancelable) {
+        finger = null; // up or down: scrolls the page
+        return;
+      }
       cancelAnimationFrame(nextFrame);
       finger.startSlide = heldPosition === null ? current : target; // the last swipe may still be sliding
     }
-    const progress = Math.min(Math.max(-moved / travel(), -1), 1); // one slide at a time
+    event.preventDefault();
+    const progress = Math.min(Math.max(-finger.moved / travel(), -1), 1); // one slide at a time
     heldPosition = withinSlides(finger.startSlide + progress);
     draw();
-  });
+  }, { passive: false });
 
-  function letGo(event) {
-    if (!finger || !event.isPrimary) return;
-    const { x, startSlide } = finger;
+  function letGo() {
+    if (!finger) return;
+    const { moved, startSlide } = finger;
     finger = null;
-    if (startSlide === null) return; // it was a tap, or scrolled the page
+    if (startSlide === null) return; // it was a tap
 
-    const moved = event.type === 'pointerup' ? event.clientX - x : 0;
     const step = Math.abs(moved) < FINGER_SWIPES_PX ? 0 : -Math.sign(moved);
     goTo(withinSlides(startSlide + step));
   }
-  swiper.addEventListener('pointerup', letGo);
-  swiper.addEventListener('pointercancel', letGo);
+  swiper.addEventListener('touchend', letGo);
+  swiper.addEventListener('touchcancel', letGo);
 
   /* ---------- Swiping with a trackpad ---------- */
 

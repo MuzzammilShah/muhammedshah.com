@@ -147,6 +147,13 @@ html.dark-theme .social-links a:hover {
   display: none;
 }
 
+/* Without a mouse or trackpad there is nothing to scroll with. This way, the browser never tries to */
+@media (hover: none) {
+  .aboutme-swiper {
+    overflow: hidden;
+  }
+}
+
 .aboutme-tabs button:focus-visible,
 .site-card:focus-visible {
   outline: 2px solid currentColor;
