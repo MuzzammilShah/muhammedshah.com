@@ -132,13 +132,14 @@ html.dark-theme .social-links a:hover {
 }
 
 /* A real sideways scroller in which nothing seems to move: the slides stay in place, and
-   about-swiper.js fades them according to how far it has been scrolled */
+   about-swiper.js fades them according to how far it has been scrolled, or a finger has moved */
 .aboutme-swiper {
   --travel: 180px; /* how far to swipe from one slide to the next */
   margin-bottom: 70px;
   overflow: auto hidden;
   scroll-snap-type: x mandatory;
   overscroll-behavior-x: contain;
+  touch-action: pan-y pinch-zoom; /* about-swiper.js handles sideways swipes with a finger */
   scrollbar-width: none;
 }
 

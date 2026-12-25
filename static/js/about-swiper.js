@@ -1,8 +1,14 @@
 /* About Me: three slides to swipe between, with their names as tabs.
-   The browser does the swiping. This turns how far it has been scrolled into a fade (see index.css).
+   With a mouse or trackpad, the browser scrolls, and this turns how far into a fade (see index.css).
+   A finger moves the fade directly, without scrolling. Otherwise iPhones bounce at the first and last
+   slide, which pushes them sideways, and can stop for a moment with a slide half faded.
    To add a slide, add its tab and its slide to index.html. */
 
 import { keepSwipeInside } from './keep-swipe-inside.js';
+
+const FINGER_STARTS_PX = 8; // less than this is a tap
+const FINGER_SWIPES_PX = 30; // less than this goes back to the same slide
+const SLIDE_MS = 300;
 
 const swiper = document.getElementById('aboutme-swiper');
 if (swiper) initSwiper(swiper);
@@ -18,6 +24,8 @@ function initSwiper(swiper) {
   let current = 0;
   let target = 0;
   let isFadingOver = false;
+  let heldPosition = null; // while a finger or slideTo moves the slides, instead of scrolling
+  let nextFrame;
 
   swiper.style.setProperty('--slide-count', slides.length);
   slides.forEach((_, i) => {
@@ -30,8 +38,13 @@ function initSwiper(swiper) {
   /** How far to scroll from one slide to the next */
   const travel = () => (swiper.scrollWidth - swiper.clientWidth) / (slides.length - 1);
 
+  const withinSlides = (position) => Math.min(Math.max(position, 0), slides.length - 1);
+
+  /** 0 is the first slide, 1 the second, and 0.5 is halfway between them */
+  const getPosition = () => heldPosition ?? withinSlides(swiper.scrollLeft / travel());
+
   function draw() {
-    const position = Math.min(Math.max(swiper.scrollLeft / travel(), 0), slides.length - 1);
+    const position = getPosition();
     current = Math.round(position);
 
     slides.forEach((slide, i) => {
@@ -55,26 +68,49 @@ function initSwiper(swiper) {
     stage.style.height = `${height}px`;
   }
 
-  const jumpTo = (i) => swiper.scrollTo({ left: i * travel(), behavior: 'instant' });
+  function jumpTo(i) {
+    cancelAnimationFrame(nextFrame);
+    heldPosition = null;
+    swiper.scrollTo({ left: i * travel(), behavior: 'instant' });
+    draw();
+  }
 
-  /** To the slide next to this one: scroll there. Further away: fade straight over, so that the
+  function slideTo(i) {
+    cancelAnimationFrame(nextFrame);
+    const from = getPosition();
+    const startTime = performance.now();
+
+    function step(now) {
+      const progress = Math.min(Math.max((now - startTime) / SLIDE_MS, 0), 1);
+      if (progress === 1) {
+        jumpTo(i);
+        return;
+      }
+      heldPosition = from + (i - from) * (1 - (1 - progress) ** 2); // slows down towards the end
+      draw();
+      nextFrame = requestAnimationFrame(step);
+    }
+    nextFrame = requestAnimationFrame(step);
+  }
+
+  /** To the slide next to this one: slide there. Further away: fade straight over, so that the
       slides in between are never seen */
   function goTo(i) {
     target = i;
     if (isFadingOver) return; // it ends on the latest target
     if (calmMotion.matches) jumpTo(i);
-    else if (Math.abs(i - current) < 2) swiper.scrollTo({ left: i * travel(), behavior: 'smooth' });
+    else if (Math.abs(i - current) < 2) slideTo(i);
     else fadeOver();
   }
 
   async function fadeOver() {
     isFadingOver = true;
+    cancelAnimationFrame(nextFrame);
     const heightBefore = stage.offsetHeight;
     const fadeOut = stage.animate({ opacity: [1, 0] }, { duration: 200, easing: 'ease', fill: 'forwards' });
     await fadeOut.finished;
 
     jumpTo(target);
-    draw();
     fadeOut.cancel();
     stage.animate({ opacity: [0, 1] }, { duration: 200, easing: 'ease' });
     stage.animate({ height: [`${heightBefore}px`, stage.style.height] }, { duration: 250, easing: 'ease' });
@@ -92,6 +128,45 @@ function initSwiper(swiper) {
       goTo(next);
     });
   });
+
+  /* ---------- Swiping with a finger ---------- */
+
+  let finger = null;
+
+  swiper.addEventListener('pointerdown', (event) => {
+    if (event.pointerType === 'mouse' || !event.isPrimary || isFadingOver) return;
+    finger = { x: event.clientX, y: event.clientY, startSlide: null };
+  });
+
+  swiper.addEventListener('pointermove', (event) => {
+    if (!finger || !event.isPrimary) return;
+    const moved = event.clientX - finger.x;
+
+    if (finger.startSlide === null) {
+      const isSideways = Math.abs(moved) > Math.abs(event.clientY - finger.y);
+      if (!isSideways || Math.abs(moved) < FINGER_STARTS_PX) return;
+      cancelAnimationFrame(nextFrame);
+      finger.startSlide = heldPosition === null ? current : target; // the last swipe may still be sliding
+    }
+    const progress = Math.min(Math.max(-moved / travel(), -1), 1); // one slide at a time
+    heldPosition = withinSlides(finger.startSlide + progress);
+    draw();
+  });
+
+  function letGo(event) {
+    if (!finger || !event.isPrimary) return;
+    const { x, startSlide } = finger;
+    finger = null;
+    if (startSlide === null) return; // it was a tap, or scrolled the page
+
+    const moved = event.type === 'pointerup' ? event.clientX - x : 0;
+    const step = Math.abs(moved) < FINGER_SWIPES_PX ? 0 : -Math.sign(moved);
+    goTo(withinSlides(startSlide + step));
+  }
+  swiper.addEventListener('pointerup', letGo);
+  swiper.addEventListener('pointercancel', letGo);
+
+  /* ---------- Swiping with a trackpad ---------- */
 
   keepSwipeInside(swiper);
   swiper.addEventListener('scroll', draw, { passive: true });
