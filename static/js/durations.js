@@ -13,7 +13,11 @@ export function getJobs() {
   });
 }
 
-function formatDuration(totalMonths) {
+/** Months worked at all companies together */
+export const getTotalMonths = () => getJobs().reduce((total, job) => total + job.months, 0);
+
+/** 43 as "3 yrs 7 mo" */
+export function formatDuration(totalMonths) {
   const years = Math.floor(totalMonths / 12);
   const months = totalMonths % 12;
   const parts = [];

@@ -36,7 +36,7 @@ export function findWords(text, words) {
 /* ---------- Reading the pages ---------- */
 
 function readSection(section, { page, url }) {
-  const titleElement = section.querySelector('h3, .skill-label');
+  const titleElement = section.querySelector('h3');
   const title = cleanText(titleElement);
   const text = cleanText(section);
 

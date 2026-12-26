@@ -39,12 +39,13 @@ CLAUDE.md                  Rules and known pitfalls, for AI agents working on th
 | --- | --- |
 | Menu items in the sidebar | `menuItems` in `static/js/sidebar.js` |
 | Header icons or the Chat AI button | `static/js/layout.js` |
-| Light and dark colours | the top of `static/css/base.css` |
+| Light and dark colours, text sizes | the top of `static/css/base.css` |
 | Pages covered by search | the top of `static/js/search-index.js` |
 | Suggestions in search | the top of `static/js/search.js` |
 | How many posts the homepage shows | the top of `static/js/latest-posts.js` |
 | How many work projects the homepage shows | the top of `static/js/latest-work-projects.js` |
 | Company logos on Work Projects | the top of `static/js/work-projects.js` |
+| What Work Projects can be filtered by | `data-filters` in `work-projects/index.html` |
 | How one page looks | the CSS file in that page's folder |
 
 **Adding an entry** (project, certification, and so on): copy an existing `<section class="searchable-section">` block on that page and give it a new, unique `id`. Search, the filters and the homepage totals pick it up by themselves. On the project pages, keep the "Timeline:" line, because the year filter reads it.

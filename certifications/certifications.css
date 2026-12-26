@@ -4,17 +4,12 @@
   margin-bottom: 3px;
 }
 
-.certification p {
-  font-size: 0.8rem;
-}
-
 @media (max-width: 768px) {
   .certifications {
     margin: 15px 0 50px 0;
   }
 
   .certification h3 {
-    font-size: 0.95rem;
     margin-bottom: 2px;
   }
 

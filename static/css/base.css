@@ -13,6 +13,7 @@
   --color-card: #ffffff;
   --color-card-border: #ddd;
   --color-card-border-hover: #333;
+  --color-ongoing: #4a7c59; /* still going on: the current job, unfinished projects */
   --color-match: rgba(66, 165, 245, 0.28); /* behind words that match a search */
 }
 
@@ -26,7 +27,20 @@ html.dark-theme {
   --color-card: #1a1a1a;
   --color-card-border: #444;
   --color-card-border-hover: #ddd;
+  --color-ongoing: #7abf93;
   --color-match: rgba(66, 165, 245, 0.4);
+}
+
+/* ---------- Text sizes ----------
+   One size for each kind of text, on every page. The sizes for phones are at the end of this file */
+
+:root {
+  --size-heading: 1.4rem; /* the heading of a page, or of a section on the homepage */
+  --size-subheading: 1.1rem; /* what entries are grouped by: category, year, company */
+  --size-title: 1rem; /* the title of an entry */
+  --size-text: 0.9rem;
+  --size-details: 0.85rem; /* dates and durations */
+  --size-label: 0.8125rem; /* buttons and skill labels */
 }
 
 /* ---------- Reset and layout ---------- */
@@ -70,14 +84,15 @@ html.lenis-autoToggle {
 /* ---------- Text ---------- */
 
 h2 {
-  font-size: 1.6rem;
+  font-size: var(--size-heading);
   margin-top: 60px;
   padding-bottom: 10px;
   text-align: center;
+  text-wrap: balance; /* no single word on the last line */
 }
 
 h4 {
-  font-size: 1.3rem;
+  font-size: var(--size-subheading);
   margin-top: 60px;
   border-bottom: 2px solid var(--color-border);
   padding-bottom: 5px;
@@ -179,12 +194,32 @@ footer {
   }
 }
 
+/* ---------- Pulse of a dot that stands for something ongoing ---------- */
+
+@keyframes heartbeat {
+  from {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+
+  70%,
+  to {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
 /* ---------- No blue tap highlight on phones ----------
    These also clear the background of a pressed div or button, so components that
    need to keep theirs while pressed set it again in their own :active rule. */
 
 button, a, div, svg {
   -webkit-tap-highlight-color: transparent;
+}
+
+/* Phones take two quick taps close together for a double tap, and zoom in */
+button {
+  touch-action: manipulation;
 }
 
 button:focus, a:focus, div:focus, svg:focus {
@@ -199,19 +234,26 @@ button:active, a:active, div:active, svg:active {
 /* ---------- Mobile ---------- */
 
 @media (max-width: 768px) {
+  :root {
+    --size-heading: 1.3rem;
+    --size-subheading: 1rem;
+    --size-title: 0.92rem;
+    --size-text: 0.85rem;
+    --size-details: 0.8rem;
+    --size-label: 0.75rem;
+  }
+
   .container {
     padding: 0 15px;
   }
 
   h2 {
-    font-size: 1.4rem;
     font-weight: 600;
     padding-bottom: 8px;
     line-height: 1.3;
   }
 
   h4 {
-    font-size: 1.1rem;
     margin-top: 40px;
     padding-bottom: 4px;
     line-height: 1.3;

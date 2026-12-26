@@ -13,7 +13,6 @@ import './about-swiper.js';
 import './latest-posts.js';
 import './latest-work-projects.js';
 import './blog-carousel.js';
-import './skills-tabs.js';
 import './durations.js';
 import './loading-screen.js';
 import './footer.js';

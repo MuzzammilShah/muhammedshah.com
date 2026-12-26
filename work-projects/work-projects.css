@@ -5,7 +5,6 @@
 
 :root {
   --chart-bar: #333;
-  --ongoing: #4a7c59; /* the green of the "In-Office" badge */
   --maintained: #3f6fc4;
   --lane: #f5f5f6;
   --row-lit: #f4f4f5;
@@ -13,7 +12,6 @@
 
 html.dark-theme {
   --chart-bar: #d0d0d0;
-  --ongoing: #7abf93;
   --maintained: #6a9ff0;
   --lane: #1a1a1c;
   --row-lit: #1c1c1e;
@@ -39,14 +37,14 @@ html.dark-theme {
 
 .project-name {
   display: block;
-  font-size: 1rem;
+  font-size: var(--size-title);
   font-weight: 600;
   line-height: 1.35;
 }
 
 .project-dates {
   display: block;
-  font-size: 0.8rem;
+  font-size: var(--size-details);
   font-weight: 400;
   line-height: 1.5;
   color: var(--color-details);
@@ -54,7 +52,7 @@ html.dark-theme {
 
 .project-ongoing,
 .project-maintained {
-  color: var(--ongoing);
+  color: var(--color-ongoing);
   font-weight: 600;
   white-space: nowrap;
 }
@@ -81,7 +79,7 @@ html.dark-theme {
 }
 
 .project-chart .is-ongoing {
-  --status: var(--ongoing);
+  --status: var(--color-ongoing);
 }
 
 .project-chart .is-maintained {
@@ -270,19 +268,6 @@ html.dark-theme {
   animation: heartbeat 2.2s ease-out infinite;
 }
 
-@keyframes heartbeat {
-  from {
-    transform: scale(1);
-    opacity: 0.6;
-  }
-
-  70%,
-  to {
-    transform: scale(2.6);
-    opacity: 0;
-  }
-}
-
 .project-chart .is-faded {
   opacity: 0.16;
 }
@@ -387,7 +372,7 @@ html.dark-theme {
 
 .project-year {
   margin: 26px 0 4px;
-  font-size: 1.15rem;
+  font-size: var(--size-subheading);
 }
 
 .project-row {
@@ -489,20 +474,6 @@ html.dark-theme {
 /* ---------- Mobile ---------- */
 
 @media (max-width: 768px) {
-  /* There is room for the options at the right of the first filters, and at the left of the last */
-  .filter:not(:last-child) .year-filter-dropdown {
-    right: auto;
-    left: 0;
-  }
-
-  #year-filter-container {
-    gap: 6px;
-  }
-
-  .year-filter-btn {
-    padding: 4px 10px;
-  }
-
   .project-chart {
     --lane-space: 34px;
     --month-width: 13px;
@@ -532,14 +503,6 @@ html.dark-theme {
 
   .project-button {
     gap: 10px;
-  }
-
-  .project-name {
-    font-size: 0.92rem;
-  }
-
-  .project-dates {
-    font-size: 0.74rem;
   }
 
   .project-text p {

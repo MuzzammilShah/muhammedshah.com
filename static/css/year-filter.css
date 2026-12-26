@@ -1,9 +1,8 @@
-/* Filters: certifications, work projects and personal projects. Most pages only have "Year" */
+/* Filter: certifications, work projects and personal projects. One button on every page */
 
 #year-filter-container {
   display: flex;
   justify-content: flex-end;
-  gap: 8px;
   margin-top: 20px;
 }
 
@@ -29,7 +28,8 @@
 }
 
 .year-filter-btn:focus-visible,
-.year-option:focus-visible {
+.year-option:focus-visible,
+.filter-clear:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 2px;
 }
@@ -61,7 +61,7 @@
 
 /* Keep backgrounds while pressed (see the tap highlight note in base.css) */
 .year-filter-dropdown:active {
-  background: #fff;
+  background: var(--dropdown-bg);
 }
 
 .year-option:active {
@@ -76,8 +76,13 @@
   position: absolute;
   top: calc(100% + 8px);
   right: 0;
+  --dropdown-bg: #fff;
   min-width: 120px;
-  background: #fff;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  touch-action: manipulation; /* no zooming in after quick taps (see base.css) */
+  background: var(--dropdown-bg);
   border-radius: 12px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
   padding: 8px;
@@ -120,6 +125,76 @@
 
 .year-option:last-child {
   margin-bottom: 0;
+}
+
+/* Only there while something is chosen. Stays in view when the options scroll */
+.filter-clear,
+.filter-clear:active {
+  background-color: var(--dropdown-bg);
+}
+
+.filter-clear {
+  position: sticky;
+  bottom: -8px; /* the padding of the dropdown */
+  display: block;
+  width: calc(100% + 16px);
+  margin: 8px -8px -8px;
+  padding: 11px 22px;
+  border: 0;
+  border-top: 1px solid color-mix(in srgb, var(--color-border) 60%, transparent);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  color: var(--color-details);
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.filter-clear[hidden] {
+  display: none;
+}
+
+.filter-clear:hover {
+  color: var(--color-text);
+}
+
+.filter-clear:focus-visible {
+  outline-offset: -4px;
+}
+
+/* ---------- Several groups of options in one dropdown ---------- */
+
+.is-merged .filter-group + .filter-group {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid color-mix(in srgb, var(--color-border) 60%, transparent);
+}
+
+.filter-heading {
+  display: block;
+  padding: 6px 14px 4px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-details);
+}
+
+.is-merged .year-option {
+  margin: 2px 0;
+  padding-block: 7px;
+}
+
+/* Years are short, so two fit beside each other */
+.is-merged .filter-group[data-name="Year"] {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 4px;
+}
+
+.is-merged .filter-group[data-name="Year"] .filter-heading {
+  grid-column: 1 / -1;
 }
 
 .year-option:hover {
@@ -202,7 +277,7 @@ html.dark-theme .year-filter-btn.has-selection:hover {
 }
 
 html.dark-theme .year-filter-dropdown {
-  background: #1a1a1a;
+  --dropdown-bg: #1a1a1a;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4), 0 0 1px rgba(255, 255, 255, 0.1);
 }
 
@@ -245,5 +320,9 @@ html.dark-theme .year-remove {
   .year-option {
     padding: 8px 12px;
     font-size: 13px;
+  }
+
+  .filter-heading {
+    padding-inline: 12px;
   }
 }

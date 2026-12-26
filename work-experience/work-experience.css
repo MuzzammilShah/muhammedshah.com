@@ -2,44 +2,67 @@
 
 .timeline {
   margin: 40px 0;
+  border-left: 2px solid var(--color-border);
 }
 
-.timeline-item h3 {
-  font-size: 1.3rem;
+.timeline-item {
+  margin: 20px 0;
+  padding-left: 20px;
 }
 
 /* ---------- Roles ---------- */
 
 .timeline-subitem {
-  padding-bottom: 20px;
+  --dot-middle: 23px; /* the middle of the first line of the title */
+  --dot-left: -25px;
+  margin-top: 10px;
+  padding: 0 0 20px 70px;
+}
+
+.timeline-subitem p {
+  margin-bottom: 20px;
+}
+
+.timeline-subitem p:has(em) { /* the date line */
+  margin-bottom: 10px;
+  font-size: var(--size-details);
+  font-weight: bold;
 }
 
 .timeline-subitem h3 {
-  font-size: 1.1rem;
   margin-bottom: 2px;
   padding-top: 10px;
 }
 
-/* Dot on the timeline beside each role */
-.timeline-subitem::before {
+/* The same role in an earlier year, with its own dot on the timeline */
+.earlier-period {
+  position: relative;
+  margin-top: 24px;
+}
+
+.earlier-period::before {
   content: '';
+  position: absolute;
+  top: 7px;
+  left: -95px;
   width: 8px;
   height: 8px;
-  background-color: var(--color-border);
   border-radius: 50%;
-  position: absolute;
-  left: -25px;
-  top: 21px;
+  background-color: var(--color-border);
 }
 
 .timeline-subitem a {
   text-decoration: underline;
   color: inherit;
-  transition: all 0.3s ease;
 }
 
 .timeline-subitem a:hover {
   text-decoration: none;
+}
+
+.timeline-subitem a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
 }
 
 .timeline-subitem p.skill-tag {
@@ -58,16 +81,22 @@
   }
 
   .timeline-item h3 {
-    font-size: 1.1rem;
     line-height: 1.3;
   }
 
+  /* The text starts below the logo, to have the full width */
   .timeline-subitem {
-    padding-bottom: 15px;
+    --dot-middle: 18px;
+    --dot-left: -20px;
+    padding: 0 0 15px;
+  }
+
+  .earlier-period::before {
+    top: 6px;
+    left: -20px;
   }
 
   .timeline-subitem h3 {
-    font-size: 0.95rem;
     padding-top: 8px;
   }
 
@@ -75,27 +104,11 @@
     margin-bottom: 15px;
   }
 
-  .timeline-subitem::before {
-    left: -20px;
-    top: 15px;
-  }
-
-  .timeline-subitem a {
-    font-size: 0.85rem;
-    font-weight: 700;
-    line-height: 1.5;
-  }
-
-  html.dark-theme .timeline-subitem a {
-    color: #d0d0d0;
-  }
-
-  html.dark-theme .timeline-subitem a:hover {
-    color: #e0e0e0;
+  .timeline-subitem p:has(em) {
+    margin-bottom: 8px;
   }
 
   .timeline-subitem p.skill-tag {
-    font-size: 12px;
     line-height: 1.4;
     margin-bottom: 4px;
   }

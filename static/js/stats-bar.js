@@ -1,7 +1,8 @@
 /* Homepage stats bar: works out each number, then counts up to it.
    Project and certification totals come from counting the entries on their own pages. */
 
-import { getJobs } from './durations.js';
+import { createElement } from './create-element.js';
+import { formatDuration, getTotalMonths } from './durations.js';
 import { readPage } from './read-page.js';
 
 const COUNT_UP_MS = 1200;
@@ -14,33 +15,27 @@ async function countOnPage(url, selector) {
   }
 }
 
-function yearsOfExperience() {
-  const months = getJobs().reduce((total, job) => total + job.months, 0);
-  return Math.round((months / 12) * 10) / 10;
+function showNumber(element, number) {
+  element.textContent = number;
 }
 
-function setTarget(id, value, isDecimal = false) {
-  const el = document.querySelector(`#${id} .stat-number`);
-  if (!el) return;
-  el.dataset.target = value;
-  if (isDecimal) el.dataset.decimal = 'true';
+/** "3 yrs 7 mo", with the words smaller than the numbers */
+function showDuration(element, months) {
+  const parts = formatDuration(months).split(/\b(?=[a-z])|(?= )/).map((part) => (
+    /[a-z]/.test(part) ? createElement('span', 'stat-unit', part) : part
+  ));
+  element.replaceChildren(...parts);
 }
 
-function countUp(el) {
-  const target = parseFloat(el.dataset.target);
-  const isDecimal = el.dataset.decimal === 'true';
+function countUp(id, target, show = showNumber) {
+  const element = document.querySelector(`#${id} .stat-number`);
+  if (!element) return;
   const start = performance.now();
 
   function step(now) {
     const progress = Math.min((now - start) / COUNT_UP_MS, 1);
-    const current = (1 - Math.pow(1 - progress, 3)) * target; // slows down towards the end
-
-    if (progress < 1) {
-      el.textContent = isDecimal ? current.toFixed(1) : Math.floor(current);
-      requestAnimationFrame(step);
-    } else {
-      el.textContent = isDecimal ? target.toFixed(1) : target;
-    }
+    show(element, Math.floor((1 - Math.pow(1 - progress, 3)) * target)); // slows down towards the end
+    if (progress < 1) requestAnimationFrame(step);
   }
   requestAnimationFrame(step);
 }
@@ -53,10 +48,8 @@ export async function startStatsBar() {
     countOnPage('/certifications/', '.certification')
   ]);
 
-  setTarget('stat-experience', yearsOfExperience(), true);
-  setTarget('stat-work-projects', workProjects);
-  setTarget('stat-personal-projects', personalProjects);
-  setTarget('stat-certifications', certifications);
-
-  document.querySelectorAll('.stat-number[data-target]').forEach(countUp);
+  countUp('stat-experience', getTotalMonths(), showDuration);
+  countUp('stat-work-projects', workProjects);
+  countUp('stat-personal-projects', personalProjects);
+  countUp('stat-certifications', certifications);
 }

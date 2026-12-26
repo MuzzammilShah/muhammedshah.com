@@ -1,33 +1,54 @@
-/* Work experience timeline: homepage and work experience page */
-
-.timeline {
-  border-left: 2px solid var(--color-border);
-}
-
-.timeline-item {
-  margin: 20px 0;
-  padding-left: 20px;
-  position: relative;
-}
+/* Work experience: homepage and work experience page. How the roles are laid out is in the CSS of each
+   page. Each sets --dot-middle and --dot-left, for where the dot beside a role is */
 
 .timeline-item p {
-  font-size: 0.9rem;
+  font-size: var(--size-text);
 }
 
-/* A role within a company */
+.title-with-logo h3 {
+  font-size: var(--size-subheading);
+}
+
+.timeline-subitem h3 {
+  font-size: var(--size-title);
+}
+
+/* ---------- Dot beside each role ---------- */
+
 .timeline-subitem {
-  margin-top: 10px;
-  padding-left: 70px;
   position: relative;
 }
 
-.timeline-subitem p {
-  margin-bottom: 20px;
+.timeline-subitem::before,
+.timeline-subitem:has(.present)::after {
+  content: '';
+  position: absolute;
+  top: calc(var(--dot-middle) - 4px);
+  left: var(--dot-left);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--color-border);
 }
 
-.timeline-subitem p:has(em) { /* the date line */
-  margin-bottom: 10px;
-  font-weight: bold;
+/* The current role: "Present" in its dates has the class "present" */
+.present {
+  color: var(--color-ongoing);
+}
+
+.timeline-subitem:has(.present)::before,
+.timeline-subitem:has(.present)::after {
+  background-color: var(--color-ongoing);
+}
+
+.timeline-subitem:has(.present)::after {
+  animation: heartbeat 2.2s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timeline-subitem:has(.present)::after {
+    animation: none;
+  }
 }
 
 /* ---------- Company name and details ---------- */
@@ -62,7 +83,7 @@
 }
 
 .work-type-office {
-  color: #4a7c59;
+  color: var(--color-ongoing);
 }
 
 .work-type-remote {
@@ -71,10 +92,6 @@
 
 html.dark-theme .company-location {
   color: #ddd;
-}
-
-html.dark-theme .work-type-office {
-  color: #7abf93;
 }
 
 html.dark-theme .work-type-remote {
@@ -87,7 +104,7 @@ html.dark-theme .work-type-remote {
   display: inline-flex;
   align-items: center;
   margin-left: 1px;
-  font-size: 0.85rem;
+  font-size: var(--size-details);
   font-weight: 400;
   color: #999;
   vertical-align: middle;
@@ -108,26 +125,13 @@ html.dark-theme .active-position .duration-text {
 }
 
 @media (max-width: 768px) {
-  .timeline-subitem {
-    padding-left: 55px;
-  }
-
   .timeline-item p {
-    font-size: 0.85rem;
     line-height: 1.5;
-  }
-
-  .timeline-subitem p:has(em) {
-    margin-bottom: 8px;
   }
 
   .company-location,
   .work-type-badge {
     font-size: 0.50rem;
     padding: 2px 5px;
-  }
-
-  .duration-text {
-    font-size: 0.75rem;
   }
 }
