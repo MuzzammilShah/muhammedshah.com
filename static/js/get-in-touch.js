@@ -1,5 +1,5 @@
 /* "get in touch" in About Me: dims the page for a moment, so that the icons at the top which lead to
-   a way to reach me stand out. Those have a data-contact in index.html, with the name to show.
+   a way to reach me stand out. Those have data-contact in index.html.
    Nothing is blocked meanwhile: whatever is clicked works straight away. How it looks is in index.css. */
 
 import { scrollPageTo } from './smooth-scroll.js';
