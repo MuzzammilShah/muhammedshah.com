@@ -70,7 +70,7 @@ header p {
 }
 
 .social-links {
-  --icon-shadow: 0 0 24px rgba(0, 0, 0, 0.18); /* around an icon that stands out */
+  --icon-shadow: 0 0 24px rgba(0, 0, 0, 0.49); /* around an icon that stands out */
   margin-top: 10px;
   display: flex;
   justify-content: center;
