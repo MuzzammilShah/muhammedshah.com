@@ -40,6 +40,7 @@ CLAUDE.md                  Rules and known pitfalls, for AI agents working on th
 | Menu items in the sidebar | `menuItems` in `static/js/sidebar.js` |
 | Header icons or the Chat AI button | `static/js/layout.js` |
 | Light and dark colours, text sizes | the top of `static/css/base.css` |
+| Icons at the top of the homepage | `.social-links` in `index.html` |
 | Pages covered by search | the top of `static/js/search-index.js` |
 | Suggestions in search | the top of `static/js/search.js` |
 | How many posts the homepage shows | the top of `static/js/latest-posts.js` |

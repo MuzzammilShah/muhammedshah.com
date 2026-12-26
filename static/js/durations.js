@@ -5,7 +5,7 @@
 import { THIS_MONTH, toMonth } from './dates.js';
 
 /** Every job on the page, with its length in months (up to today if it is ongoing) */
-export function getJobs() {
+function getJobs() {
   return [...document.querySelectorAll('[data-start-date]')].map((element) => {
     const { startDate, endDate } = element.dataset;
     const months = (endDate ? toMonth(endDate) : THIS_MONTH) - toMonth(startDate);

@@ -10,6 +10,7 @@ import './navigation.js';
 import './work-projects.js';
 import './year-filter.js';
 import './about-swiper.js';
+import './get-in-touch.js';
 import './latest-posts.js';
 import './latest-work-projects.js';
 import './blog-carousel.js';

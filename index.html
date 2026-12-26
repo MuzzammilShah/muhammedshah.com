@@ -42,22 +42,23 @@
       <h1>Muhammed Shah</h1>
       <p>AI Software Engineer</p>
       <div class="social-links">
-        <a href="https://www.linkedin.com/in/muhammed-shah" target="_blank" title="LinkedIn">
+        <a href="https://www.linkedin.com/in/muhammed-shah" target="_blank" data-name="LinkedIn" data-contact>
           <img src="static/images/linkedin.png" alt="LinkedIn" width="18">
         </a>
-        <a href="https://github.com/MuzzammilShah" target="_blank" title="GitHub">
+        <a href="https://github.com/MuzzammilShah" target="_blank" data-name="GitHub" data-contact>
           <img src="static/images/github.png" alt="GitHub" width="18">
         </a>
-        <a href="mailto:muhammed.muzzammilshah@gmail.com?subject=Hello from your website! 👋&body=Hi Muhammed, I just clicked through from your website and wanted to reach out." target="_blank" rel="noopener noreferrer" title="Email">
+        <a href="mailto:muhammed.muzzammilshah@gmail.com?subject=Hello from your website! 👋&body=Hi Muhammed, I just clicked through from your website and wanted to reach out." target="_blank" rel="noopener noreferrer" data-name="Email" data-contact>
           <img src="static/images/gmail.png" alt="Gmail" width="18">
         </a>
-        <a href="https://huggingface.co/MuzzammilShah" target="_blank" title="HuggingFace">
+        <!-- Hugging Face and LeetCode: uncomment to display -->
+        <!-- <a href="https://huggingface.co/MuzzammilShah" target="_blank" data-name="Hugging Face">
           <img src="static/images/huggingface.png" alt="HuggingFace" width="18">
         </a>
-        <a href="https://leetcode.com/u/MuzzammilShah" target="_blank" title="Leetcode">
+        <a href="https://leetcode.com/u/MuzzammilShah" target="_blank" data-name="LeetCode">
           <img src="static/images/leetcode.png" alt="Leetcode" width="18">
-        </a>
-        <a href="https://drive.google.com/drive/folders/1SrIzAWKZIBXWnKFRl6IoKaohOvjIC5I7?usp=sharing" target="_blank" title="Download Resume">
+        </a> -->
+        <a href="https://drive.google.com/drive/folders/1SrIzAWKZIBXWnKFRl6IoKaohOvjIC5I7?usp=sharing" target="_blank" data-name="Resume" data-contact>
           <img src="static/images/download-resume.png" alt="Download Resume" width="18">
         </a>
       </div>
@@ -80,8 +81,8 @@
             <!-- Overview -->
             <div class="aboutme-slide" role="tabpanel" id="aboutme-overview" aria-labelledby="aboutme-tab-overview">
               <p><strong>Hello</strong>, I'm Muhammed Muzzammil Shah.</p>
-              <p>My expertise includes using AI architectures and techniques to design and implement practical AI solutions such as AI-powered chatbots, Agentic systems, or adding Intelligent capabilities to existing software. I also have good foundation and hands-on experience in System design, Full-stack development and DevOps to bring end-to-end systems to life.</p>
-              <p><strong>What you will find in this site</strong><br>This website is my technical profile. You can explore my Work Experience, Projects, Certifications, and more. Each section has its own dedicated page if you’d like a deeper look.</p>
+              <p>I'm an AI Software Engineer focused on <strong>Applied AI and full-stack software development</strong>. My work involves designing and implementing practical AI solutions, including LLM-powered applications, RAG systems, and agentic workflows, as well as integrating intelligent capabilities into existing software to solve real-world business problems.</p>
+              <p>Alongside AI engineering, I work across <strong>system design, API and data integrations, testing, and deployment</strong>. I enjoy taking solutions from an initial requirement through technical design and implementation to a working, reliable system.</p>
 
               <!-- Stats Bar -->
               <div class="stats-bar" id="stats-bar">
@@ -145,11 +146,13 @@
               <div>
                 <p>It all started back in 2014 when I first saw my uncle working his magic with lines of code (lowkey a Tony Stark vibes moment). Since then, I've been hooked on programming!</p>
                 <p>Fast forward to today, and I'm proud to be working in the dynamic field of AI. Through it all, I still keep my uncle's favorite Steve Jobs quote close to heart: <em>"If you're afraid of failing you won't get very far."</em></p>
+                <p><strong>What you will find on this site</strong><br>This website is my technical portfolio. Explore my work experience, projects, technical skills, certifications, and personal experiments to learn more about what I've built and the technologies I've worked with.</p>
               </div>
             </div>
 
             <!-- Sites: a dark logo for the light theme, and a light one for the dark theme -->
             <div class="aboutme-slide" role="tabpanel" id="aboutme-sites" aria-labelledby="aboutme-tab-sites">
+              <p><strong>Interested in what I do?</strong> Explore my projects, take a look at my work, or feel free to <button type="button" class="contact-link" id="get-in-touch">get in touch</button>.</p>
               <div class="site-cards">
                 <a class="site-card" href="https://docs.muhammedshah.com" target="_blank" rel="noopener noreferrer">
                   <span class="site-logo">
@@ -532,6 +535,9 @@
     <footer id="footer"></footer>
 
   </div>
+
+  <!-- Dims the page for a moment after a click on "get in touch" -->
+  <div class="contact-dimmer"></div>
 
   <!-- Search popup -->
   <site-search></site-search>

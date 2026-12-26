@@ -14,6 +14,7 @@
   --color-card-border: #ddd;
   --color-card-border-hover: #333;
   --color-ongoing: #4a7c59; /* still going on: the current job, unfinished projects */
+  --color-dim: rgba(0, 0, 0, 0.18); /* over the page, behind the sidebar and "get in touch" */
   --color-match: rgba(66, 165, 245, 0.28); /* behind words that match a search */
 }
 
@@ -28,6 +29,7 @@ html.dark-theme {
   --color-card-border: #444;
   --color-card-border-hover: #ddd;
   --color-ongoing: #7abf93;
+  --color-dim: rgba(0, 0, 0, 0.5);
   --color-match: rgba(66, 165, 245, 0.4);
 }
 
