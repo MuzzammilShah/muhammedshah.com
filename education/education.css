@@ -1,9 +1,5 @@
 /* Education page. Shared styles are in /static/css/ */
 
-h4 {
-  font-size: 1.2rem;
-}
-
 .education-item h3 {
   padding-top: 20px;
 }
@@ -16,10 +12,6 @@ h4 {
 }
 
 @media (max-width: 768px) {
-  h4 {
-    font-size: 1.1rem;
-  }
-
   .education {
     margin: 15px 0 50px 0;
   }

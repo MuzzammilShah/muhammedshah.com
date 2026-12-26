@@ -6,7 +6,6 @@
 /* ---------- Headings and spacing ---------- */
 
 h2 {
-  font-size: 1.5rem;
   margin-top: 40px;
   border-bottom: 2px solid var(--color-border);
   padding-bottom: 5px;
@@ -33,13 +32,6 @@ h2 .read-more:hover {
 .education-item,
 .work-project {
   margin-bottom: 20px;
-}
-
-/* The titles of all entries are as large as each other */
-.project h3,
-.education-item h3,
-.work-project h3 {
-  font-size: 1rem;
 }
 
 .certification h3 {
@@ -208,7 +200,7 @@ html.dark-theme .social-links a:hover {
 }
 
 .aboutme-slide p {
-  font-size: 0.9rem;
+  font-size: var(--size-text);
 }
 
 .aboutme-slide p + p {
@@ -527,11 +519,6 @@ html.dark-theme .stat-item {
   margin-bottom: 10px;
 }
 
-.blog-post-title {
-  font-size: 1rem;
-  line-height: 1.4;
-}
-
 .blog-nav-arrow {
   position: absolute;
   top: 95px; /* lines up with the middle of the cards */
@@ -603,10 +590,6 @@ html.dark-theme .blog-nav-arrow:hover {
   margin-top: 0;
 }
 
-.timeline-item h3 {
-  font-size: 1.1rem;
-}
-
 .timeline-item > section {
   --dot-middle: 11px; /* the middle of the first line of the title */
   position: relative;
@@ -645,12 +628,11 @@ html.dark-theme .blog-nav-arrow:hover {
 }
 
 .timeline-subitem h3 {
-  font-size: 1rem;
   line-height: 1.4;
 }
 
 .timeline-subitem p { /* the dates */
-  font-size: 0.85rem;
+  font-size: var(--size-details);
   color: var(--color-details);
 }
 
@@ -697,7 +679,6 @@ html.dark-theme .blog-nav-arrow:hover {
 
 @media (max-width: 768px) {
   h2 {
-    font-size: 1.3rem;
     margin-top: 30px;
     padding-bottom: 4px;
   }
@@ -708,22 +689,19 @@ html.dark-theme .blog-nav-arrow:hover {
     line-height: 1.3;
   }
 
-  /* The titles of all entries, a little smaller than on a computer */
   h3,
   .project h3,
   .education-item h3,
   .work-project h3,
   .certification h3,
-  .timeline-subitem h3,
-  .blog-post-title {
-    font-size: 0.92rem;
+  .timeline-subitem h3 {
     line-height: 1.3;
     margin-bottom: 4px;
   }
 
   p,
   .aboutme-slide p {
-    font-size: 0.85rem;
+    font-size: var(--size-text);
     line-height: 1.5;
   }
 
@@ -732,10 +710,6 @@ html.dark-theme .blog-nav-arrow:hover {
     --logo-size: 44px;
     --logo-space: 12px;
     margin-top: 24px;
-  }
-
-  .timeline-item .title-with-logo h3 {
-    font-size: 1rem;
   }
 
   .timeline-item > section {
@@ -748,10 +722,6 @@ html.dark-theme .blog-nav-arrow:hover {
 
   .timeline-subitem h3 {
     margin-bottom: 0;
-  }
-
-  .timeline-subitem p {
-    font-size: 0.8rem;
   }
 
   /* Intro */

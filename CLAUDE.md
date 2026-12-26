@@ -78,6 +78,7 @@ Search, the filters, the chart, and the totals and latest entries on the homepag
 - Each file starts with a short comment on what it does. Other comments explain why, in plain words, and only where it is not obvious.
 - Styles for one page go in that page's CSS file. Styles used by two or more go in `static/css/`, one file per component, imported in `main.css`.
 - Take colours from the variables at the top of `base.css`. Colours for one component are variables at the top of its own file, with dark values under `html.dark-theme`.
+- Take the sizes of headings, titles, text and dates from the `--size-` variables in `base.css`. They have their own values for phones. The same kind of text has the same size on every page, so do not set a size for one page.
 - Phones are `@media (max-width: 768px)`, at the end of the file.
 - `innerHTML` is only for fixed markup written in the code. Text from a visitor or read from a page goes in with `textContent` or `append`.
 - Use real `<button>` and `<a>` elements, with an `aria-label` when there is only an icon.

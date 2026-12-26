@@ -1,9 +1,5 @@
 /* My Space: grid of posts. Shared styles are in /static/css/ */
 
-h4 {
-  font-size: 1.2rem;
-}
-
 .blog-posts {
   margin: 20px 0 70px 0;
 }
@@ -27,16 +23,7 @@ h4 {
   margin-bottom: 8px;
 }
 
-.blog-post-title {
-  font-size: 0.95rem;
-  line-height: 1.3;
-}
-
 @media (max-width: 768px) {
-  h4 {
-    font-size: 1.1rem;
-  }
-
   .blog-posts {
     margin: 15px 0 50px 0;
   }
@@ -53,10 +40,6 @@ h4 {
 
   .blog-post-image {
     height: 140px;
-  }
-
-  .blog-post-title {
-    font-size: 0.9rem;
   }
 
   .blog-post-meta {

@@ -37,14 +37,14 @@ html.dark-theme {
 
 .project-name {
   display: block;
-  font-size: 1rem;
+  font-size: var(--size-title);
   font-weight: 600;
   line-height: 1.35;
 }
 
 .project-dates {
   display: block;
-  font-size: 0.8rem;
+  font-size: var(--size-details);
   font-weight: 400;
   line-height: 1.5;
   color: var(--color-details);
@@ -372,7 +372,7 @@ html.dark-theme {
 
 .project-year {
   margin: 26px 0 4px;
-  font-size: 1.15rem;
+  font-size: var(--size-subheading);
 }
 
 .project-row {
@@ -503,14 +503,6 @@ html.dark-theme {
 
   .project-button {
     gap: 10px;
-  }
-
-  .project-name {
-    font-size: 0.92rem;
-  }
-
-  .project-dates {
-    font-size: 0.74rem;
   }
 
   .project-text p {

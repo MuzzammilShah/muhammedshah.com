@@ -31,6 +31,17 @@ html.dark-theme {
   --color-match: rgba(66, 165, 245, 0.4);
 }
 
+/* ---------- Text sizes ----------
+   One size for each kind of text, on every page. The sizes for phones are at the end of this file */
+
+:root {
+  --size-heading: 1.4rem; /* the heading of a page, or of a section on the homepage */
+  --size-subheading: 1.1rem; /* what entries are grouped by: category, year, company */
+  --size-title: 1rem; /* the title of an entry */
+  --size-text: 0.9rem;
+  --size-details: 0.85rem; /* dates and durations */
+}
+
 /* ---------- Reset and layout ---------- */
 
 * {
@@ -72,14 +83,14 @@ html.lenis-autoToggle {
 /* ---------- Text ---------- */
 
 h2 {
-  font-size: 1.6rem;
+  font-size: var(--size-heading);
   margin-top: 60px;
   padding-bottom: 10px;
   text-align: center;
 }
 
 h4 {
-  font-size: 1.3rem;
+  font-size: var(--size-subheading);
   margin-top: 60px;
   border-bottom: 2px solid var(--color-border);
   padding-bottom: 5px;
@@ -221,19 +232,25 @@ button:active, a:active, div:active, svg:active {
 /* ---------- Mobile ---------- */
 
 @media (max-width: 768px) {
+  :root {
+    --size-heading: 1.3rem;
+    --size-subheading: 1rem;
+    --size-title: 0.92rem;
+    --size-text: 0.85rem;
+    --size-details: 0.8rem;
+  }
+
   .container {
     padding: 0 15px;
   }
 
   h2 {
-    font-size: 1.4rem;
     font-weight: 600;
     padding-bottom: 8px;
     line-height: 1.3;
   }
 
   h4 {
-    font-size: 1.1rem;
     margin-top: 40px;
     padding-bottom: 4px;
     line-height: 1.3;
