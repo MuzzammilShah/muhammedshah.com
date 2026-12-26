@@ -31,6 +31,8 @@
   <div class="container">
     <section id="experience">
         <h2>Companies I've worked in</h2>
+        <!-- durations.js fills this in -->
+        <p class="experience-total" id="experience-total"></p>
         <div class="timeline">
           
           <!-- Timeline item 2 -->
@@ -40,7 +42,7 @@
                 <img src="/static/images/company-logos/potentiam-2.webp" alt="Potentiam Logo">
               </div>
               <div class="company-title-group">
-                <h3>Potentiam Ltd</h3>
+                <h3><span data-start-date="Sep 2023">Potentiam Ltd</span></h3>
                 <!-- Company meta: comment out entire block to hide -->
                 <div class="company-meta">
                   <span class="company-location">
@@ -68,10 +70,16 @@
             <section id="experience-2-c" class="searchable-section" data-name="Potentiam Ltd">
               <div class="timeline-subitem">
                 <h3>AI Software Engineer</h3>
-                <p><em>Sept 2025 - Present</em></p>
-                <p>Leading a team of three interns to build and deliver large-scale AI projects across different areas of the business. This involves developing practical, scalable AI solutions that align with company goals and improve efficiency. Alongside this, driving AI adoption within the organization by creating and conducting hands-on training programs starting with internal teams to help everyone use AI tools effectively and responsibly.</p>
-                <!-- <p><strong>Projects worked on:</strong> <a href="/work-projects/#work-projects-14" target="_self">Agentic Workflow</a>, <a href="/work-projects/#work-projects-15" target="_self">Intelligence Application</a>, <a href="/work-projects/#work-projects-16" target="_self">Advanced Enterprise GPT</a></p> -->
-                <p class="skill-tag">System Design</p> <p class="skill-tag">Scaling</p> <p class="skill-tag">Cloud Deployment</p> <p class="skill-tag">Team Management</p>
+                <p><em>Sept 2026 - <span class="present">Present</span></em></p>
+                <p>Moving from building features to owning whole systems. I am part of the team developing an internal business application, and preparing to support and extend it after release. I also lead a team of two interns. Alongside that, I am going deeper into AI engineering (RAG, agents, LLM integration) and system design.</p>
+                <p><strong>Project worked on:</strong> <a href="/work-projects/#work-projects-18">Internal Business Workflow Platform</a></p>
+                <p class="skill-tag">System Design</p> <p class="skill-tag">AI Agents</p> <p class="skill-tag">RAG</p> <p class="skill-tag">LLM Integration</p> <p class="skill-tag">Team Management</p>
+                <div class="earlier-period">
+                  <p><em>Sept 2025 - Sept 2026</em></p>
+                  <p>Took projects from a business need to a deployed product: working out requirements with stakeholders, then designing, building, testing and releasing. Led a team of interns, and ran hands-on AI training for colleagues.</p>
+                  <p><strong>Projects worked on:</strong> <a href="/work-projects/#work-projects-18">Internal Business Workflow Platform</a>, <a href="/work-projects/#work-projects-17">Recruitment Analytics Dashboard</a>, <a href="/work-projects/#work-projects-16">Intelligence Mapping Agent</a>, <a href="/work-projects/#work-projects-15">Org Chart Editor</a>, <a href="/work-projects/#work-projects-14">Data Pipeline IV (RecruitCRM)</a></p>
+                  <p class="skill-tag">Python</p> <p class="skill-tag">JavaScript</p> <p class="skill-tag">React</p> <p class="skill-tag">Next.js</p> <p class="skill-tag">Flask</p> <p class="skill-tag">FastAPI</p> <p class="skill-tag">PostgreSQL</p> <p class="skill-tag">CI/CD</p> <p class="skill-tag">Testing</p>
+                </div>
               </div>
             </section>
 
@@ -79,9 +87,9 @@
               <div class="timeline-subitem">
                 <h3>Junior AI Software Engineer</h3>
                 <p><em>Sept 2024 - Sept 2025</em></p>
-                <p>Building and optimizing interfaces and applications that leverage either LLMs or SMLs for various departments, and customizing tools to meet specific operational needs. I integrate AI architectures into products to ensure functionality, scalability, and secure deployment.</p>
-                <p><strong>Projects worked on:</strong> <a href="/work-projects/#work-projects-9" target="_self">Enterprise Private GPT</a>, <a href="/work-projects/#work-projects-8" target="_self">AI Search</a>, <a href="/work-projects/#work-projects-7" target="_self">Intelligence Framework</a>, <a href="/work-projects/#work-projects-12" target="_self">Automated Data Pipelines</a></p>
-                <p class="skill-tag">Python</p> <p class="skill-tag">GPT Implementation</p> <p class="skill-tag">AI Search</p> <p class="skill-tag">AI Architecture</p> <p class="skill-tag">LLM & Open Source Tooling</p> <p class="skill-tag">Linux</p> <p class="skill-tag">DevOps</p> <p class="skill-tag">MLOps</p> <p class="skill-tag">Production Deployment</p>
+                <p>Built AI tools and data pipelines for teams across the company: search and document tools on internal data, a private GPT hosted in-house, and pipelines for sales and contract data. Also deployed them on the company's own servers, including secure sign-in.</p>
+                <p><strong>Projects worked on:</strong> <a href="/work-projects/#work-projects-9">Private Enterprise GPT</a>, <a href="/work-projects/#work-projects-8">AI Search</a>, <a href="/work-projects/#work-projects-7">Intelligence Framework</a>, <a href="/work-projects/#work-projects-10">Data Pipeline I (HubSpot)</a>, <a href="/work-projects/#work-projects-11">Data Pipeline II (Beauhurst)</a>, <a href="/work-projects/#work-projects-12">Data Pipeline III (Docusign)</a></p>
+                <p class="skill-tag">Python</p> <p class="skill-tag">JavaScript</p> <p class="skill-tag">React</p> <p class="skill-tag">LangChain</p> <p class="skill-tag">RAG</p> <p class="skill-tag">FAISS</p> <p class="skill-tag">Ollama</p> <p class="skill-tag">PostgreSQL</p> <p class="skill-tag">Linux</p>
               </div>
             </section>
   
@@ -89,10 +97,10 @@
               <div class="timeline-subitem">
                 <h3>AI Trainee Engineer</h3>
                 <p><em>Sept 2023 - Sept 2024</em></p>
-                <p>Worked closely with the Global CIO and Founder/Director on AI-driven initiatives, while being mentored to deepen my expertise in the field. My contributions focused on R&D with emerging and existing open source AI tools, including pilot implementations and testing. I also engaged with company founders to explore partnerships and tool integrations.</p>
-                <p><strong>Projects worked on:</strong> <a href="/work-projects/#work-projects-6" target="_self">Chatbot Development</a>, <a href="/work-projects/#work-projects-3-a" target="_self">Web Applications development</a>, <a href="/work-projects/#work-projects-2" target="_self">Cybersecurity Audit</a>, Production Setup & IIS Hosting.</p>
-                <p class="skill-tag">Python</p> <p class="skill-tag">Artificial Intelligence (AI)</p> <p class="skill-tag">Machine Learning (ML)</p> <p class="skill-tag">Chatbot Development</p> <p class="skill-tag">Business Requirements</p> <p class="skill-tag">Strategic Planning</p> <p class="skill-tag">Project Management</p> <p class="skill-tag">Cybersecurity</p> <p class="skill-tag">Interpersonal Communication</p> <p class="skill-tag">Cybersecurity Auditing</p> <p class="skill-tag">IT Security Operations</p> <p class="skill-tag">Microsoft Power BI</p> <p class="skill-tag">Microsoft Power Apps</p> <p class="skill-tag">Microsoft Power Automate</p>
-                </div>
+                <p>Worked directly with the Global CIO and the Founder on AI initiatives: researched open source tools, tested them in pilots and built a company chatbot. Also coordinated two web applications and took part in a cybersecurity audit.</p>
+                <p><strong>Projects worked on:</strong> <a href="/work-projects/#work-projects-6">Chatbot Development</a>, <a href="/work-projects/#work-projects-5">Organisation Chart Generator</a>, <a href="/work-projects/#work-projects-3-a">Web Applications Development</a>, <a href="/work-projects/#work-projects-2">Cybersecurity Audit</a>, <a href="/work-projects/#work-projects-1">Power BI Dashboards</a></p>
+                <p class="skill-tag">Python</p> <p class="skill-tag">Rasa</p> <p class="skill-tag">NLP</p> <p class="skill-tag">Flask</p> <p class="skill-tag">Docker</p> <p class="skill-tag">Power BI</p> <p class="skill-tag">Project Management</p> <p class="skill-tag">Cybersecurity</p>
+              </div>
             </section>
   
           </div>
@@ -104,7 +112,8 @@
                 <img src="/static/images/company-logos/wipro.webp" alt="Wipro Logo">
               </div>
               <div class="company-title-group">
-                <h3>Wipro Ltd</h3>
+                <!-- The end is the month after the last one, so that June counts in full -->
+                <h3><span data-start-date="Mar 2023" data-end-date="Jul 2023">Wipro Ltd</span></h3>
                 <!-- Company meta: comment out entire block to hide -->
                 <div class="company-meta">
                   <span class="company-location">
@@ -134,9 +143,9 @@
               <div class="timeline-subitem">
                 <h3>AI Intern</h3>
                 <p><em>Mar 2023 - Jun 2023</em></p>
-                <p>Developed a pilot project demonstrating how users can have interactive, informative conversations while easily extracting valuable insights from large volumes of textual data. Researched ways to improve AI observability, monitor ML models, conduct root cause analysis, detect anomalies, and optimize capacity forecasting.</p>
-                <p><strong>Project worked on:</strong> <a href="/work-projects/#work-projects-4" target="_self">Q&A System</a></p>
-                <p class="skill-tag">Python</p> <p class="skill-tag">Streamlit</p> <p class="skill-tag">LangChain</p> <p class="skill-tag">ChatGPT API</p> <p class="skill-tag">Time Series Forecasting</p> <p class="skill-tag">Time series data</p> <p class="skill-tag">Datasets</p> <p class="skill-tag">Elastic Stack (ELK)</p> <p class="skill-tag">Dynatrace</p>
+                <p>Built a pilot that answers questions about large documents in a conversation. Also researched AI observability: monitoring models, detecting anomalies and forecasting capacity.</p>
+                <p><strong>Project worked on:</strong> <a href="/work-projects/#work-projects-4">Q&A system over documents</a></p>
+                <p class="skill-tag">Python</p> <p class="skill-tag">LangChain</p> <p class="skill-tag">Streamlit</p> <p class="skill-tag">ChatGPT API</p> <p class="skill-tag">Time Series Forecasting</p> <p class="skill-tag">Elastic Stack</p> <p class="skill-tag">Dynatrace</p>
               </div>
             </section>
   

@@ -5,7 +5,6 @@ import { postsShown } from './latest-posts.js';
 import { projectsShown } from './latest-work-projects.js';
 import { pageVisible } from './loading-screen.js';
 import { findWords } from './search-index.js';
-import { revealInTab } from './skills-tabs.js';
 import { scrollPageTo } from './smooth-scroll.js';
 import { expandProject } from './work-projects.js';
 import { revealEntry } from './year-filter.js';
@@ -31,7 +30,7 @@ function findMatches(section, words) {
     findWords(node.data, words).forEach(({ start, end }) => ranges.push(createRange(node, start, end)));
   }
 
-  const title = section.querySelector('.project-name') ?? section.querySelector('h3, .skill-label');
+  const title = section.querySelector('.project-name') ?? section.querySelector('h3');
   if (!ranges.length && title) ranges.push(createRange(title, 0, title.childNodes.length));
   return ranges;
 }
@@ -53,7 +52,6 @@ document.addEventListener('animationend', (event) => {
 
 async function arriveAt(section, words = [], { instantly = true } = {}) {
   revealEntry(section);
-  revealInTab(section);
   expandProject(section, { instantly: true });
 
   // Go to the top of the section, or to the first match if that is too far down to be seen

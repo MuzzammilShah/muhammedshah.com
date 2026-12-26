@@ -1,6 +1,6 @@
 /* Time worked at each company, shown beside its name.
    Works on any element with data-start-date="Sep 2023" and, if the job has ended,
-   data-end-date="Jul 2024". */
+   data-end-date="Jul 2024". The Work Experience page also shows the total, above the companies. */
 
 import { THIS_MONTH, toMonth } from './dates.js';
 
@@ -12,6 +12,9 @@ export function getJobs() {
     return { element, months, isCurrent: !endDate };
   });
 }
+
+/** Months worked at all companies together */
+export const getTotalMonths = () => getJobs().reduce((total, job) => total + job.months, 0);
 
 function formatDuration(totalMonths) {
   const years = Math.floor(totalMonths / 12);
@@ -30,3 +33,6 @@ getJobs().forEach(({ element, months, isCurrent }) => {
 
   if (isCurrent) (element.closest('.timeline-item') || element.parentNode).classList.add('active-position');
 });
+
+const total = document.getElementById('experience-total');
+if (total) total.textContent = `${formatDuration(getTotalMonths())} of experience`;

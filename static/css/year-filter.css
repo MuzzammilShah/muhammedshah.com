@@ -1,9 +1,8 @@
-/* Filters: certifications, work projects and personal projects. Most pages only have "Year" */
+/* Filter: certifications, work projects and personal projects. One button on every page */
 
 #year-filter-container {
   display: flex;
   justify-content: flex-end;
-  gap: 8px;
   margin-top: 20px;
 }
 
@@ -77,6 +76,9 @@
   top: calc(100% + 8px);
   right: 0;
   min-width: 120px;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
   background: #fff;
   border-radius: 12px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
@@ -120,6 +122,40 @@
 
 .year-option:last-child {
   margin-bottom: 0;
+}
+
+/* ---------- Several groups of options in one dropdown ---------- */
+
+.is-merged .filter-group + .filter-group {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid color-mix(in srgb, var(--color-border) 60%, transparent);
+}
+
+.filter-heading {
+  display: block;
+  padding: 6px 14px 4px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-details);
+}
+
+.is-merged .year-option {
+  margin: 2px 0;
+  padding-block: 7px;
+}
+
+/* Years are short, so two fit beside each other */
+.is-merged .filter-group[data-name="Year"] {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 4px;
+}
+
+.is-merged .filter-group[data-name="Year"] .filter-heading {
+  grid-column: 1 / -1;
 }
 
 .year-option:hover {
@@ -245,5 +281,9 @@ html.dark-theme .year-remove {
   .year-option {
     padding: 8px 12px;
     font-size: 13px;
+  }
+
+  .filter-heading {
+    padding-inline: 12px;
   }
 }

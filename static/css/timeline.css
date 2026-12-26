@@ -16,6 +16,7 @@
 
 /* A role within a company */
 .timeline-subitem {
+  --dot-middle: 13px; /* the middle of the first line of its title */
   margin-top: 10px;
   padding-left: 70px;
   position: relative;
@@ -28,6 +29,39 @@
 .timeline-subitem p:has(em) { /* the date line */
   margin-bottom: 10px;
   font-weight: bold;
+}
+
+/* Dot on the timeline beside each role */
+.timeline-subitem::before,
+.timeline-subitem:has(.present)::after {
+  content: '';
+  position: absolute;
+  top: calc(var(--dot-middle) - 4px);
+  left: -25px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--color-border);
+}
+
+/* The current role: "Present" in its dates has the class "present" */
+.present {
+  color: var(--color-ongoing);
+}
+
+.timeline-subitem:has(.present)::before,
+.timeline-subitem:has(.present)::after {
+  background-color: var(--color-ongoing);
+}
+
+.timeline-subitem:has(.present)::after {
+  animation: heartbeat 2.2s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timeline-subitem:has(.present)::after {
+    animation: none;
+  }
 }
 
 /* ---------- Company name and details ---------- */
@@ -62,7 +96,7 @@
 }
 
 .work-type-office {
-  color: #4a7c59;
+  color: var(--color-ongoing);
 }
 
 .work-type-remote {
@@ -71,10 +105,6 @@
 
 html.dark-theme .company-location {
   color: #ddd;
-}
-
-html.dark-theme .work-type-office {
-  color: #7abf93;
 }
 
 html.dark-theme .work-type-remote {
@@ -108,8 +138,15 @@ html.dark-theme .active-position .duration-text {
 }
 
 @media (max-width: 768px) {
+  /* The text starts below the logo, to have the full width */
   .timeline-subitem {
-    padding-left: 55px;
+    --dot-middle: 11px;
+    padding-left: 0;
+  }
+
+  .timeline-subitem::before,
+  .timeline-subitem:has(.present)::after {
+    left: -20px;
   }
 
   .timeline-item p {

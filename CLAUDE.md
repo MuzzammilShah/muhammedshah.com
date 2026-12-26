@@ -12,6 +12,7 @@ The site is a personal portfolio in plain HTML, CSS and JavaScript, hosted on Gi
 - **Keep the look and the content.** The site is minimal, modern and professional. Improve what exists rather than rebuilding it, and do not reword the content unless asked.
 - **Prefer what browsers already do** (`<dialog>`, `popover`, CSS), then a small, well-maintained library, then custom code. A library is a file in `static/js/vendor/` with its name, version and licence at the top, never a CDN link.
 - **Everything must work** in light and dark themes, on desktop and phones, with only a keyboard, and with `prefers-reduced-motion`.
+- **One filter button on a page, on every screen size.** With one thing to filter by, the button has its name ("Year"). With two or more, they are groups with a heading in one "Filter" dropdown.
 - For anything visible that was not asked for, ask first.
 
 ## Where things are
@@ -43,23 +44,24 @@ JavaScript modules in `static/js/`:
 | `navigation.js` | Arriving at a section: reveal it, scroll to it, tint the matched words |
 | `smooth-scroll.js` | Smooth scrolling with a mouse or trackpad (Lenis), and `scrollPageTo` for the other modules |
 | `work-projects.js`, `work-projects-chart.js` | The Work Projects page: the list, and the chart above it |
-| `year-filter.js` | Filters on the project and certification pages: Year, and on Work Projects also Company and Category |
+| `year-filter.js` | The filter on the project and certification pages: Year, and on Work Projects also Company and Category |
 | `latest-posts.js`, `latest-work-projects.js` | The latest posts and work projects on the homepage, read from their own pages |
 | `about-swiper.js` | About Me: the three slides and their tabs |
-| `stats-bar.js`, `durations.js` | Homepage totals, and time worked at each company |
-| `loading-screen.js`, `skills-tabs.js`, `blog-carousel.js`, `chat-button.js`, `footer.js` | Homepage parts. `blog-carousel.js` also makes the cards on My Space clickable |
+| `stats-bar.js`, `durations.js` | Homepage totals, and time worked at each company and in total |
+| `loading-screen.js`, `blog-carousel.js`, `chat-button.js`, `footer.js` | Homepage parts. `blog-carousel.js` also makes the cards on My Space clickable |
 | `read-page.js`, `project-details.js`, `dates.js`, `create-element.js`, `keep-swipe-inside.js` | Small helpers that the others share |
 
 ## Content other code depends on
 
 Search, the filters, the chart, and the totals and latest entries on the homepage read the pages themselves, so there is no list of entries to update. They rely on this markup:
 
-- An entry is `<section id="..." class="searchable-section" data-name="...">` with an `h3` title (`.skill-label` for homepage skills). The `id` must be unique on the page and should not change later, because links and search results point to it. `data-name` is the category.
+- An entry is `<section id="..." class="searchable-section" data-name="...">` with an `h3` title. The `id` must be unique on the page and should not change later, because links and search results point to it. `data-name` is the category.
 - The homepage totals count `.work-project`, `.project` and `.certification`, each on its own page. Keep that class on the element inside the section.
 - Project entries need a `<strong>Timeline:</strong>` line. The year filter counts every year in the range, and "Present" or "Since" runs up to this year.
 - A work project is a title, a `Company:` line, a `Timeline:` line such as "Mar 2026 - Present", and one short text, in that order. The chart, the list and the homepage are made from these four and `data-name`. A project that was maintained after it was built also gets a `Maintained:` line after its timeline, such as "Mar 2026 - Present". It is blue until that "Present" becomes a date. After that it counts as finished, and a dotted line and "Maintained until ..." keep showing how long it lasted. The year filter only looks at the timeline. The logo of a new company goes in `COMPANY_LOGOS` in `work-projects.js`.
-- In a page with filters, each category is an `h4` followed by its list of entries. `data-filters` on `#year-filter-container` names the filters. Without it, there is only Year.
-- Jobs use `data-start-date="Sep 2023"` and, once ended, `data-end-date="Jul 2024"`.
+- In a page with filters, each category is an `h4` followed by its list of entries. `data-filters` on `#year-filter-container` names what to filter by. Without it, there is only Year.
+- Jobs use `data-start-date="Sep 2023"` and, once ended, `data-end-date="Jul 2024"`: the month after the last one, so that the last one counts in full. They are on the homepage and on Work Experience, so change both. The homepage shows the total in years (3.6) and Work Experience in years and months (3 yrs 7 mo): both are the same number of months.
+- In the dates of the current role, `<span class="present">Present</span>` makes it green and gives it the pulsing dot. Remove the span when the role ends. The homepage only shows the title and dates of each role. On Work Experience, a role that is split by year has its earlier year in `.earlier-period`.
 - Posts on My Space are `.blog-post-card` inside `.blog-posts-grid`, with the category in the `h4` above. The homepage only shows posts with a full date (`01-11-2026`).
 - The homepage shows the latest 3 blog posts and the latest 2 of every other My Space category, 10 cards at most. When a new category is added, ask the owner how many of it to show. With five categories, show the latest 2 of each. The numbers are at the top of `latest-posts.js`.
 - A new page goes in both `menuItems` (`sidebar.js`) and `pagesToIndex` (`search-index.js`).

@@ -1,14 +1,15 @@
 /* Filters on certifications, work projects and personal projects.
-   Any page with <div id="year-filter-container"></div> gets a Year filter. To have others as well,
-   name them there: data-filters="Year, Company, Category".
-   More than one value can be chosen in each. An entry has to match every filter that is in use. */
+   Any page with <div id="year-filter-container"></div> gets a "Year" button. To filter by more,
+   name everything there: data-filters="Year, Company, Category". It is still one button, now called
+   "Filter", with a group of options for each name.
+   More than one option can be chosen in each group. An entry has to match every group that is in use. */
 
 import { createElement } from './create-element.js';
 import { getLine } from './project-details.js';
 
 const isProjectPage = /\/(personal|work)-projects\//.test(window.location.pathname);
 
-/** What each filter looks at: the values that an entry has */
+/** What can be filtered by: the values that an entry has for each */
 const FILTERS = {
   Year: getYears,
   Company: (entry) => [getLine(entry, 'Company:')],
@@ -59,17 +60,13 @@ function initFilters(container) {
     values: Object.fromEntries(names.map((name) => [name, FILTERS[name](element)]))
   }));
 
-  const filters = names.map((name) => createFilter({
-    name,
-    values: [...new Set(entries.flatMap(({ values }) => values[name]))],
-    isOnlyOne: names.length === 1,
-    onChange: applyFilters
-  }));
-  container.append(...filters.map(({ element }) => element));
+  const groups = names.map((name) => createGroup(name, [...new Set(entries.flatMap(({ values }) => values[name]))]));
+  const filter = createFilter(groups, applyFilters);
+  container.append(filter.element);
 
   function applyFilters() {
     entries.forEach(({ element, values }) => {
-      const isMatch = filters.every(({ name, chosen }) => !chosen.size || values[name].some((value) => chosen.has(value)));
+      const isMatch = groups.every(({ name, chosen }) => !chosen.size || values[name].some((value) => chosen.has(value)));
       element.classList.toggle('year-filter-visible', isMatch);
       element.classList.toggle('year-filter-hidden', !isMatch);
     });
@@ -78,12 +75,12 @@ function initFilters(container) {
   }
 
   clearFilters = () => {
-    filters.forEach((filter) => filter.clear());
+    filter.clear();
     applyFilters();
   };
 }
 
-/* ---------- One filter: a button with a dropdown ---------- */
+/* ---------- The options, in a group for each name ---------- */
 
 const ARROW = `
   <svg class="filter-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -106,14 +103,32 @@ function createButton(className, text, icon) {
   return button;
 }
 
-function createFilter({ name, values, isOnlyOne, onChange }) {
-  const chosen = new Set();
+function createGroup(name, values) {
+  const element = createElement('div', 'filter-group');
+  const options = (name === 'Year' ? newestFirst(values) : values).map((value) => createButton('year-option', value, REMOVE_ICON));
+  element.dataset.name = name;
+  element.setAttribute('role', 'group');
+  element.setAttribute('aria-label', name);
+  element.append(...options);
+  return { name, element, options, chosen: new Set() };
+}
+
+/* ---------- The button, with the groups in its dropdown ---------- */
+
+const SPACE_BELOW = 20; // between the dropdown and the bottom of the window
+const LOWEST_HEIGHT = 200; // of the dropdown, when the button is near the bottom of the window
+
+function createFilter(groups, onChange) {
+  const isMerged = groups.length > 1;
+  const name = isMerged ? 'Filter' : groups[0].name;
   const element = createElement('div', 'filter');
   const button = createButton('year-filter-btn', name, ARROW);
   const buttonText = button.firstElementChild;
   const dropdown = createElement('div', 'year-filter-dropdown');
-  const options = (name === 'Year' ? newestFirst(values) : values).map((value) => createButton('year-option', value, REMOVE_ICON));
-  dropdown.append(...options);
+  dropdown.toggleAttribute('data-lenis-prevent', true); // it scrolls by itself in a low window
+  dropdown.classList.toggle('is-merged', isMerged);
+  dropdown.append(...groups.map((group) => group.element));
+  if (isMerged) groups.forEach((group) => group.element.prepend(createElement('span', 'filter-heading', group.name)));
   element.append(button, dropdown);
 
   /* ---------- Opening and closing ---------- */
@@ -122,6 +137,10 @@ function createFilter({ name, values, isOnlyOne, onChange }) {
 
   function setOpen(isOpen) {
     openedAt = window.scrollY;
+    if (isOpen) {
+      const room = window.innerHeight - button.getBoundingClientRect().bottom - SPACE_BELOW;
+      dropdown.style.maxHeight = `${Math.max(room, LOWEST_HEIGHT)}px`;
+    }
     dropdown.classList.toggle('open', isOpen);
     button.setAttribute('aria-expanded', isOpen);
   }
@@ -151,31 +170,31 @@ function createFilter({ name, values, isOnlyOne, onChange }) {
   /* ---------- Choosing ---------- */
 
   function update() {
-    const list = name === 'Year' ? newestFirst(chosen) : [...chosen];
-    const hasRoom = isOnlyOne || chosen.size < 2;
+    const list = groups.flatMap((group) => (group.name === 'Year' ? newestFirst(group.chosen) : [...group.chosen]));
 
-    options.forEach((option) => option.setAttribute('aria-pressed', chosen.has(option.textContent.trim())));
-    buttonText.textContent = hasRoom ? list.join(', ') || name : `${name}: ${chosen.size}`;
+    groups.forEach(({ options, chosen }) => options.forEach((option) => {
+      option.setAttribute('aria-pressed', chosen.has(option.textContent.trim()));
+    }));
+    if (!list.length) buttonText.textContent = name;
+    else buttonText.textContent = isMerged ? `${name}: ${list.length}` : list.join(', ');
     button.setAttribute('aria-label', `${name}: ${list.join(', ') || 'all'}`);
-    button.classList.toggle('has-selection', chosen.size > 0);
+    button.classList.toggle('has-selection', list.length > 0);
   }
 
-  options.forEach((option) => option.addEventListener('click', () => {
+  groups.forEach(({ options, chosen }) => options.forEach((option) => option.addEventListener('click', () => {
     const value = option.textContent.trim();
     if (!chosen.delete(value)) chosen.add(value);
     update();
     onChange();
-  }));
+  })));
 
   setOpen(false);
   update();
 
   return {
-    name,
-    chosen,
     element,
     clear() {
-      chosen.clear();
+      groups.forEach(({ chosen }) => chosen.clear());
       update();
     }
   };
@@ -191,7 +210,7 @@ function hideEmptyLists() {
     list.previousElementSibling.hidden = list.hidden;
   });
 
-  // Can only happen with several filters: every value on its own comes from an entry on the page
+  // Can only happen with several groups: every value on its own comes from an entry on the page
   document.querySelector('.year-filter-empty-message')?.remove();
   if (lists.every((list) => list.hidden)) {
     container.after(createElement('p', 'year-filter-empty-message', 'No projects match these filters.'));

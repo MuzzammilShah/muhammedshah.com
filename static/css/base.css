@@ -13,6 +13,7 @@
   --color-card: #ffffff;
   --color-card-border: #ddd;
   --color-card-border-hover: #333;
+  --color-ongoing: #4a7c59; /* still going on: the current job, unfinished projects */
   --color-match: rgba(66, 165, 245, 0.28); /* behind words that match a search */
 }
 
@@ -26,6 +27,7 @@ html.dark-theme {
   --color-card: #1a1a1a;
   --color-card-border: #444;
   --color-card-border-hover: #ddd;
+  --color-ongoing: #7abf93;
   --color-match: rgba(66, 165, 245, 0.4);
 }
 
@@ -176,6 +178,21 @@ footer {
   100% {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+/* ---------- Pulse of a dot that stands for something ongoing ---------- */
+
+@keyframes heartbeat {
+  from {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+
+  70%,
+  to {
+    transform: scale(2.6);
+    opacity: 0;
   }
 }
 

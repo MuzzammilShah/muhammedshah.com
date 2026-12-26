@@ -1,7 +1,7 @@
 /* Homepage stats bar: works out each number, then counts up to it.
    Project and certification totals come from counting the entries on their own pages. */
 
-import { getJobs } from './durations.js';
+import { getTotalMonths } from './durations.js';
 import { readPage } from './read-page.js';
 
 const COUNT_UP_MS = 1200;
@@ -15,8 +15,7 @@ async function countOnPage(url, selector) {
 }
 
 function yearsOfExperience() {
-  const months = getJobs().reduce((total, job) => total + job.months, 0);
-  return Math.round((months / 12) * 10) / 10;
+  return Math.round((getTotalMonths() / 12) * 10) / 10;
 }
 
 function setTarget(id, value, isDecimal = false) {
