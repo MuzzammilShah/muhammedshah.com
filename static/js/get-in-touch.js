@@ -5,6 +5,7 @@
 import { scrollPageTo } from './smooth-scroll.js';
 
 const SHOWN_MS = 2000;
+const LEAVING_MS = 800; // until the last icon is down and the dimmer is gone, see index.css
 const LONGEST_SCROLL_MS = 2000;
 
 const getInTouch = document.getElementById('get-in-touch');
@@ -29,15 +30,21 @@ async function pointAtIcons(event) {
   await scrollToTop();
   if (!isAtTop()) return; // scrolled away in the meantime
 
-  clearTimeout(endTimer);
+  stopPointing();
   document.body.classList.add('is-pointing-at-icons');
-  endTimer = setTimeout(stopPointing, SHOWN_MS);
+  endTimer = setTimeout(leaveOneByOne, SHOWN_MS);
   if (isKeyboard) icons[0].focus({ preventScroll: true });
 }
 
+function leaveOneByOne() {
+  document.body.classList.replace('is-pointing-at-icons', 'is-leaving-icons');
+  endTimer = setTimeout(stopPointing, LEAVING_MS);
+}
+
+/** Ends it at once, for when someone clicks or scrolls */
 function stopPointing() {
   clearTimeout(endTimer);
-  document.body.classList.remove('is-pointing-at-icons');
+  document.body.classList.remove('is-pointing-at-icons', 'is-leaving-icons');
 }
 
 if (getInTouch) {

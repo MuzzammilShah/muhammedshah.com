@@ -95,7 +95,7 @@ The same kind of text has the same size on every page. The sizes are variables a
 
 - Titles that are links, and other bold links such as "get in touch", get an underline on hover. A link inside a text is the other way around: underlined, until the pointer is on it.
 - The icons at the top of the homepage rise a little on hover, with a soft shadow (a glow in the dark theme) and their name below. The names are in `data-name`.
-- "get in touch" shows the same effect on every icon with `data-contact`, while the page dims for 2 seconds. It never blocks a click. Contact details are only in those icons, so point to them instead of repeating them.
+- "get in touch" shows the same effect on every icon with `data-contact`, while the page dims for 2 seconds. The icons rise and go down one by one, from left to right. It never blocks a click, and a click or a scroll ends it at once. Contact details are only in those icons, so point to them instead of repeating them.
 - Dimming the page always uses `--color-dim`, so that it looks the same as behind the sidebar.
 - On Personal Projects, the space between the title and the buttons is the same with and without a status badge.
 
