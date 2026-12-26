@@ -191,7 +191,6 @@ html.dark-theme .status-indicator[data-status="archived"] .status-text {
   }
 
   .project p.skill-tag {
-    font-size: 12px;
     line-height: 1.4;
     padding: 3px 8px;
     margin-bottom: 4px;

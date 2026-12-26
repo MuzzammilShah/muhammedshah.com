@@ -40,6 +40,7 @@ html.dark-theme {
   --size-title: 1rem; /* the title of an entry */
   --size-text: 0.9rem;
   --size-details: 0.85rem; /* dates and durations */
+  --size-label: 0.8125rem; /* buttons and skill labels */
 }
 
 /* ---------- Reset and layout ---------- */
@@ -239,6 +240,7 @@ button:active, a:active, div:active, svg:active {
     --size-title: 0.92rem;
     --size-text: 0.85rem;
     --size-details: 0.8rem;
+    --size-label: 0.75rem;
   }
 
   .container {

@@ -80,13 +80,15 @@ The same kind of text has the same size on every page. The sizes are variables a
 | --- | --- |
 | `--size-heading` | The heading of a page, or of a section on the homepage |
 | `--size-subheading` | What entries are grouped by: category, year, company |
-| `--size-title` | The title of an entry: project, role, certification, degree, blog post |
-| `--size-text` | Descriptions and other text |
+| `--size-title` | The title of an entry: project, role, certification, degree |
+| `--size-text` | Descriptions and other text, and the title inside a blog post card |
 | `--size-details` | Dates and durations |
+| `--size-label` | Buttons ("View Project") and skill labels |
 
 - The homepage is the reference: an entry looks the same there and on its own page.
-- The title of an entry leads. Buttons and skill labels below it stay smaller than the title. Their sizes are in `buttons.css`.
-- Do not make buttons on phones smaller than 13px: they become hard to read and tap.
+- The title of an entry leads. Buttons and skill labels are as large as each other, and smaller than the title.
+- The title inside a card is smaller than the titles of other entries, so that the heading above the cards leads.
+- `--size-label` is as small as it can be on phones. Any smaller is hard to read and tap.
 
 ## Code style
 

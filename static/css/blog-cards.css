@@ -69,7 +69,7 @@
 }
 
 .blog-post-title {
-  font-size: var(--size-title);
+  font-size: var(--size-text); /* smaller than other titles, because a card is small */
   font-weight: 600;
   line-height: 1.4;
   margin: 0;
