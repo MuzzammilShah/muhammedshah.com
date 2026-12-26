@@ -122,7 +122,7 @@ html.dark-theme .social-links a:hover {
 }
 
 .contact-link:hover {
-  text-decoration-thickness: 2px;
+  text-decoration: none;
 }
 
 /* Once it has faded in, the page must not stay a layer of its own, or the icons could not come out

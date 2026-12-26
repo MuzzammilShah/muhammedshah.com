@@ -4,7 +4,7 @@
 
 import { scrollPageTo } from './smooth-scroll.js';
 
-const SHOWN_MS = 2500;
+const SHOWN_MS = 2000;
 const LONGEST_SCROLL_MS = 2000;
 
 const getInTouch = document.getElementById('get-in-touch');
