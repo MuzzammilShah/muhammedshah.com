@@ -47,6 +47,7 @@ JavaScript modules in `static/js/`:
 | `year-filter.js` | The filter on the project and certification pages: Year, and on Work Projects also Company and Category |
 | `latest-posts.js`, `latest-work-projects.js` | The latest posts and work projects on the homepage, read from their own pages |
 | `about-swiper.js` | About Me: the three slides and their tabs |
+| `get-in-touch.js` | "get in touch" in About Me: dims the page while the icons to reach the owner stand out |
 | `stats-bar.js`, `durations.js` | Homepage totals, and time worked at each company |
 | `loading-screen.js`, `blog-carousel.js`, `chat-button.js`, `footer.js` | Homepage parts. `blog-carousel.js` also makes the cards on My Space clickable |
 | `read-page.js`, `project-details.js`, `dates.js`, `create-element.js`, `keep-swipe-inside.js` | Small helpers that the others share |
@@ -112,12 +113,12 @@ These look like things to tidy up, but each one fixes a real problem.
 - **Sidebar button.** There is one button, inside the popover. Do not connect it with `popovertarget`: in Chrome, the Tab key then gets stuck on it.
 - **Dark sidebar colour.** The logo image has `#121212` baked in, so the dark sidebar must keep `--color-bg`.
 - **Focus outlines.** `base.css` removes them, so anything interactive needs its own `:focus-visible` style. It also clears the background of a pressed `div` or `button`: set it again in `:active` where it should stay.
-- **Layers.** Header 1000, sidebar 1001, search popup and loading screen 1002.
+- **Layers.** Header 1000, sidebar and the dimmer of "get in touch" 1001, search popup, loading screen and the icons that stand out 1002. After its fade-in, the content of a page stays a layer of its own, below the header. The homepage switches that off in `index.css`, or the icons could not come out above the dimmer.
 - **Quick taps.** Tapping two buttons quickly one after the other makes iPhones zoom in, unless `touch-action: manipulation` is set, as `base.css` does for every `button`. Anything else that is tapped often needs it too.
 - **Input text size.** Keep inputs at 16px or more, or iPhones zoom in.
 - **Scrolling the page.** While smooth scrolling is still gliding, it undoes any other scroll. Always use `scrollPageTo` from `smooth-scroll.js`, never `window.scrollTo` or `scrollIntoView` on something in the page.
 - **Smooth scrolling and the page lock.** Lenis only stops behind the search popup and the sidebar because of the `overflow` transition in `base.css`. Anything that scrolls up and down by itself needs `data-lenis-prevent`, and anything that scrolls sideways `data-lenis-prevent-horizontal`.
-- **Swiping sideways.** At either end, a swipe on a trackpad would go back or forward a page, and Safari does not always respect `overscroll-behavior-x`. Use `keepSwipeInside` on everything that scrolls sideways. With a mouse or trackpad, About Me is always as tall as its tallest slide. Otherwise the pointer could end up below a short one, where the swipe is not caught.
+- **Swiping sideways.** At either end, a swipe on a trackpad would go back or forward a page, and Safari does not always respect `overscroll-behavior-x`. Use `keepSwipeInside` on everything that scrolls sideways. About Me is as tall as the slide it shows, so a short one can leave the pointer below it. `about-swiper.js` still catches the next swipes there, until the pointer moves.
 - **About Me on phones.** `about-swiper.js` moves the slides with the finger itself, and `touch-action` in `index.css` stops the browser from scrolling them. It uses touch events, because Safari on iPhones cancels pointer events halfway through a swipe. Do not give this back to the browser: iPhones bounce at the first and last slide, which pushes them sideways, and can stop with a slide half faded.
 - **Work projects chart.** Green is ongoing, blue is maintained, and black (light grey in the dark theme) is finished. Only ongoing projects have the pulsing dot. The blue was picked to be easy to tell from the green, so check that again before changing either. In January the new year and "Today" are close together: look at the chart with that date too after changing its sizes.
 - **Work project rows.** `work-projects.js` turns the sections from the HTML into the rows, instead of making new ones, so that links to their ids keep working.

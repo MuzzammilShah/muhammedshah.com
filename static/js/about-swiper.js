@@ -8,6 +8,7 @@ import { keepSwipeInside } from './keep-swipe-inside.js';
 
 const FINGER_SWIPES_PX = 30; // less than this goes back to the same slide
 const SLIDE_MS = 300;
+const NEW_SWIPE_MS = 150; // a trackpad was still for this long: the next movement is a new swipe
 
 const swiper = document.getElementById('aboutme-swiper');
 if (swiper) initSwiper(swiper);
@@ -17,7 +18,6 @@ function initSwiper(swiper) {
   const stage = swiper.querySelector('.aboutme-stage');
   const slides = [...swiper.querySelectorAll('.aboutme-slide')];
   const tabs = slides.map((slide) => document.getElementById(slide.getAttribute('aria-labelledby')));
-  const hasPointer = window.matchMedia('(hover: hover)').matches;
   const calmMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   let current = 0;
@@ -56,15 +56,11 @@ function initSwiper(swiper) {
       tab.tabIndex = i === current ? 0 : -1; // the arrow keys reach the others
     });
 
-    // With a mouse or trackpad, always as tall as the tallest slide. Otherwise the pointer could end
-    // up below a short slide, where a swipe back leaves the page. On phones the height follows the slide
+    // The height follows the slide, and what is below moves along
     const heights = slides.map((slide) => slide.offsetHeight);
     const before = Math.floor(position);
     const after = Math.min(before + 1, slides.length - 1);
-    const height = hasPointer
-      ? Math.max(...heights)
-      : heights[before] + (heights[after] - heights[before]) * (position - before);
-    stage.style.height = `${height}px`;
+    stage.style.height = `${heights[before] + (heights[after] - heights[before]) * (position - before)}px`;
   }
 
   function jumpTo(i) {
@@ -176,6 +172,34 @@ function initSwiper(swiper) {
 
   keepSwipeInside(swiper);
   swiper.addEventListener('scroll', draw, { passive: true });
+
+  // A short slide can leave the pointer below the slides, where swiping back would leave the page.
+  // So until the pointer moves or the page scrolls, swipes are still meant for the slides
+  let lastSwipe = null;
+
+  document.addEventListener('wheel', (event) => {
+    const { clientX: x, clientY: y, deltaX, deltaY, timeStamp } = event;
+    if (Math.abs(deltaX) <= Math.abs(deltaY)) {
+      if (deltaY) lastSwipe = null; // up or down
+      return;
+    }
+
+    if (swiper.contains(event.target)) {
+      lastSwipe = { x, y, time: timeStamp, moved: 0, isDone: true }; // the browser scrolls this one
+      return;
+    }
+    if (!lastSwipe || Math.hypot(x - lastSwipe.x, y - lastSwipe.y) > 3) return;
+
+    event.preventDefault();
+    event.stopPropagation(); // not for what is under the pointer now
+    if (timeStamp - lastSwipe.time > NEW_SWIPE_MS) Object.assign(lastSwipe, { moved: 0, isDone: false });
+    lastSwipe.time = timeStamp;
+    lastSwipe.moved += deltaX;
+    if (lastSwipe.isDone || Math.abs(lastSwipe.moved) < FINGER_SWIPES_PX) return;
+
+    lastSwipe.isDone = true; // one slide for each swipe
+    goTo(withinSlides(current + Math.sign(deltaX)));
+  }, { passive: false, capture: true });
 
   // In the next frame, because drawing changes the size of what is being watched
   const resized = new ResizeObserver(() => requestAnimationFrame(draw));

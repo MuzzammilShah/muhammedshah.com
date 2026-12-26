@@ -102,6 +102,104 @@ html.dark-theme .social-links a:hover {
   border-color: #333;
 }
 
+.social-links a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* ---------- "get in touch": four icons stand out while the page is dimmed ---------- */
+
+.contact-link {
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  color: var(--color-text);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.contact-link:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* Once it has faded in, the page must not stay a layer of its own, or the icons could not come out
+   above the dimmer */
+.container.fade-up {
+  opacity: 1;
+  animation-fill-mode: backwards;
+}
+
+/* When not in use it has to be "hidden", like the dimmer of the sidebar (see sidebar.css) */
+.contact-dimmer {
+  position: fixed;
+  inset: 0;
+  z-index: 1001; /* over the header */
+  background-color: var(--color-dim);
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none; /* never in the way of a click */
+  transition: opacity 0.6s ease, visibility 0.6s;
+}
+
+.is-pointing-at-icons .contact-dimmer {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 0.4s ease, visibility 0s;
+}
+
+.social-links [data-contact] {
+  position: relative;
+  transition: background-color 0.3s, border-color 0.3s, box-shadow 0.3s, translate 0.4s ease,
+    z-index 0s 0.6s; /* above the dimmer until that is gone */
+}
+
+.is-pointing-at-icons .social-links [data-contact] {
+  z-index: 1002;
+  border-color: #ffffff;
+  box-shadow: 0 0 24px rgba(0, 0, 0, 0.18);
+  translate: 0 -5px;
+  transition: background-color 0.3s, border-color 0.3s, box-shadow 0.3s,
+    translate 0.4s cubic-bezier(0.3, 1.6, 0.6, 1) calc(0.15s + var(--turn) * 0.09s), z-index 0s;
+}
+
+/* The name below the icon */
+.social-links [data-contact]::after {
+  content: attr(data-contact);
+  position: absolute;
+  top: calc(100% + 7px);
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--color-text);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s;
+}
+
+.is-pointing-at-icons .social-links [data-contact]::after {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.4s ease calc(0.25s + var(--turn) * 0.09s), visibility 0s;
+}
+
+/* The other icons step back */
+.social-links a:not([data-contact]) {
+  transition: background-color 0.3s, border-color 0.3s, opacity 0.4s;
+}
+
+.is-pointing-at-icons .social-links a:not([data-contact]) {
+  opacity: 0.4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .is-pointing-at-icons .social-links [data-contact] {
+    translate: none;
+  }
+}
+
 /* ---------- About Me: three slides ---------- */
 
 /* The names of the slides, at the right of the heading */
@@ -154,6 +252,7 @@ html.dark-theme .social-links a:hover {
 }
 
 .aboutme-tabs button:focus-visible,
+.contact-link:focus-visible,
 .site-card:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 2px;
@@ -274,6 +373,7 @@ html.dark-theme .aboutme-location {
 
 /* Sites */
 .site-cards {
+  margin-top: 24px;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr)); /* 0: or a long address makes its box too wide */
   gap: 12px;
@@ -745,6 +845,10 @@ html.dark-theme .blog-nav-arrow:hover {
   .social-links a {
     width: 32px;
     height: 32px;
+  }
+
+  .social-links [data-contact]::after {
+    font-size: 0.6rem;
   }
 
   /* About Me */

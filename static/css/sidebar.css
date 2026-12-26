@@ -5,7 +5,6 @@
 .sidebar {
   --slide-time: 0.6s;
   --slide: var(--slide-time) cubic-bezier(0.45, 0, 0.2, 1); /* everything moves together */
-  --sidebar-dim: rgba(0, 0, 0, 0.18);
   --sidebar-shadow: 0 0 24px rgba(0, 0, 0, 0.18);
 
   position: fixed;
@@ -21,7 +20,6 @@
 }
 
 html.dark-theme .sidebar {
-  --sidebar-dim: rgba(0, 0, 0, 0.5);
   --sidebar-shadow: 2px 0 5px rgba(242, 242, 242, 0.2); /* a light edge, dark ones hardly show */
 }
 
@@ -33,7 +31,7 @@ html.dark-theme .sidebar {
 .sidebar-dimmer:active {
   position: fixed;
   inset: 0;
-  background-color: var(--sidebar-dim);
+  background-color: var(--color-dim);
   touch-action: none; /* the page stays still under a finger */
 }
 
