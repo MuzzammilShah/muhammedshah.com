@@ -35,6 +35,13 @@ h2 .read-more:hover {
   margin-bottom: 20px;
 }
 
+/* The titles of all entries are as large as each other */
+.project h3,
+.education-item h3,
+.work-project h3 {
+  font-size: 1rem;
+}
+
 .certification h3 {
   margin-bottom: 1px;
 }
@@ -403,6 +410,12 @@ html.dark-theme .site-logo .for-dark-theme {
   letter-spacing: -0.02em;
 }
 
+/* "yrs" and "mo" */
+.stat-unit {
+  font-size: 0.5em;
+  letter-spacing: 0;
+}
+
 .stat-label-group {
   display: flex;
   flex-direction: column;
@@ -569,17 +582,80 @@ html.dark-theme .blog-nav-arrow:hover {
 
 /* ---------- Work experience ---------- */
 
+/* From each logo, a line runs down through the dots of the roles */
 .timeline {
-  margin: 20px 0 70px 0;
+  --logo-size: 56px;
+  --logo-space: 15px;
+  --role-space: 14px;
+  --line-left: calc(var(--logo-size) / 2); /* the middle of the logo */
+  margin: 34px 0 70px;
+}
+
+.timeline-item + .timeline-item {
+  margin-top: 38px;
+}
+
+.timeline-item .title-with-logo {
+  margin: 0 0 18px;
+}
+
+.timeline-item .logo-container {
+  margin-top: 0;
 }
 
 .timeline-item h3 {
-  font-size: 1.2rem;
+  font-size: 1.1rem;
+}
+
+.timeline-item > section {
+  --dot-middle: 11px; /* the middle of the first line of the title */
+  position: relative;
+}
+
+.timeline-item > section + section {
+  margin-top: var(--role-space);
+}
+
+/* The line: from this dot to the next. The first also comes down from the logo, the last one stops */
+.timeline-item > section::before {
+  content: '';
+  position: absolute;
+  top: var(--dot-middle);
+  bottom: calc((var(--role-space) + var(--dot-middle)) * -1);
+  left: calc(var(--line-left) - 1px);
+  width: 2px;
+  background-color: var(--color-border);
+}
+
+.timeline-item > section:first-of-type::before {
+  top: -12px;
+}
+
+.timeline-item > section:last-of-type::before {
+  bottom: calc(100% - var(--dot-middle));
+}
+
+.timeline-subitem {
+  --dot-left: calc(var(--line-left) - 4px);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 16px;
+  padding-left: calc(var(--logo-size) + var(--logo-space));
 }
 
 .timeline-subitem h3 {
   font-size: 1rem;
-  margin-bottom: 2px;
+  line-height: 1.4;
+}
+
+.timeline-subitem p { /* the dates */
+  font-size: 0.85rem;
+  color: var(--color-details);
+}
+
+.timeline-subitem .present {
+  font-weight: 600;
 }
 
 /* ---------- Loading screen ---------- */
@@ -633,8 +709,6 @@ html.dark-theme .blog-nav-arrow:hover {
   }
 
   h3,
-  .timeline-item h3,
-  .timeline-subitem h3,
   .certification h3 {
     font-size: 1rem;
     line-height: 1.3;
@@ -647,7 +721,31 @@ html.dark-theme .blog-nav-arrow:hover {
     line-height: 1.5;
   }
 
-  .timeline-subitem p:has(em) {
+  /* Work experience: the dates go below the title */
+  .timeline {
+    --logo-size: 44px;
+    --logo-space: 12px;
+    margin-top: 24px;
+  }
+
+  .timeline-item h3 {
+    font-size: 1.05rem;
+  }
+
+  .timeline-item > section {
+    --dot-middle: 10px;
+  }
+
+  .timeline-subitem {
+    display: block;
+  }
+
+  .timeline-subitem h3 {
+    margin-bottom: 0;
+    font-size: 0.92rem;
+  }
+
+  .timeline-subitem p {
     font-size: 0.8rem;
   }
 

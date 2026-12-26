@@ -204,6 +204,11 @@ button, a, div, svg {
   -webkit-tap-highlight-color: transparent;
 }
 
+/* Phones take two quick taps close together for a double tap, and zoom in */
+button {
+  touch-action: manipulation;
+}
+
 button:focus, a:focus, div:focus, svg:focus {
   outline: none;
 }

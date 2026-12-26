@@ -1,43 +1,22 @@
-/* Work experience timeline: homepage and work experience page */
-
-.timeline {
-  border-left: 2px solid var(--color-border);
-}
-
-.timeline-item {
-  margin: 20px 0;
-  padding-left: 20px;
-  position: relative;
-}
+/* Work experience: homepage and work experience page. How the roles are laid out is in the CSS of each
+   page. Each sets --dot-middle and --dot-left, for where the dot beside a role is */
 
 .timeline-item p {
   font-size: 0.9rem;
 }
 
-/* A role within a company */
+/* ---------- Dot beside each role ---------- */
+
 .timeline-subitem {
-  --dot-middle: 13px; /* the middle of the first line of its title */
-  margin-top: 10px;
-  padding-left: 70px;
   position: relative;
 }
 
-.timeline-subitem p {
-  margin-bottom: 20px;
-}
-
-.timeline-subitem p:has(em) { /* the date line */
-  margin-bottom: 10px;
-  font-weight: bold;
-}
-
-/* Dot on the timeline beside each role */
 .timeline-subitem::before,
 .timeline-subitem:has(.present)::after {
   content: '';
   position: absolute;
   top: calc(var(--dot-middle) - 4px);
-  left: -25px;
+  left: var(--dot-left);
   width: 8px;
   height: 8px;
   border-radius: 50%;
@@ -138,24 +117,9 @@ html.dark-theme .active-position .duration-text {
 }
 
 @media (max-width: 768px) {
-  /* The text starts below the logo, to have the full width */
-  .timeline-subitem {
-    --dot-middle: 11px;
-    padding-left: 0;
-  }
-
-  .timeline-subitem::before,
-  .timeline-subitem:has(.present)::after {
-    left: -20px;
-  }
-
   .timeline-item p {
     font-size: 0.85rem;
     line-height: 1.5;
-  }
-
-  .timeline-subitem p:has(em) {
-    margin-bottom: 8px;
   }
 
   .company-location,

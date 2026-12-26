@@ -47,7 +47,7 @@ JavaScript modules in `static/js/`:
 | `year-filter.js` | The filter on the project and certification pages: Year, and on Work Projects also Company and Category |
 | `latest-posts.js`, `latest-work-projects.js` | The latest posts and work projects on the homepage, read from their own pages |
 | `about-swiper.js` | About Me: the three slides and their tabs |
-| `stats-bar.js`, `durations.js` | Homepage totals, and time worked at each company and in total |
+| `stats-bar.js`, `durations.js` | Homepage totals, and time worked at each company |
 | `loading-screen.js`, `blog-carousel.js`, `chat-button.js`, `footer.js` | Homepage parts. `blog-carousel.js` also makes the cards on My Space clickable |
 | `read-page.js`, `project-details.js`, `dates.js`, `create-element.js`, `keep-swipe-inside.js` | Small helpers that the others share |
 
@@ -60,7 +60,7 @@ Search, the filters, the chart, and the totals and latest entries on the homepag
 - Project entries need a `<strong>Timeline:</strong>` line. The year filter counts every year in the range, and "Present" or "Since" runs up to this year.
 - A work project is a title, a `Company:` line, a `Timeline:` line such as "Mar 2026 - Present", and one short text, in that order. The chart, the list and the homepage are made from these four and `data-name`. A project that was maintained after it was built also gets a `Maintained:` line after its timeline, such as "Mar 2026 - Present". It is blue until that "Present" becomes a date. After that it counts as finished, and a dotted line and "Maintained until ..." keep showing how long it lasted. The year filter only looks at the timeline. The logo of a new company goes in `COMPANY_LOGOS` in `work-projects.js`.
 - In a page with filters, each category is an `h4` followed by its list of entries. `data-filters` on `#year-filter-container` names what to filter by. Without it, there is only Year.
-- Jobs use `data-start-date="Sep 2023"` and, once ended, `data-end-date="Jul 2024"`: the month after the last one, so that the last one counts in full. They are on the homepage and on Work Experience, so change both. The homepage shows the total in years (3.6) and Work Experience in years and months (3 yrs 7 mo): both are the same number of months.
+- Jobs use `data-start-date="Sep 2023"` and, once ended, `data-end-date="Jul 2024"`: the month after the last one, so that the last one counts in full. They are on the homepage and on Work Experience, so change both. The total is only on the homepage, in years and months. Do not turn it into a decimal: 3 yrs 7 mo is 3.6 years, which reads like another number.
 - In the dates of the current role, `<span class="present">Present</span>` makes it green and gives it the pulsing dot. Remove the span when the role ends. The homepage only shows the title and dates of each role. On Work Experience, a role that is split by year has its earlier year in `.earlier-period`.
 - Posts on My Space are `.blog-post-card` inside `.blog-posts-grid`, with the category in the `h4` above. The homepage only shows posts with a full date (`01-11-2026`).
 - The homepage shows the latest 3 blog posts and the latest 2 of every other My Space category, 10 cards at most. When a new category is added, ask the owner how many of it to show. With five categories, show the latest 2 of each. The numbers are at the top of `latest-posts.js`.
@@ -95,6 +95,7 @@ These look like things to tidy up, but each one fixes a real problem.
 - **Dark sidebar colour.** The logo image has `#121212` baked in, so the dark sidebar must keep `--color-bg`.
 - **Focus outlines.** `base.css` removes them, so anything interactive needs its own `:focus-visible` style. It also clears the background of a pressed `div` or `button`: set it again in `:active` where it should stay.
 - **Layers.** Header 1000, sidebar 1001, search popup and loading screen 1002.
+- **Quick taps.** Tapping two buttons quickly one after the other makes iPhones zoom in, unless `touch-action: manipulation` is set, as `base.css` does for every `button`. Anything else that is tapped often needs it too.
 - **Input text size.** Keep inputs at 16px or more, or iPhones zoom in.
 - **Scrolling the page.** While smooth scrolling is still gliding, it undoes any other scroll. Always use `scrollPageTo` from `smooth-scroll.js`, never `window.scrollTo` or `scrollIntoView` on something in the page.
 - **Smooth scrolling and the page lock.** Lenis only stops behind the search popup and the sidebar because of the `overflow` transition in `base.css`. Anything that scrolls up and down by itself needs `data-lenis-prevent`, and anything that scrolls sideways `data-lenis-prevent-horizontal`.

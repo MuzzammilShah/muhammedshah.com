@@ -129,6 +129,10 @@ function createFilter(groups, onChange) {
   dropdown.classList.toggle('is-merged', isMerged);
   dropdown.append(...groups.map((group) => group.element));
   if (isMerged) groups.forEach((group) => group.element.prepend(createElement('span', 'filter-heading', group.name)));
+
+  const clearButton = createElement('button', 'filter-clear', 'Clear all');
+  clearButton.type = 'button';
+  dropdown.append(clearButton);
   element.append(button, dropdown);
 
   /* ---------- Opening and closing ---------- */
@@ -179,6 +183,7 @@ function createFilter(groups, onChange) {
     else buttonText.textContent = isMerged ? `${name}: ${list.length}` : list.join(', ');
     button.setAttribute('aria-label', `${name}: ${list.join(', ') || 'all'}`);
     button.classList.toggle('has-selection', list.length > 0);
+    clearButton.hidden = !list.length;
   }
 
   groups.forEach(({ options, chosen }) => options.forEach((option) => option.addEventListener('click', () => {
@@ -188,16 +193,21 @@ function createFilter(groups, onChange) {
     onChange();
   })));
 
+  function clear() {
+    groups.forEach(({ chosen }) => chosen.clear());
+    update();
+  }
+
+  clearButton.addEventListener('click', () => {
+    clear();
+    onChange();
+    button.focus(); // the clear button is gone now
+  });
+
   setOpen(false);
   update();
 
-  return {
-    element,
-    clear() {
-      groups.forEach(({ chosen }) => chosen.clear());
-      update();
-    }
-  };
+  return { element, clear };
 }
 
 /* ---------- Lists without a match ---------- */
