@@ -91,6 +91,14 @@ The same kind of text has the same size on every page. The sizes are variables a
 - The title inside a card is smaller than the titles of other entries, so that the heading above the cards leads.
 - `--size-label` is as small as it can be on phones. Any smaller is hard to read and tap.
 
+## Hover, highlights and spacing
+
+- Titles that are links, and other bold links such as "get in touch", get an underline on hover. A link inside a text is the other way around: underlined, until the pointer is on it.
+- The icons at the top of the homepage rise a little on hover, with a soft shadow (a glow in the dark theme) and their name below. The names are in `data-name`.
+- "get in touch" shows the same effect on every icon with `data-contact`, while the page dims for 2 seconds. It never blocks a click. Contact details are only in those icons, so point to them instead of repeating them.
+- Dimming the page always uses `--color-dim`, so that it looks the same as behind the sidebar.
+- On Personal Projects, the space between the title and the buttons is the same with and without a status badge.
+
 ## Code style
 
 - Use plain, full names (`openSearch`, `visibleArea`). The code should be readable by someone new to it.
@@ -113,6 +121,7 @@ These look like things to tidy up, but each one fixes a real problem.
 - **Sidebar button.** There is one button, inside the popover. Do not connect it with `popovertarget`: in Chrome, the Tab key then gets stuck on it.
 - **Dark sidebar colour.** The logo image has `#121212` baked in, so the dark sidebar must keep `--color-bg`.
 - **Focus outlines.** `base.css` removes them, so anything interactive needs its own `:focus-visible` style. It also clears the background of a pressed `div` or `button`: set it again in `:active` where it should stay.
+- **Icons at the top.** An invisible edge below each icon (`::before`) keeps the pointer on it when it rises. Without it, the icon flickers. The name goes away at once and does not fade, or two names overlap when the pointer moves along the icons. The hover is only for a mouse or trackpad, because on a phone it would stay after a tap.
 - **Layers.** Header 1000, sidebar and the dimmer of "get in touch" 1001, search popup, loading screen and the icons that stand out 1002. After its fade-in, the content of a page stays a layer of its own, below the header. The homepage switches that off in `index.css`, or the icons could not come out above the dimmer.
 - **Quick taps.** Tapping two buttons quickly one after the other makes iPhones zoom in, unless `touch-action: manipulation` is set, as `base.css` does for every `button`. Anything else that is tapped often needs it too.
 - **Input text size.** Keep inputs at 16px or more, or iPhones zoom in.

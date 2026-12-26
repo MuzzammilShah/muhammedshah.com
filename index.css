@@ -70,6 +70,7 @@ header p {
 }
 
 .social-links {
+  --icon-shadow: 0 0 24px rgba(0, 0, 0, 0.18); /* around an icon that stands out */
   margin-top: 10px;
   display: flex;
   justify-content: center;
@@ -122,7 +123,7 @@ header p {
 @media (hover: hover) {
   .social-links a:hover {
     border-color: #ffffff;
-    box-shadow: 0 0 24px rgba(0, 0, 0, 0.18);
+    box-shadow: var(--icon-shadow);
     translate: 0 -5px;
   }
 
@@ -131,6 +132,10 @@ header p {
     visibility: visible;
     transition: opacity 0.25s ease;
   }
+}
+
+html.dark-theme .social-links {
+  --icon-shadow: 0 0 24px rgba(255, 255, 255, 0.18); /* a glow, a dark one would not show */
 }
 
 html.dark-theme .social-links a {
@@ -191,7 +196,7 @@ html.dark-theme .social-links a {
 .is-pointing-at-icons .social-links [data-contact] {
   z-index: 1002;
   border-color: #ffffff;
-  box-shadow: 0 0 24px rgba(0, 0, 0, 0.18);
+  box-shadow: var(--icon-shadow);
   translate: 0 -5px;
   transition: border-color 0.3s, box-shadow 0.3s,
     translate 0.4s cubic-bezier(0.3, 1.6, 0.6, 1) calc(0.15s + var(--turn) * 0.09s), z-index 0s;
