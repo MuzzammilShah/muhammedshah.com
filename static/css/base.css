@@ -87,6 +87,7 @@ h2 {
   margin-top: 60px;
   padding-bottom: 10px;
   text-align: center;
+  text-wrap: balance; /* no single word on the last line */
 }
 
 h4 {

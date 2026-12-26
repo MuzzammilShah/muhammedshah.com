@@ -72,13 +72,28 @@ Search, the filters, the chart, and the totals and latest entries on the homepag
 - Icons for the browser and phone, `static/icons/` and the pictures in `README.md` stay PNG.
 - Pictures below the first screen get `loading="lazy"`. If their box has no fixed height in the CSS, also give them a `width` and `height`, so that nothing jumps when they load.
 
+## Text sizes
+
+The same kind of text has the same size on every page. The sizes are variables at the top of `base.css`, with their values for phones at the end of that file. To change one, change it there, never for a single page.
+
+| Variable | Used for |
+| --- | --- |
+| `--size-heading` | The heading of a page, or of a section on the homepage |
+| `--size-subheading` | What entries are grouped by: category, year, company |
+| `--size-title` | The title of an entry: project, role, certification, degree, blog post |
+| `--size-text` | Descriptions and other text |
+| `--size-details` | Dates and durations |
+
+- The homepage is the reference: an entry looks the same there and on its own page.
+- The title of an entry leads. Buttons and skill labels below it stay smaller than the title. Their sizes are in `buttons.css`.
+- Do not make buttons on phones smaller than 13px: they become hard to read and tap.
+
 ## Code style
 
 - Use plain, full names (`openSearch`, `visibleArea`). The code should be readable by someone new to it.
 - Each file starts with a short comment on what it does. Other comments explain why, in plain words, and only where it is not obvious.
 - Styles for one page go in that page's CSS file. Styles used by two or more go in `static/css/`, one file per component, imported in `main.css`.
 - Take colours from the variables at the top of `base.css`. Colours for one component are variables at the top of its own file, with dark values under `html.dark-theme`.
-- Take the sizes of headings, titles, text and dates from the `--size-` variables in `base.css`. They have their own values for phones. The same kind of text has the same size on every page, so do not set a size for one page.
 - Phones are `@media (max-width: 768px)`, at the end of the file.
 - `innerHTML` is only for fixed markup written in the code. Text from a visitor or read from a page goes in with `textContent` or `append`.
 - Use real `<button>` and `<a>` elements, with an `aria-label` when there is only an icon.
