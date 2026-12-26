@@ -77,6 +77,10 @@ header p {
   gap: 15px;
 }
 
+html.dark-theme .social-links {
+  --icon-shadow: 0 0 16px rgba(255, 255, 255, 0.45); /* a glow, a dark one would not show */
+}
+
 .social-links a {
   text-decoration: none;
   width: 40px;
@@ -132,10 +136,6 @@ header p {
     visibility: visible;
     transition: opacity 0.25s ease;
   }
-}
-
-html.dark-theme .social-links {
-  --icon-shadow: 0 0 24px rgba(255, 255, 255, 0.18); /* a glow, a dark one would not show */
 }
 
 html.dark-theme .social-links a {
